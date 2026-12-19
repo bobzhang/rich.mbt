@@ -250,8 +250,8 @@ pub let default_theme : Theme = { styles: default_styles_map, }
 
 ///|
 /// A stack of themes.
-pub struct ThemeStack {
-  priv entries : Array[Map[String, Style]]
+struct ThemeStack {
+  entries : Array[Map[String, Style]]
 }
 
 ///|

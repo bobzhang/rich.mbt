@@ -123,8 +123,8 @@ let sgr_style_map : Map[Int32, String] = {
 
 ///|
 /// Translate ANSI codes in to styled Text.
-pub struct AnsiDecoder {
-  priv mut style : Style
+struct AnsiDecoder {
+  mut style : Style
 }
 
 ///|

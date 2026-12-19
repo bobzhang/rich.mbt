@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/rich/prompt"
 
 import {
@@ -25,9 +25,7 @@ pub(all) struct FloatPrompt {
 pub fn FloatPrompt::ask(&@rich.IntoText, console? : @rich.Console, password? : Bool, choices? : Array[String], case_sensitive? : Bool, show_default? : Bool, show_choices? : Bool, default? : Double, stream? : InputStream, get_input? : (@rich.Console, @rich.Text, Bool, InputStream?) -> String raise) -> Double raise
 pub fn FloatPrompt::new(&@rich.IntoText, console? : @rich.Console, password? : Bool, choices? : Array[String], case_sensitive? : Bool, show_default? : Bool, show_choices? : Bool, get_input? : (@rich.Console, @rich.Text, Bool, InputStream?) -> String raise) -> PromptBase[Double] raise
 
-pub struct InputStream {
-  // private fields
-}
+type InputStream
 pub fn InputStream::new(String) -> Self
 pub fn InputStream::readline(Self) -> String
 

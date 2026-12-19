@@ -169,8 +169,8 @@ fn PrettyContext::guard_opt(
 ///|
 /// A unique identity for objects that may be part of a reference cycle.
 /// Store one in such objects and pass it to the builders (`id=`).
-pub struct PrettyId {
-  priv id : Int32
+struct PrettyId {
+  id : Int32
 }
 
 ///|

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/rich/pretty"
 
 import {
@@ -112,9 +112,7 @@ pub fn PrettyContext::str_repr(Self, String) -> String
 pub fn PrettyContext::tuple(Self, ArrayView[&PrettyRepr]) -> Node
 pub fn PrettyContext::visit(Self, PrettyId, () -> Node) -> Node
 
-pub struct PrettyId {
-  // private fields
-}
+type PrettyId
 pub fn PrettyId::new() -> Self
 
 pub(all) enum ReprArg {

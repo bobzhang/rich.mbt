@@ -168,9 +168,9 @@ pub impl Show for ColorTriplet with fn output(self, logger) {
 
 ///|
 /// A palette of available colors.
-pub struct Palette {
-  priv colors : Array[(Int32, Int32, Int32)]
-  priv cache : Map[(Int32, Int32, Int32), Int32]
+struct Palette {
+  colors : Array[(Int32, Int32, Int32)]
+  cache : Map[(Int32, Int32, Int32), Int32]
 }
 
 ///|

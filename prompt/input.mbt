@@ -4,9 +4,9 @@
 ///|
 /// A readable text stream (upstream `stream: TextIO`, typically an
 /// `io.StringIO` in tests). Lines are consumed by `readline`.
-pub struct InputStream {
-  priv text : String
-  priv mut pos : Int32
+struct InputStream {
+  text : String
+  mut pos : Int32
 }
 
 ///|

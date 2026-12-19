@@ -299,8 +299,8 @@ let path_highlighter_instance : @rich.RegexHighlighter = try! @rich.RegexHighlig
 ///|
 /// Highlights the directory part of a path dim and the file name bold
 /// (upstream `rich.traceback.PathHighlighter`).
-pub struct PathHighlighter {
-  priv inner : @rich.RegexHighlighter
+struct PathHighlighter {
+  inner : @rich.RegexHighlighter
 }
 
 ///|
