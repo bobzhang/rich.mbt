@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/rich/color"
 
 import {
@@ -97,9 +97,7 @@ pub fn ColorType::name(Self) -> String
 pub fn ColorType::to_int(Self) -> Int32
 pub impl Show for ColorType
 
-pub struct Palette {
-  // private fields
-}
+type Palette
 pub fn Palette::at(Self, Int32) -> ColorTriplet
 pub fn Palette::colors(Self) -> Array[(Int32, Int32, Int32)]
 pub fn Palette::length(Self) -> Int32

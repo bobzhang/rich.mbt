@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/rich/traceback"
 
 import {
@@ -31,9 +31,7 @@ pub(all) struct Frame {
 pub fn Frame::new(String, Int32, String, line? : String, locals? : Map[String, @pretty.Node], last_instruction? : ((Int32, Int32), (Int32, Int32))) -> Self
 pub impl @json.ToJson for Frame
 
-pub struct PathHighlighter {
-  // private fields
-}
+type PathHighlighter
 pub fn PathHighlighter::new() -> Self
 pub impl @rich.Highlighter for PathHighlighter
 

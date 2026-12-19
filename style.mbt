@@ -4,22 +4,22 @@
 /// A terminal style: a color, a background color and a number of attributes
 /// (bold, italic, ...). Attributes have three states: on (`Some(true)`), off
 /// (`Some(false)`) or not set (`None`).
-pub struct Style {
-  priv color_ : @color.Color?
-  priv bgcolor_ : @color.Color?
-  priv attributes : Int32
-  priv set_attributes : Int32
-  priv link_ : String?
-  priv link_id_ : String
-  priv meta_ : Map[String, Json]?
-  priv null : Bool
+struct Style {
+  color_ : @color.Color?
+  bgcolor_ : @color.Color?
+  attributes : Int32
+  set_attributes : Int32
+  link_ : String?
+  link_id_ : String
+  meta_ : Map[String, Json]?
+  null : Bool
   /// Color system (`ColorSystem::to_int`) of `ansi_codes`, or -1.
-  priv mut ansi_system : Int32
+  mut ansi_system : Int32
   /// Cached SGR parameters for `ansi_system` (upstream `_ansi`).
-  priv mut ansi_codes : String
+  mut ansi_codes : String
   /// Cached hash of the compared fields, 0 when not computed yet.
-  priv mut hash_ : Int32
-  priv mut definition : String?
+  mut hash_ : Int32
+  mut definition : String?
 }
 
 ///|
@@ -1171,8 +1171,8 @@ pub fn StyleStack::repr(self : StyleStack) -> String {
 
 ///|
 /// A stack of styles.
-pub struct StyleStack {
-  priv stack : Array[Style]
+struct StyleStack {
+  stack : Array[Style]
 }
 
 ///|

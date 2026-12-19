@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/rich"
 
 import {
@@ -175,9 +175,7 @@ pub(all) enum AlignMethod {
 }
 pub fn AlignMethod::to_string(Self) -> String
 
-pub struct AnsiDecoder {
-  // private fields
-}
+type AnsiDecoder
 pub fn AnsiDecoder::decode(Self, String) -> Array[Text]
 pub fn AnsiDecoder::decode_line(Self, String) -> Text
 pub fn AnsiDecoder::new() -> Self
@@ -447,9 +445,7 @@ pub struct Group {
 pub fn Group::new(Array[&Renderable], fit? : Bool) -> Self
 pub impl Renderable for Group
 
-pub struct ISO8601Highlighter {
-  // private fields
-}
+type ISO8601Highlighter
 pub fn ISO8601Highlighter::new() -> Self
 pub impl Highlighter for ISO8601Highlighter
 
@@ -624,9 +620,7 @@ pub fn Renderables::iter(Self) -> Iter[&Renderable]
 pub fn Renderables::new(renderables? : Array[&Renderable]) -> Self
 pub impl Renderable for Renderables
 
-pub struct ReprHighlighter {
-  // private fields
-}
+type ReprHighlighter
 pub fn ReprHighlighter::new() -> Self
 pub impl Highlighter for ReprHighlighter
 
@@ -750,17 +744,13 @@ pub fn StdStream::stderr() -> Self
 pub fn StdStream::stdout() -> Self
 pub impl ConsoleFile for StdStream
 
-pub struct StringIO {
-  // private fields
-}
+type StringIO
 pub fn StringIO::getvalue(Self) -> String
 pub fn StringIO::new(isatty? : Bool) -> Self
 pub fn StringIO::reset(Self) -> Unit
 pub impl ConsoleFile for StringIO
 
-pub struct Style {
-  // private fields
-}
+type Style
 pub fn Style::add_opt(Self, Self?) -> Self
 pub fn Style::background_style(Self) -> Self
 pub fn Style::bgcolor(Self) -> @color.Color?
@@ -808,9 +798,7 @@ pub impl Eq for Style
 pub impl Hash for Style
 pub impl Show for Style
 
-pub struct StyleStack {
-  // private fields
-}
+type StyleStack
 pub fn StyleStack::current(Self) -> Style
 pub fn StyleStack::new(Style) -> Self
 pub fn StyleStack::pop(Self) -> Style
@@ -982,9 +970,7 @@ pub fn Theme::config(Self) -> String
 pub fn Theme::from_config(String, inherit_styles? : Bool) -> Self raise RichError
 pub fn Theme::new(styles? : Map[String, &IntoStyle], inherit_styles? : Bool) -> Self raise RichError
 
-pub struct ThemeStack {
-  // private fields
-}
+type ThemeStack
 pub fn ThemeStack::get(Self, String) -> Style?
 pub fn ThemeStack::new(Theme) -> Self
 pub fn ThemeStack::pop_theme(Self) -> Unit raise RichError

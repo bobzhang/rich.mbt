@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/rich/internal/memo"
 
 // Values
@@ -6,9 +6,7 @@ package "bobzhang/rich/internal/memo"
 // Errors
 
 // Types and methods
-pub struct Memo[K, V] {
-  // private fields
-}
+type Memo[K, V]
 pub fn[K, V] Memo::clear(Self[K, V]) -> Unit
 pub fn[K : Hash + Eq, V] Memo::get(Self[K, V], K) -> V?
 pub fn[K, V] Memo::length(Self[K, V]) -> Int32

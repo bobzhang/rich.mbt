@@ -4,9 +4,9 @@
 /// A memo table holding at most `capacity` entries. When it is full, the
 /// oldest entry is evicted (insertion order), so memory stays bounded like
 /// upstream's `lru_cache(maxsize=...)`.
-pub struct Memo[K, V] {
-  priv map : Map[K, V]
-  priv capacity : Int32
+struct Memo[K, V] {
+  map : Map[K, V]
+  capacity : Int32
 }
 
 ///|

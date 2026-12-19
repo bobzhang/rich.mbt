@@ -63,9 +63,9 @@ pub impl ConsoleFile for StdStream with fn isatty(self) {
 
 ///|
 /// An in-memory text file (upstream `io.StringIO`).
-pub struct StringIO {
-  priv buffer : StringBuilder
-  priv tty : Bool
+struct StringIO {
+  buffer : StringBuilder
+  tty : Bool
 }
 
 ///|

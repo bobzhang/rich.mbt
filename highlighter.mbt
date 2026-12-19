@@ -94,8 +94,8 @@ let repr_highlighter_instance : RegexHighlighter = must_regex_highlighter(
 
 ///|
 /// Highlights the text typically produced from `__repr__` methods.
-pub struct ReprHighlighter {
-  priv inner : RegexHighlighter
+struct ReprHighlighter {
+  inner : RegexHighlighter
 }
 
 ///|
@@ -174,8 +174,8 @@ let iso8601_highlighter_instance : RegexHighlighter = must_regex_highlighter(
 
 ///|
 /// Highlights ISO8601 date time strings.
-pub struct ISO8601Highlighter {
-  priv inner : RegexHighlighter
+struct ISO8601Highlighter {
+  inner : RegexHighlighter
 }
 
 ///|
