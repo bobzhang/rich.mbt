@@ -153,7 +153,7 @@ def mbt_console(width, mbt_kw, color_system):
     args = ["file~", f"width={width}", "force_terminal=true",
             f"color_system={cs}", "legacy_windows=false", "environ={}",
             "get_datetime=() => now.val"] + mbt_kw
-    return f"  let console = @rich.Console::new({', '.join(args)})"
+    return f"  let console = @rich.Console({', '.join(args)})"
 
 
 lines = [
@@ -161,7 +161,7 @@ lines = [
     "",
     "///|",
     "fn log_table() -> @rich.Table raise {",
-    '  let table = @rich.Table::new(headers=["A", "B"])',
+    '  let table = @rich.Table(headers=["A", "B"])',
     '  table.add_row(["1", "2"])',
     "  table",
     "}",
@@ -182,7 +182,7 @@ lines = [
 for index, (name, width, steps, py_kw, mbt_kw, color_system) in enumerate(cases):
     lines.append("///|")
     lines.append(f"test {mbt_str('log oracle ' + name)} {{")
-    lines.append("  let file = @rich.StringIO::new()")
+    lines.append("  let file = @rich.StringIO()")
     lines.append(f"  let now = Ref({steps[0][0]})")
     lines.append(mbt_console(width, mbt_kw, color_system))
     for t, py, mbt in steps:

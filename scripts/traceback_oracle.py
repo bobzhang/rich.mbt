@@ -373,8 +373,8 @@ fn read_source(filename : String) -> String? {{
 
 ///|
 fn oracle_console(width~ : Int, color_system~ : String?) -> (@rich.Console, @rich.StringIO) raise {{
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width~,
     color_system~,
@@ -397,7 +397,7 @@ for i, ((name, extract_kwargs, tb_kwargs, console_kwargs), trace) in enumerate(
     out.append(mbt_lines("data", data, indent="  ").rstrip())
     out.append("  let trace = @traceback.Trace::from_json(@json.parse(data))")
     out.append(f"  let (console, file) = oracle_console(width={console_kwargs['width']}, color_system={cs})")
-    out.append(f"  console.print(@traceback.Traceback::new({', '.join(args)}))")
+    out.append(f"  console.print(@traceback.Traceback({', '.join(args)}))")
     out.append(mbt_lines("expected", outputs[i], indent="  ").rstrip())
     out.append("  assert_eq(file.getvalue(), expected)")
     out.append("}")
@@ -408,15 +408,15 @@ out.append("///|")
 out.append('test "traceback_console_theme_applies (full output)" {')
 out.append(mbt_lines("data", data, indent="  ").rstrip())
 out.append("  let trace = @traceback.Trace::from_json(@json.parse(data))")
-out.append("""  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+out.append("""  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     force_terminal=true,
     environ={ "COLORTERM": "truecolor" },
-    theme=@rich.Theme::new(styles={ "traceback.title": "rgb(123,234,123)" }),
+    theme=@rich.Theme(styles={ "traceback.title": "rgb(123,234,123)" }),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))""")
+  console.print(@traceback.Traceback(trace, source_reader=read_source))""")
 out.append(mbt_lines("expected", theme_expected, indent="  ").rstrip())
 out.append("  assert_eq(file.getvalue(), expected)")
 out.append("}")

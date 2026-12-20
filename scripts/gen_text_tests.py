@@ -164,7 +164,7 @@ def main():
         "  ]",
         "  for case in cases {",
         "    let (markup, width, justify, expected) = case",
-        "    let file = @rich.StringIO::new()",
+        "    let file = @rich.StringIO()",
         "    let console = oracle_console(width~, file~)",
         "    console.print(@rich.Text::from_markup(markup, style=\"dim\"), justify?)",
         "    assert_eq(file.getvalue(), expected, msg=markup)",

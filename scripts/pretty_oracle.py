@@ -225,6 +225,6 @@ for name, value, expr, width, kwargs, mbt_kwargs in OPTION_CASES:
     print()
     print("///|")
     print(f'test "oracle option {name}" {{')
-    print(f"  let pretty = @pretty.Pretty::new({expr}, {mbt_kwargs})")
+    print(f"  let pretty = @pretty.Pretty({expr}, {mbt_kwargs})")
     print(f"  assert_eq(render_renderable(pretty, width={width}), {mbt_str(f.getvalue())})")
     print("}")

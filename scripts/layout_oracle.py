@@ -76,8 +76,8 @@ def mbt_console(width, color_system="truecolor", height=None, **kwargs):
     for k, v in kwargs.items():
         args.append(f"{k}={mbt_value(v)}")
     return (
-        "  let file = @rich.StringIO::new()\n"
-        f"  let console = @rich.Console::new({', '.join(args)})\n"
+        "  let file = @rich.StringIO()\n"
+        f"  let console = @rich.Console({', '.join(args)})\n"
     )
 
 
@@ -139,12 +139,12 @@ def mbt_cell(cell):
         args = [f"title={mbt_str(cell.get('title', ''))}"]
         if "characters" in cell:
             args.append(f"characters={mbt_str(cell['characters'])}")
-        return f"@rich.Rule::new({', '.join(args)})"
+        return f"@rich.Rule({', '.join(args)})"
     if kind == "align":
         args = [mbt_str(cell["text"]), mbt_enum(cell["align"])]
         if cell.get("vertical"):
             args.append(f"vertical={mbt_enum(cell['vertical'])}")
-        return f"@rich.Align::new({', '.join(args)})"
+        return f"@rich.Align({', '.join(args)})"
     raise ValueError(kind)
 
 
@@ -234,7 +234,7 @@ def mbt_table(spec):
         if "row_styles" in spec:
             styles = ", ".join(mbt_str(s) for s in spec["row_styles"])
             args.append(f"row_styles=[{styles}]")
-        lines.append(f"  let table = @rich.Table::new({', '.join(args)})")
+        lines.append(f"  let table = @rich.Table({', '.join(args)})")
     for col in spec.get("columns", []):
         args = []
         if "header" in col:
@@ -667,18 +667,18 @@ for align in ["left", "center", "right"]:
                 add_render_case(
                     f"align {align} {vertical} height {height} style {style}",
                     Align("foo\nbarbaz", align, **kw),
-                    f"@rich.Align::new({', '.join(margs)})",
+                    f"@rich.Align({', '.join(margs)})",
                     width=20, print_kw=print_kw,
                 )
 add_render_case("align width height", Align("hello", "center", width=10, height=3,
                 vertical="middle", style="on red"),
-                '@rich.Align::new("hello", Center, width=10, height=3, vertical=Middle, style="on red")',
+                '@rich.Align("hello", Center, width=10, height=3, vertical=Middle, style="on red")',
                 width=30)
 add_render_case("align no pad", Align("hello", "center", pad=False, vertical="bottom",
-                height=3), '@rich.Align::new("hello", Center, pad=false, vertical=Bottom, height=3)',
+                height=3), '@rich.Align("hello", Center, pad=false, vertical=Bottom, height=3)',
                 width=30)
 add_render_case("align table", Align(py_table({"columns": BASE_COLUMNS[:1], "rows": [["x"]]}), "right"),
-                "{\n" + mbt_table({"columns": BASE_COLUMNS[:1], "rows": [["x"]]}).replace("\n", "\n  ") + "  @rich.Align::new(table, Right)\n  }",
+                "{\n" + mbt_table({"columns": BASE_COLUMNS[:1], "rows": [["x"]]}).replace("\n", "\n  ") + "  @rich.Align(table, Right)\n  }",
                 width=30)
 
 for pad in [(0,), (1,), (1, 2), (0, 3, 1, 5), (2, 0)]:
@@ -692,8 +692,8 @@ for pad in [(0,), (1,), (1, 2), (0, 3, 1, 5), (2, 0)]:
                 margs.append(f"style={mbt_str(style)}")
             add_render_case(f"padding {pad} expand {expand} style {style}",
                             Padding("Hello\nWorld!", pad, **kw),
-                            f"@rich.Padding::new({', '.join(margs)})", width=20)
-add_render_case("padding height", Padding("x", (1, 1)), '@rich.Padding::new("x", pad=[1, 1])',
+                            f"@rich.Padding({', '.join(margs)})", width=20)
+add_render_case("padding height", Padding("x", (1, 1)), '@rich.Padding("x", pad=[1, 1])',
                 width=10, print_kw={"height": 5})
 
 for title in ["", "Title", "[b]Bold[/b] title", "A very long title that will not fit"]:
@@ -702,13 +702,13 @@ for title in ["", "Title", "[b]Bold[/b] title", "A very long title that will not
             add_render_case(
                 f"rule {title!r} {align} {characters}",
                 Rule(title, align=align, characters=characters),
-                f"@rich.Rule::new(title={mbt_str(title)}, align={mbt_enum(align)}, characters={mbt_str(characters)})",
+                f"@rich.Rule(title={mbt_str(title)}, align={mbt_enum(align)}, characters={mbt_str(characters)})",
                 width=25,
             )
 add_render_case("rule style", Rule("x", style="bold red", end=""),
-                '@rich.Rule::new(title="x", style="bold red", end="")', width=20)
-add_render_case("rule odd width", Rule("ab"), '@rich.Rule::new(title="ab")', width=11)
-add_render_case("rule cjk title", Rule("中文标题"), '@rich.Rule::new(title="中文标题")', width=15)
+                '@rich.Rule(title="x", style="bold red", end="")', width=20)
+add_render_case("rule odd width", Rule("ab"), '@rich.Rule(title="ab")', width=11)
+add_render_case("rule cjk title", Rule("中文标题"), '@rich.Rule(title="中文标题")', width=15)
 
 # --- misc renderables ------------------------------------------------------
 
@@ -720,27 +720,27 @@ from rich.screen import Screen
 
 MISC = [
     ("group", lambda: Group("one", "[b]two[/b]", Rule("r")),
-     '@rich.Group::new(["one", "[b]two[/b]", @rich.Rule::new(title="r")])', {}),
+     '@rich.Group(["one", "[b]two[/b]", @rich.Rule(title="r")])', {}),
     ("group in table", lambda: _tbl(Group("a", "bb"), "c"),
      None, {}),
     ("constrain", lambda: Constrain("The quick brown fox jumps over the lazy dog", 12),
-     '@rich.Constrain::new("The quick brown fox jumps over the lazy dog", width=Some(12))', {}),
+     '@rich.Constrain("The quick brown fox jumps over the lazy dog", width=Some(12))', {}),
     ("constrain none", lambda: Constrain("The quick brown fox", None),
-     '@rich.Constrain::new("The quick brown fox", width=None)', {}),
+     '@rich.Constrain("The quick brown fox", width=None)', {}),
     ("styled", lambda: Styled("styled [b]text[/b]\nsecond", "italic on blue"),
-     '@rich.Styled::new("styled [b]text[/b]\\nsecond", "italic on blue")', {}),
+     '@rich.Styled("styled [b]text[/b]\\nsecond", "italic on blue")', {}),
     ("styled justify", lambda: Styled("x", "red"),
-     '@rich.Styled::new("x", "red")', {"justify": "right"}),
+     '@rich.Styled("x", "red")', {"justify": "right"}),
     ("vertical center", lambda: VerticalCenter("foo\nbar", style="on red"),
-     '@rich.VerticalCenter::new("foo\\nbar", style="on red")', {"height": 6}),
+     '@rich.VerticalCenter("foo\\nbar", style="on red")', {"height": 6}),
     ("screen", lambda: Screen("hello", "[red]world", style="on blue"),
-     '@rich.Screen::new(["hello", "[red]world"], style="on blue")', {}),
+     '@rich.Screen(["hello", "[red]world"], style="on blue")', {}),
     ("screen application mode", lambda: Screen("a\nb", application_mode=True),
-     '@rich.Screen::new(["a\\nb"], application_mode=true)', {}),
+     '@rich.Screen(["a\\nb"], application_mode=true)', {}),
     ("padding in align", lambda: Align(Padding("pad", (1, 2), style="on green", expand=False), "center"),
-     '@rich.Align::new(@rich.Padding::new("pad", pad=[1, 2], style="on green", expand=false), Center)', {}),
+     '@rich.Align(@rich.Padding("pad", pad=[1, 2], style="on green", expand=false), Center)', {}),
     ("align in padding", lambda: Padding(Align("x", "right"), (0, 4)),
-     '@rich.Padding::new(@rich.Align::new("x", Right), pad=[0, 4])', {}),
+     '@rich.Padding(@rich.Align("x", Right), pad=[0, 4])', {}),
 ]
 
 
@@ -769,9 +769,9 @@ outer.add_row(Padding("padded", 1), Align("right", "right"))
 console.print(outer)
 body = (mbt_console(50) + "  let inner = {\n" + mbt_table(inner).replace("\n  ", "\n    ").replace("  let", "    let", 1)
         + "    table\n  }\n"
-        + '  let outer = @rich.Table::new(headers=["Outer", "Nested"], expand=true)\n'
+        + '  let outer = @rich.Table(headers=["Outer", "Nested"], expand=true)\n'
         + '  outer.add_row(["left", inner])\n'
-        + '  outer.add_row([@rich.Padding::new("padded", pad=[1]), @rich.Align::new("right", Right)])\n'
+        + '  outer.add_row([@rich.Padding("padded", pad=[1]), @rich.Align("right", Right)])\n'
         + "  console.print(outer)\n")
 cases.append(("nested tables", body, file.getvalue()))
 
@@ -795,7 +795,7 @@ STATEMENTS = [
     ("console highlight off", 'console.print("1 2 \'s\'")', 'console.print("1 2 \'s\'")',
      {"highlight": False}),
     ("console style many", 'console.print("a", "b"); console.print(Rule("r"))',
-     'console.print_many(["a", "b"]); console.print(@rich.Rule::new(title="r"))',
+     'console.print_many(["a", "b"]); console.print(@rich.Rule(title="r"))',
      {"style": "on blue"}),
     ("text object options",
      'console.print(Text("The quick brown fox jumps over the lazy dog", justify="right", overflow="ellipsis", no_wrap=True, end="|\\n"))',
@@ -807,7 +807,7 @@ STATEMENTS = [
      {}),
     ("print text and table",
      'console.print("before", Table("x"), "after", sep="+")',
-     'console.print_many(["before", @rich.Table::new(headers=["x"]), "after"], sep="+")',
+     'console.print_many(["before", @rich.Table(headers=["x"]), "after"], sep="+")',
      {}),
     ("print width justify full",
      'console.print("Lorem ipsum dolor sit amet consectetur adipiscing elit sed do", width=20, justify="full")',
@@ -815,7 +815,7 @@ STATEMENTS = [
      {}),
     ("table soft wrap",
      'console.print(Table("a very long header indeed"), soft_wrap=True)',
-     'console.print(@rich.Table::new(headers=["a very long header indeed"]), soft_wrap=true)',
+     'console.print(@rich.Table(headers=["a very long header indeed"]), soft_wrap=true)',
      {}),
     ("control in print",
      'console.print("x"); console.control(Control.move_to_column(2)); console.print("y")',
