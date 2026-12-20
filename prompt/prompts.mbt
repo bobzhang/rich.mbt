@@ -13,7 +13,7 @@
 pub(all) struct Prompt {}
 
 ///|
-/// Create a prompt that returns a `String` (see `PromptBase::new`).
+/// Create a prompt that returns a `String` (see `PromptBase(...)`).
 pub fn Prompt::new(
   prompt : &@rich.IntoText,
   console? : @rich.Console,
@@ -69,7 +69,7 @@ pub fn Prompt::ask(
 pub(all) struct IntPrompt {}
 
 ///|
-/// Create a prompt that returns an `Int` (see `PromptBase::new`).
+/// Create a prompt that returns an `Int` (see `PromptBase(...)`).
 pub fn IntPrompt::new(
   prompt : &@rich.IntoText,
   console? : @rich.Console,
@@ -126,7 +126,7 @@ pub fn IntPrompt::ask(
 pub(all) struct FloatPrompt {}
 
 ///|
-/// Create a prompt that returns a `Double` (see `PromptBase::new`).
+/// Create a prompt that returns a `Double` (see `PromptBase(...)`).
 pub fn FloatPrompt::new(
   prompt : &@rich.IntoText,
   console? : @rich.Console,
@@ -215,7 +215,7 @@ fn confirm_process_response(
 }
 
 ///|
-/// Create a yes / no prompt (see `PromptBase::new`). `choices` are the
+/// Create a yes / no prompt (see `PromptBase(...)`). `choices` are the
 /// strings for yes and no.
 pub fn Confirm::new(
   prompt : &@rich.IntoText,

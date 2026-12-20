@@ -67,7 +67,7 @@ cloned at `.repos/rich`) to MoonBit. Module `bobzhang/rich`.
    `String` and `Text` implement it (`as_str`/`as_text` give the
    `isinstance` checks). `__rich__` is not ported (implement `Renderable`
    instead). Arbitrary non-renderable objects are not accepted by `print`
-   (wrap them: `@pretty.Pretty::new(...)`, or interpolate a string).
+   (wrap them: `@pretty.Pretty(...)`, or interpolate a string).
 
 3. **Union parameters.** `StyleType = str | Style` and `TextType = str | Text`
    become small open traits with implementations for `String` and the
