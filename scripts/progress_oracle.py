@@ -84,7 +84,7 @@ def console(width=80, color_system="truecolor", **kw):
 def mbt_console(width=80, color_system="truecolor", extra=""):
     cs = "None" if color_system is None else f'Some("{color_system}")'
     return (
-        f"@rich.Console::new(file=@rich.StringIO::new(), width={width}, "
+        f"@rich.Console(file=@rich.StringIO(), width={width}, "
         f"color_system={cs}, legacy_windows=false, environ={{}}{extra})"
     )
 
@@ -103,7 +103,7 @@ def gen_spinner():
             cases.append((name, speed, frames))
     out.append("///|\ntest \"oracle spinner frames\" {")
     for name, speed, frames in cases:
-        out.append(f"  let spinner = @spinner.Spinner::new({lit(name)}, speed={speed!r}, style=\"red\")")
+        out.append(f"  let spinner = @spinner.Spinner({lit(name)}, speed={speed!r}, style=\"red\")")
         out.append("  let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {")
         out.append("    guard spinner.render(t).text_kind() is Text(t) else { abort(\"text\") }")
         out.append("    t.plain()")
@@ -125,10 +125,10 @@ def gen_spinner():
     out.append(f'''///|
 test "oracle spinner console" {{
   let t = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=30, color_system=Some("truecolor"), force_terminal=true, legacy_windows=false, get_time=() => t.val, environ={{}})
-  let s = @spinner.Spinner::new("dots2", text=@rich.Text::new(text="working", style="bold"), style="green")
-  let r = @spinner.Spinner::new("line", text=@rich.Rule::new(title="x"))
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=30, color_system=Some("truecolor"), force_terminal=true, legacy_windows=false, get_time=() => t.val, environ={{}})
+  let s = @spinner.Spinner("dots2", text=@rich.Text::new(text="working", style="bold"), style="green")
+  let r = @spinner.Spinner("line", text=@rich.Rule(title="x"))
   for step in 0..<5 {{
     console.print(s)
     console.print(r)
@@ -168,8 +168,8 @@ def gen_bar():
                     c.print("|")
                 cs = "None" if color_system is None else f'Some("{color_system}")'
                 out.append("  {")
-                out.append(f"    let file = @rich.StringIO::new()")
-                out.append(f"    let console = @rich.Console::new(file~, width=24, color_system={cs}, legacy_windows={str(legacy).lower()}, no_color={str(no_color).lower()}, force_terminal=true, environ={{}})")
+                out.append(f"    let file = @rich.StringIO()")
+                out.append(f"    let console = @rich.Console(file~, width=24, color_system={cs}, legacy_windows={str(legacy).lower()}, no_color={str(no_color).lower()}, force_terminal=true, environ={{}})")
                 out.append("    let cases : Array[(Double?, Double, Int?, Bool, Double?)] = [")
                 out.append("      (Some(100.0), 0.0, None, false, None),")
                 out.append("      (Some(100.0), 33.0, Some(20), false, None),")
@@ -183,7 +183,7 @@ def gen_bar():
                 out.append("    ]")
                 out.append("    for case in cases {")
                 out.append("      let (total, completed, width, pulse, animation_time) = case")
-                out.append("      let bar = @progress_bar.ProgressBar::new(total~, completed~, width?, pulse~, animation_time?)")
+                out.append("      let bar = @progress_bar.ProgressBar(total~, completed~, width?, pulse~, animation_time?)")
                 out.append("      console.print(bar)")
                 out.append("      console.print(\"|\")")
                 out.append("    }")
@@ -210,10 +210,10 @@ def gen_live():
     a.stop()
     out.append(f'''///|
 test "oracle nested live" {{
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(file~, width=30, height=10, force_terminal=true, legacy_windows=false, color_system=None, environ={{}})
-  let a = @live.Live::new(renderable="outer", console=c, auto_refresh=false)
-  let b = @live.Live::new(renderable="inner", console=c, auto_refresh=false)
+  let file = @rich.StringIO()
+  let c = @rich.Console(file~, width=30, height=10, force_terminal=true, legacy_windows=false, color_system=None, environ={{}})
+  let a = @live.Live(renderable="outer", console=c, auto_refresh=false)
+  let b = @live.Live(renderable="inner", console=c, auto_refresh=false)
   a.start(refresh=true)
   b.start(refresh=true)
   b.update("inner2", refresh=true)
@@ -234,9 +234,9 @@ test "oracle nested live" {{
             live.update(Text("final"))
         out.append(f'''///|
 test "oracle live file transient={transient}" {{
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(file~, width=30, height=10, force_terminal=false, legacy_windows=false, color_system=None, environ={{}})
-  let live = @live.Live::new(renderable="[bold]x", console=c, auto_refresh=false, transient={str(transient).lower()})
+  let file = @rich.StringIO()
+  let c = @rich.Console(file~, width=30, height=10, force_terminal=false, legacy_windows=false, color_system=None, environ={{}})
+  let live = @live.Live(renderable="[bold]x", console=c, auto_refresh=false, transient={str(transient).lower()})
   live.run(() => {{
     live.update("[red]y[/red] z", refresh=true)
     c.print("between")
@@ -253,9 +253,9 @@ test "oracle live file transient={transient}" {{
         live.update("bye", refresh=True)
     out.append(f'''///|
 test "oracle live screen updates" {{
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(file~, width=12, height=4, force_terminal=true, legacy_windows=false, color_system=Some("truecolor"), environ={{}})
-  let live = @live.Live::new(renderable=@rich.Text::new(text="start", style="green"), console=c, auto_refresh=false, screen=true)
+  let file = @rich.StringIO()
+  let c = @rich.Console(file~, width=12, height=4, force_terminal=true, legacy_windows=false, color_system=Some("truecolor"), environ={{}})
+  let live = @live.Live(renderable=@rich.Text::new(text="start", style="green"), console=c, auto_refresh=false, screen=true)
   live.run(() => {{
     live.update("[b]line1\\nline2\\nline3\\nline4\\nline5", refresh=true)
     live.update("bye", refresh=true)
@@ -271,9 +271,9 @@ test "oracle live screen updates" {{
         c.print("[u]log line")
     out.append(f'''///|
 test "oracle live ellipsis styled" {{
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(file~, width=12, height=4, force_terminal=true, legacy_windows=false, color_system=Some("truecolor"), environ={{}})
-  let live = @live.Live::new(console=c, auto_refresh=false)
+  let file = @rich.StringIO()
+  let c = @rich.Console(file~, width=12, height=4, force_terminal=true, legacy_windows=false, color_system=Some("truecolor"), environ={{}})
+  let live = @live.Live(console=c, auto_refresh=false)
   live.run(() => {{
     live.update("a\\nb\\nc\\nd\\ne\\nf", refresh=true)
     c.print("[u]log line")
@@ -301,9 +301,9 @@ def gen_status():
     out.append(f'''///|
 test "oracle status render" {{
   let t = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(file~, width=40, color_system=Some("truecolor"), force_terminal=true, legacy_windows=false, get_time=() => t.val, environ={{}})
-  let status = @status.Status::new("[bold]Working", console=c, spinner="arc")
+  let file = @rich.StringIO()
+  let c = @rich.Console(file~, width=40, color_system=Some("truecolor"), force_terminal=true, legacy_windows=false, get_time=() => t.val, environ={{}})
+  let status = @status.Status("[bold]Working", console=c, spinner="arc")
   for i in 0..<4 {{
     c.print(status)
     t.val += 0.1
@@ -366,12 +366,12 @@ def gen_progress():
     task.start_time = 1.5
     out.append('''///|
 test "oracle format_task" {
-  let task = @progress.Task::new(3, "Downloading", Some(1234.0), 567.5, get_time=() => 5.0, fields={ "name": "x y", "n": 42, "x": 3.14159, "big": 1234567, "flag": true })
+  let task = @progress.Task(3, "Downloading", Some(1234.0), 567.5, get_time=() => 5.0, fields={ "name": "x y", "n": 42, "x": 3.14159, "big": 1234567, "flag": true })
   task.start_time = Some(1.5)''')
     for f in FORMATS:
         out.append(f"  assert_eq(@progress.format_task({lit(f)}, task), {lit(f.format(task=task))})")
     task2 = Task(0, "Unknown", None, 0.0, _get_time=lambda: 5.0)
-    out.append('  let task2 = @progress.Task::new(0, "Unknown", None, 0.0, get_time=() => 5.0)')
+    out.append('  let task2 = @progress.Task(0, "Unknown", None, 0.0, get_time=() => 5.0)')
     for f in ["{task.total}", "{task.percentage:>3.0f}%", "{task.remaining}", "{task.elapsed}", "{task.time_remaining}"]:
         out.append(f"  assert_eq(@progress.format_task({lit(f)}, task2), {lit(f.format(task=task2))})")
     out.append("}\n")
@@ -385,8 +385,8 @@ test "oracle format_task" {
         out.append(f'''///|
 test "oracle progress {name}" {{
   let clock = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width={width}, color_system=Some("{color_system}"), force_terminal=true, legacy_windows=false, environ={{}})
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width={width}, color_system=Some("{color_system}"), force_terminal=true, legacy_windows=false, environ={{}})
   let get_time = () => clock.val
 {mbt_build}
   console.print(progress)
@@ -407,7 +407,7 @@ test "oracle progress {name}" {{
         p.update(t2, description="Unknown [b]still")
         return p
 
-    scenario("default columns", build_default, '''  let p = @progress.Progress::new(console~, get_time~, auto_refresh=false)
+    scenario("default columns", build_default, '''  let p = @progress.Progress(console~, get_time~, auto_refresh=false)
   let t1 = p.add_task("[red]Download", total=Some(1000.0))
   let t2 = p.add_task("Unknown", total=None)
   let t3 = p.add_task("Done", total=Some(10.0))
@@ -444,16 +444,16 @@ test "oracle progress {name}" {{
         p.advance(b, 1048)
         return p
 
-    scenario("file columns", build_files, '''  let p = @progress.Progress::new(
+    scenario("file columns", build_files, '''  let p = @progress.Progress(
     columns=[
-      @progress.SpinnerColumn::new(finished_text="[green]✓"),
-      @progress.TextColumn::new("{task.description}", justify=Right),
-      @progress.MofNCompleteColumn::new(),
-      @progress.TimeElapsedColumn::new(),
-      @progress.TransferSpeedColumn::new(),
-      @progress.DownloadColumn::new(binary_units=true),
-      @progress.FileSizeColumn::new(),
-      @progress.TotalFileSizeColumn::new(),
+      @progress.SpinnerColumn(finished_text="[green]✓"),
+      @progress.TextColumn("{task.description}", justify=Right),
+      @progress.MofNCompleteColumn(),
+      @progress.TimeElapsedColumn(),
+      @progress.TransferSpeedColumn(),
+      @progress.DownloadColumn(binary_units=true),
+      @progress.FileSizeColumn(),
+      @progress.TotalFileSizeColumn(),
     ],
     console~, get_time~, auto_refresh=false,
   )
@@ -489,13 +489,13 @@ test "oracle progress {name}" {{
         p.update(b, status="done", refresh=True)
         return p
 
-    scenario("speed expand", build_speed, '''  let p = @progress.Progress::new(
+    scenario("speed expand", build_speed, '''  let p = @progress.Progress(
     columns=[
-      @progress.TextColumn::new("[progress.description]{task.description}"),
-      @progress.BarColumn::new(bar_width=Some(20)),
-      @progress.TaskProgressColumn::new(show_speed=true),
-      @progress.TimeRemainingColumn::new(compact=true),
-      @progress.TimeRemainingColumn::new(elapsed_when_finished=true),
+      @progress.TextColumn("[progress.description]{task.description}"),
+      @progress.BarColumn(bar_width=Some(20)),
+      @progress.TaskProgressColumn(show_speed=true),
+      @progress.TimeRemainingColumn(compact=true),
+      @progress.TimeRemainingColumn(elapsed_when_finished=true),
       "{task.fields[status]}",
     ],
     console~, get_time~, auto_refresh=false, expand=true,
@@ -523,7 +523,7 @@ test "oracle progress {name}" {{
         p.update(b, completed=100)
         return p
 
-    scenario("reset", build_reset, '''  let p = @progress.Progress::new(console~, get_time~, auto_refresh=false, speed_estimate_period=2.0)
+    scenario("reset", build_reset, '''  let p = @progress.Progress(console~, get_time~, auto_refresh=false, speed_estimate_period=2.0)
   let a = p.add_task("a", total=Some(100.0))
   for _ in 0..<10 {
     clock.val += 0.5
@@ -550,9 +550,9 @@ test "oracle progress {name}" {{
     out.append(f'''///|
 test "oracle progress non interactive" {{
   let clock = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=60, color_system=Some("standard"), force_terminal=false, legacy_windows=false, environ={{}})
-  let p = @progress.Progress::new(console~, get_time=() => clock.val, auto_refresh=false)
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=60, color_system=Some("standard"), force_terminal=false, legacy_windows=false, environ={{}})
+  let p = @progress.Progress(console~, get_time=() => clock.val, auto_refresh=false)
   p.run(() => {{
     let t = p.add_task("job", total=Some(3.0))
     for _ in 0..<3 {{
@@ -573,11 +573,11 @@ test "oracle progress non interactive" {{
     e2 = str(TimeElapsedColumn().render(task))
     out.append(f'''///|
 test "oracle time elapsed days" {{
-  let task = @progress.Task::new(0, "t", Some(10.0), 3.0, get_time=() => 200000.0)
+  let task = @progress.Task(0, "t", Some(10.0), 3.0, get_time=() => 200000.0)
   task.start_time = Some(0.0)
-  assert_eq(@progress.TimeElapsedColumn::new().render(task).plain(), {lit(e1)})
+  assert_eq(@progress.TimeElapsedColumn().render(task).plain(), {lit(e1)})
   task.start_time = Some(199999.0 - 86400.0)
-  assert_eq(@progress.TimeElapsedColumn::new().render(task).plain(), {lit(e2)})
+  assert_eq(@progress.TimeElapsedColumn().render(task).plain(), {lit(e2)})
 }}
 ''')
     open("progress/progress_oracle_test.mbt", "w").write("\n".join(out))

@@ -63,7 +63,7 @@ for c in CASES:
 lines += [
     "  ]",
     "  for case in cases {",
-    "    let decoder = @rich.AnsiDecoder::new()",
+    "    let decoder = @rich.AnsiDecoder()",
     "    assert_eq(decoder.decode(case.0).map(ansi_text_repr), case.1)",
     "  }",
     "}",

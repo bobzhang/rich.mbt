@@ -270,8 +270,8 @@ fn oracle_render(
   color_system~ : String?,
   no_wrap? : Bool = false,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width~,
     color_system~,
@@ -292,7 +292,7 @@ for i, (lang, theme, options, console_args, no_wrap, ranges) in enumerate(cases)
     cs = "None" if cs is None else f"Some({mbt_str(cs)})"
     out.append("///|")
     out.append(f"test {mbt_str(f'oracle {i}: {desc}')} {{")
-    out.append(f"  let syntax = @syntax.Syntax::new({', '.join(args)})")
+    out.append(f"  let syntax = @syntax.Syntax({', '.join(args)})")
     for style, start, end, before in ranges or []:
         out.append(
             f"  syntax.stylize_range({mbt_str(style)}, {start}, {end}, "
