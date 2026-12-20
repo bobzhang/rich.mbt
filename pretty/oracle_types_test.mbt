@@ -7,8 +7,8 @@ fn render_pretty(
   width~ : Int32,
   indent_guides~ : Bool,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width~,
     color_system=Some("truecolor"),
@@ -16,7 +16,7 @@ fn render_pretty(
     legacy_windows=false,
     environ={},
   )
-  console.print(@pretty.Pretty::new(value, indent_guides~))
+  console.print(@pretty.Pretty(value, indent_guides~))
   file.getvalue()
 }
 
@@ -90,11 +90,11 @@ fn person_value() -> Person {
 
 ///|
 fn tuples_value() -> @pretty.Tuple {
-  @pretty.Tuple::new([
+  @pretty.Tuple([
     (1, 2),
-    @pretty.Tuple::new([3]),
-    @pretty.Tuple::new([]),
-    ("a", ("b", @pretty.Tuple::new(["c"]))),
+    @pretty.Tuple([3]),
+    @pretty.Tuple([]),
+    ("a", ("b", @pretty.Tuple(["c"]))),
   ])
 }
 
@@ -105,7 +105,7 @@ fn bytes_value() -> Array[Bytes] {
 
 ///|
 fn mixed_keys_value() -> @pretty.Dict {
-  @pretty.Dict::new([
+  @pretty.Dict([
     (1, "a"),
     (2, ["b", "c"]),
     ((1, 2), "tuple key"),
@@ -211,7 +211,7 @@ fn empties_value() -> Array[&@pretty.PrettyRepr] {
   let empty_map : Map[String, Int32] = Map([])
   let empty_set : @set.Set[Int32] = @set.Set([])
   let empty_bytes : Bytes = b""
-  [empty_list, empty_map, @pretty.Tuple::new([]), empty_set, "", empty_bytes]
+  [empty_list, empty_map, @pretty.Tuple([]), empty_set, "", empty_bytes]
 }
 
 ///|
@@ -224,8 +224,8 @@ fn wide_chars_value() -> Map[String, &@pretty.PrettyRepr] {
 
 ///|
 fn render_renderable(value : &@rich.Renderable, width~ : Int32) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width~,
     color_system=Some("truecolor"),

@@ -30,7 +30,7 @@ let span_styles : Array[String] = [
 
 ///|
 fn new_console(file : @rich.StringIO) -> @rich.Console raise {
-  @rich.Console::new(
+  @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -85,7 +85,7 @@ fn setup_card(console : @rich.Console) -> (() -> Unit raise) raise {
 ///|
 fn setup_table(console : @rich.Console) -> (() -> Unit raise) raise {
   () => {
-    let table = @rich.Table::new(title="Big table", row_styles=["", "dim"])
+    let table = @rich.Table(title="Big table", row_styles=["", "dim"])
     table.add_column(header="ID", justify=Right, style="cyan")
     table.add_column(header="Name", style="magenta")
     table.add_column(header="Status")
@@ -147,14 +147,14 @@ fn setup_markup(console : @rich.Console) -> (() -> Unit raise) raise {
 ///|
 fn setup_pretty(console : @rich.Console) -> (() -> Unit raise) raise {
   let data = @json.parse(json_doc(300))
-  () => console.print(@pretty.Pretty::new(data))
+  () => console.print(@pretty.Pretty(data))
 }
 
 ///|
 fn setup_syntax(console : @rich.Console) -> (() -> Unit raise) raise {
   () => {
     console.print(
-      @syntax.Syntax::new(
+      @syntax.Syntax(
         python_source,
         "python",
         theme="monokai",
@@ -166,13 +166,13 @@ fn setup_syntax(console : @rich.Console) -> (() -> Unit raise) raise {
 
 ///|
 fn setup_markdown(console : @rich.Console) -> (() -> Unit raise) raise {
-  () => console.print(@markdown.Markdown::new(readme))
+  () => console.print(@markdown.Markdown(readme))
 }
 
 ///|
 fn setup_progress(console : @rich.Console) -> (() -> Unit raise) raise {
   let clock = Ref(0.0)
-  let progress = @progress.Progress::new(console~, auto_refresh=false, get_time=() => {
+  let progress = @progress.Progress(console~, auto_refresh=false, get_time=() => {
     clock.val
   })
   let ids = [
@@ -195,7 +195,7 @@ fn setup_progress(console : @rich.Console) -> (() -> Unit raise) raise {
 ///|
 fn setup_json(console : @rich.Console) -> (() -> Unit raise) raise {
   let doc = json_doc(300)
-  () => console.print(@rich.JSON::new(doc))
+  () => console.print(@rich.JSON(doc))
 }
 
 ///|
@@ -226,7 +226,7 @@ fn bench(
   name : String,
   setup : (@rich.Console) -> (() -> Unit raise) raise,
 ) -> Unit raise {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let console = new_console(file)
   let run = setup(console)
   run()
@@ -264,7 +264,7 @@ fn dump(
   name : String,
   setup : (@rich.Console) -> (() -> Unit raise) raise,
 ) -> Unit raise {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let console = new_console(file)
   let run = setup(console)
   run()

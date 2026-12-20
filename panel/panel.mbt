@@ -20,7 +20,7 @@ pub(all) struct Panel {
 }
 
 ///|
-pub fn Panel::new(
+pub fn Panel::Panel(
   renderable : &@rich.Renderable,
   box_~ : @rich.Box = @rich.box_rounded,
   title? : &@rich.IntoText,
@@ -77,7 +77,7 @@ pub fn Panel::fit(
   padding~ : ArrayView[Int32] = [0, 1],
   highlight~ : Bool = false,
 ) -> Panel {
-  Panel::new(
+  Panel(
     renderable,
     box_~,
     title?,
@@ -132,7 +132,7 @@ pub impl @rich.Renderable for Panel with fn rich_console(self, console, options)
     bottom != 0 ||
     left != 0 {
     (
-      @rich.Padding::new(self.renderable, pad=[top, right, bottom, left]) :
+      @rich.Padding(self.renderable, pad=[top, right, bottom, left]) :
       &@rich.Renderable)
   } else {
     self.renderable
@@ -226,26 +226,24 @@ pub impl @rich.Renderable for Panel with fn rich_console(self, console, options)
     highlight=Some(self.highlight),
   )
   let lines = console.render_lines(renderable, options=child_options, style~)
-  let line_start = @rich.Segment::new(box_.mid_left, style=border_style)
-  let line_end = @rich.Segment::new(box_.mid_right, style=border_style)
+  let line_start = @rich.Segment(box_.mid_left, style=border_style)
+  let line_end = @rich.Segment(box_.mid_right, style=border_style)
   let new_line = @rich.Segment::line()
   let out : Array[@rich.RenderItem] = []
   match title_text {
     Some(t) if width > 4 => {
       let t = align_text(t, width - 4, self.title_align, box_.top, border_style)
-      out.push(
-        Seg(@rich.Segment::new(box_.top_left + box_.top, style=border_style)),
-      )
+      out.push(Seg(@rich.Segment(box_.top_left + box_.top, style=border_style)))
       for s in console.render(t, options=child_options.update_width(width - 4)) {
         out.push(Seg(s))
       }
       out.push(
-        Seg(@rich.Segment::new(box_.top + box_.top_right, style=border_style)),
+        Seg(@rich.Segment(box_.top + box_.top_right, style=border_style)),
       )
     }
     _ =>
       out.push(
-        Seg(@rich.Segment::new(box_.get_top([width - 2]), style=border_style)),
+        Seg(@rich.Segment(box_.get_top([width - 2]), style=border_style)),
       )
   }
   out.push(Seg(new_line))
@@ -271,27 +269,18 @@ pub impl @rich.Renderable for Panel with fn rich_console(self, console, options)
         border_style,
       )
       out.push(
-        Seg(
-          @rich.Segment::new(box_.bottom_left + box_.bottom, style=border_style),
-        ),
+        Seg(@rich.Segment(box_.bottom_left + box_.bottom, style=border_style)),
       )
       for s in console.render(t, options=child_options.update_width(width - 4)) {
         out.push(Seg(s))
       }
       out.push(
-        Seg(
-          @rich.Segment::new(
-            box_.bottom + box_.bottom_right,
-            style=border_style,
-          ),
-        ),
+        Seg(@rich.Segment(box_.bottom + box_.bottom_right, style=border_style)),
       )
     }
     _ =>
       out.push(
-        Seg(
-          @rich.Segment::new(box_.get_bottom([width - 2]), style=border_style),
-        ),
+        Seg(@rich.Segment(box_.get_bottom([width - 2]), style=border_style)),
       )
   }
   out.push(Seg(new_line))
@@ -318,5 +307,5 @@ pub impl @rich.Renderable for Panel with fn rich_measure(self, console, options)
       2
     Some(w) => w
   }
-  Some(@rich.Measurement::new(width, width))
+  Some(@rich.Measurement(width, width))
 }

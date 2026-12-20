@@ -5,13 +5,13 @@
 
 ///|
 fn app_frame(lineno : Int32, name : String) -> @traceback.Frame {
-  @traceback.Frame::new("/project/app.py", lineno, name)
+  @traceback.Frame("/project/app.py", lineno, name)
 }
 
 ///|
 /// level1() -> level2() -> 1 / 0, as in upstream `test_handler`.
 fn zero_division_stack(is_cause~ : Bool = false) -> @traceback.Stack {
-  @traceback.Stack::new("ZeroDivisionError", "division by zero", is_cause~, frames=[
+  @traceback.Stack("ZeroDivisionError", "division by zero", is_cause~, frames=[
     app_frame(8, "capture"),
     app_frame(29, "zero_division"),
     app_frame(25, "level1"),
@@ -25,8 +25,8 @@ fn print_to_string(
   renderable : &@rich.Renderable,
   color_system? : String?,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system?,
@@ -43,8 +43,8 @@ fn exception_text(
   show_locals~ : Bool = false,
   max_frames~ : Int32 = 100,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=100, environ={})
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=100, environ={})
   @traceback.print_exception(
     console,
     trace,
@@ -68,9 +68,9 @@ fn count(haystack : String, needle : String) -> Int32 {
 
 ///|
 test "handler" {
-  let trace = @traceback.Trace::new([zero_division_stack()])
+  let trace = @traceback.Trace([zero_division_stack()])
   let rendered_exception = print_to_string(
-    @traceback.Traceback::new(trace, source_reader=read_source),
+    @traceback.Traceback(trace, source_reader=read_source),
     color_system=None,
   )
   assert_true(rendered_exception.contains("Traceback"))
@@ -101,20 +101,20 @@ test "capture" {
       "{\"stacks\": [{\"exc_type\": \"ZeroDivisionError\", \"exc_value\": \"division by zero\", \"frames\": []}]}",
     ),
   )
-  let tb = @traceback.Traceback::new(trace)
+  let tb = @traceback.Traceback(trace)
   assert_eq(tb.trace.stacks[0].exc_type, "ZeroDivisionError")
 }
 
 ///|
 test "print_exception" {
-  let text = exception_text(@traceback.Trace::new([zero_division_stack()]))
+  let text = exception_text(@traceback.Trace([zero_division_stack()]))
   assert_true(text.contains("ZeroDivisionError"))
 }
 
 ///|
 test "print_exception_no_msg" {
-  let trace = @traceback.Trace::new([
-    @traceback.Stack::new("RuntimeError", "", frames=[
+  let trace = @traceback.Trace([
+    @traceback.Stack("RuntimeError", "", frames=[
       app_frame(8, "capture"),
       app_frame(33, "no_message"),
     ]),
@@ -127,11 +127,11 @@ test "print_exception_no_msg" {
 ///|
 test "print_exception_locals" {
   let locals : Map[String, @pretty.Node] = {
-    "console": @pretty.traverse(@pretty.Leaf::new("<console width=100 None>")),
+    "console": @pretty.traverse(@pretty.Leaf("<console width=100 None>")),
   }
-  let trace = @traceback.Trace::new([
-    @traceback.Stack::new("ZeroDivisionError", "division by zero", frames=[
-      @traceback.Frame::new("/project/app.py", 8, "capture", locals~),
+  let trace = @traceback.Trace([
+    @traceback.Stack("ZeroDivisionError", "division by zero", frames=[
+      @traceback.Frame("/project/app.py", 8, "capture", locals~),
     ]),
   ])
   let text = exception_text(trace, show_locals=true)
@@ -142,11 +142,11 @@ test "print_exception_locals" {
 
 ///|
 test "syntax_error" {
-  let trace = @traceback.Trace::new([
-    @traceback.Stack::new(
+  let trace = @traceback.Trace([
+    @traceback.Stack(
       "SyntaxError",
       "'(' was never closed (<string>, line 1)",
-      syntax_error=@traceback.SyntaxErrorInfo::new(
+      syntax_error=@traceback.SyntaxErrorInfo(
         offset=1,
         filename="<string>",
         line="(2+2",
@@ -164,8 +164,8 @@ test "syntax_error" {
 ///|
 test "nested_exception" {
   let value_error_message = "ValueError because of ZeroDivisionError"
-  let trace = @traceback.Trace::new([
-    @traceback.Stack::new("ValueError", value_error_message, frames=[
+  let trace = @traceback.Trace([
+    @traceback.Stack("ValueError", value_error_message, frames=[
       app_frame(8, "capture"),
       app_frame(40, "nested"),
     ]),
@@ -187,8 +187,8 @@ test "nested_exception" {
 ///|
 test "caused_exception" {
   let value_error_message = "ValueError caused by ZeroDivisionError"
-  let trace = @traceback.Trace::new([
-    @traceback.Stack::new("ValueError", value_error_message, frames=[
+  let trace = @traceback.Trace([
+    @traceback.Stack("ValueError", value_error_message, frames=[
       app_frame(8, "capture"),
       app_frame(47, "caused"),
     ]),
@@ -208,10 +208,10 @@ test "caused_exception" {
 
 ///|
 test "filename_with_bracket" {
-  let trace = @traceback.Trace::new([
-    @traceback.Stack::new("ZeroDivisionError", "division by zero", frames=[
+  let trace = @traceback.Trace([
+    @traceback.Stack("ZeroDivisionError", "division by zero", frames=[
       app_frame(74, "string_code"),
-      @traceback.Frame::new("<string>", 1, "<module>"),
+      @traceback.Frame("<string>", 1, "<module>"),
     ]),
   ])
   assert_true(exception_text(trace).contains("<string>"))
@@ -219,10 +219,10 @@ test "filename_with_bracket" {
 
 ///|
 test "filename_not_a_file" {
-  let trace = @traceback.Trace::new([
-    @traceback.Stack::new("ZeroDivisionError", "division by zero", frames=[
+  let trace = @traceback.Trace([
+    @traceback.Stack("ZeroDivisionError", "division by zero", frames=[
       app_frame(78, "not_a_file"),
-      @traceback.Frame::new("string", 1, "<module>"),
+      @traceback.Frame("string", 1, "<module>"),
     ]),
   ])
   assert_true(exception_text(trace).contains("string"))
@@ -231,17 +231,17 @@ test "filename_not_a_file" {
 ///|
 test "traceback_console_theme_applies" {
   let (r, g, b) = (123, 234, 123)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     force_terminal=true,
     width=100,
     environ={ "COLORTERM": "truecolor" },
-    theme=@rich.Theme::new(styles={ "traceback.title": "rgb(\{r},\{g},\{b})" }),
+    theme=@rich.Theme(styles={ "traceback.title": "rgb(\{r},\{g},\{b})" }),
   )
   @traceback.print_exception(
     console,
-    @traceback.Trace::new([zero_division_stack()]),
+    @traceback.Trace([zero_division_stack()]),
     source_reader=read_source,
   )
   assert_true(
@@ -252,8 +252,8 @@ test "traceback_console_theme_applies" {
 ///|
 test "broken_str" {
   // upstream's `safe_str` gives this message when `str(exception)` fails
-  let trace = @traceback.Trace::new([
-    @traceback.Stack::new("BrokenStr", "<exception str() failed>", frames=[
+  let trace = @traceback.Trace([
+    @traceback.Stack("BrokenStr", "<exception str() failed>", frames=[
       app_frame(8, "capture"),
     ]),
   ])
@@ -294,8 +294,8 @@ test "recursive" {
     frames.push(app_frame(57, "recursive2"))
   }
   frames.push(app_frame(52, "recursive"))
-  let trace = @traceback.Trace::new([
-    @traceback.Stack::new(
+  let trace = @traceback.Trace([
+    @traceback.Stack(
       "RecursionError",
       "maximum recursion depth exceeded",
       frames~,
@@ -308,15 +308,15 @@ test "recursive" {
 
 ///|
 test "suppress" {
-  let traceback = @traceback.Traceback::new(
-    @traceback.Trace::new([zero_division_stack()]),
+  let traceback = @traceback.Traceback(
+    @traceback.Trace([zero_division_stack()]),
     suppress=["/usr/lib/python3/site-packages/pytest", "foo"],
   )
   assert_eq(traceback.suppress.length(), 2)
   assert_true(traceback.suppress[0].contains("pytest"))
   assert_true(traceback.suppress[1].contains("foo"))
   // paths are normalized
-  let traceback = @traceback.Traceback::new(@traceback.Trace::new([]), suppress=[
+  let traceback = @traceback.Traceback(@traceback.Trace([]), suppress=[
     "/a/./b//c/../d/",
   ])
   assert_eq(traceback.suppress, ["/a/b/d"])
@@ -346,7 +346,7 @@ test "traceback_finely_grained" {
 ///|
 test "notes" {
   let stack = zero_division_stack()
-  let trace = @traceback.Trace::new([{ ..stack, notes: ["Hello", "World"], }])
+  let trace = @traceback.Trace([{ ..stack, notes: ["Hello", "World"], }])
   assert_eq(trace.stacks[0].notes, ["Hello", "World"])
   let text = exception_text(trace)
   assert_true(text.contains("[NOTE] Hello\n[NOTE] World\n"))
@@ -358,12 +358,12 @@ test "json round trip" {
     "x": @pretty.traverse([1, 2, 3]),
     "s": @pretty.traverse("text"),
   }
-  let trace = @traceback.Trace::new([
-    @traceback.Stack::new(
+  let trace = @traceback.Trace([
+    @traceback.Stack(
       "ValueError",
       "bad",
       frames=[
-        @traceback.Frame::new(
+        @traceback.Frame(
           "/project/app.py",
           14,
           "divide",
@@ -374,11 +374,11 @@ test "json round trip" {
       ],
       notes=["note"],
     ),
-    @traceback.Stack::new(
+    @traceback.Stack(
       "SyntaxError",
       "invalid syntax",
       is_cause=true,
-      syntax_error=@traceback.SyntaxErrorInfo::new(
+      syntax_error=@traceback.SyntaxErrorInfo(
         offset=3,
         filename="/project/bad.py",
         line="x = = 1",
@@ -392,11 +392,11 @@ test "json round trip" {
   assert_eq(Json(again).stringify(), json.stringify())
   assert_eq(
     print_to_string(
-      @traceback.Traceback::new(again, source_reader=read_source),
+      @traceback.Traceback(again, source_reader=read_source),
       color_system=None,
     ),
     print_to_string(
-      @traceback.Traceback::new(trace, source_reader=read_source),
+      @traceback.Traceback(trace, source_reader=read_source),
       color_system=None,
     ),
   )
@@ -404,8 +404,8 @@ test "json round trip" {
 
 ///|
 test "print_error" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=60, environ={})
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=60, environ={})
   @traceback.print_error(
     console,
     @rich.ValueError("bad value"),

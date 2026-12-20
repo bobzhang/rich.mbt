@@ -24,7 +24,7 @@ pub fn Prompt::new(
   show_choices~ : Bool = true,
   get_input~ : InputFn = get_input,
 ) -> PromptBase[String] raise {
-  PromptBase::new(
+  PromptBase(
     prompt,
     console?,
     password~,
@@ -80,7 +80,7 @@ pub fn IntPrompt::new(
   show_choices~ : Bool = true,
   get_input~ : InputFn = get_input,
 ) -> PromptBase[Int32] raise {
-  PromptBase::new(
+  PromptBase(
     prompt,
     console?,
     password~,
@@ -137,7 +137,7 @@ pub fn FloatPrompt::new(
   show_choices~ : Bool = true,
   get_input~ : InputFn = get_input,
 ) -> PromptBase[Double] raise {
-  PromptBase::new(
+  PromptBase(
     prompt,
     console?,
     password~,
@@ -227,7 +227,7 @@ pub fn Confirm::new(
   show_choices~ : Bool = true,
   get_input~ : InputFn = get_input,
 ) -> PromptBase[Bool] raise {
-  PromptBase::new(
+  PromptBase(
     prompt,
     console?,
     password~,

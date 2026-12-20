@@ -66,7 +66,7 @@ pub(all) struct Segment {
 }
 
 ///|
-pub fn Segment::new(
+pub fn Segment::Segment(
   text : String,
   style? : Style,
   control? : Array[ControlCode],
@@ -491,9 +491,9 @@ pub fn Segment::set_shape(
     _ => lines.length()
   }
   let blank = if new_lines {
-    [Segment::new(space_string(width) + "\n", style?)]
+    [Segment(space_string(width) + "\n", style?)]
   } else {
-    [Segment::new(space_string(width), style?)]
+    [Segment(space_string(width), style?)]
   }
   // upstream adjusts *all* lines (the slice assignment replaces the
   // truncated list), so `height` only ever adds lines
@@ -781,7 +781,7 @@ pub struct Segments {
 
 ///|
 /// With `new_lines`, a new line is added after each segment.
-pub fn Segments::new(
+pub fn Segments::Segments(
   segments : Array[Segment],
   new_lines~ : Bool = false,
 ) -> Segments {
@@ -809,7 +809,7 @@ pub struct SegmentLines {
 
 ///|
 /// With `new_lines`, a new line is added after each line.
-pub fn SegmentLines::new(
+pub fn SegmentLines::SegmentLines(
   lines : Array[Array[Segment]],
   new_lines~ : Bool = false,
 ) -> SegmentLines {

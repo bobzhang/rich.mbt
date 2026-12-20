@@ -22,7 +22,7 @@ pub fn &Highlighter::apply(self : &Highlighter, text : &IntoText) -> Text raise 
 pub struct NullHighlighter {}
 
 ///|
-pub fn NullHighlighter::new() -> NullHighlighter {
+pub fn NullHighlighter::NullHighlighter() -> NullHighlighter {
   NullHighlighter::{ }
 }
 
@@ -41,7 +41,7 @@ pub struct RegexHighlighter {
 
 ///|
 /// Create a highlighter from regular expressions (Python `re` syntax).
-pub fn RegexHighlighter::new(
+pub fn RegexHighlighter::RegexHighlighter(
   highlights : Array[String],
   base_style~ : String = "",
 ) -> RegexHighlighter raise @regex.RegexError {
@@ -64,7 +64,7 @@ fn must_regex_highlighter(
   highlights : Array[String],
   base_style : String,
 ) -> RegexHighlighter {
-  RegexHighlighter::new(highlights, base_style~) catch {
+  RegexHighlighter(highlights, base_style~) catch {
     _ => abort("invalid built-in highlighter regex")
   }
 }
@@ -99,7 +99,7 @@ struct ReprHighlighter {
 }
 
 ///|
-pub fn ReprHighlighter::new() -> ReprHighlighter {
+pub fn ReprHighlighter::ReprHighlighter() -> ReprHighlighter {
   { inner: repr_highlighter_instance, }
 }
 
@@ -128,7 +128,7 @@ let json_highlighter_base : RegexHighlighter = must_regex_highlighter(
 pub struct JSONHighlighter {}
 
 ///|
-pub fn JSONHighlighter::new() -> JSONHighlighter {
+pub fn JSONHighlighter::JSONHighlighter() -> JSONHighlighter {
   JSONHighlighter::{ }
 }
 
@@ -179,7 +179,7 @@ struct ISO8601Highlighter {
 }
 
 ///|
-pub fn ISO8601Highlighter::new() -> ISO8601Highlighter {
+pub fn ISO8601Highlighter::ISO8601Highlighter() -> ISO8601Highlighter {
   { inner: iso8601_highlighter_instance, }
 }
 

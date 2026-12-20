@@ -13,8 +13,8 @@ fn render(
   max_depth? : Int32,
   overflow? : @rich.OverflowMethod,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width~,
     color_system=if color { Some("truecolor") } else { None },

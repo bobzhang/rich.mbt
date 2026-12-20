@@ -1,7 +1,7 @@
 ///|
 fn render(panel : &@rich.Renderable, width~ : Int32 = 50) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width~,
     color_system=Some("truecolor"),
@@ -16,7 +16,7 @@ fn render(panel : &@rich.Renderable, width~ : Int32 = 50) -> String raise {
 ///|
 test "panel basics" {
   assert_eq(
-    render(@panel.Panel::new("Hello, World", padding=[2, 4])),
+    render(@panel.Panel("Hello, World", padding=[2, 4])),
     "╭────────────────────────────────────────────────╮\n│                                                │\n│                                                │\n│    Hello, World                                │\n│                                                │\n│                                                │\n╰────────────────────────────────────────────────╯\n",
   )
   assert_eq(

@@ -49,6 +49,7 @@ pub(all) struct Color {
   number : Int32?
   triplet : ColorTriplet?
 }
+pub fn Color::Color(String, ColorType, number? : Int32, triplet? : ColorTriplet) -> Self
 pub fn Color::default() -> Self
 pub fn Color::downgrade(Self, ColorSystem) -> Self
 pub fn Color::from_ansi(Int32) -> Self
@@ -58,7 +59,6 @@ pub fn Color::get_ansi_codes(Self, foreground? : Bool) -> Array[String]
 pub fn Color::get_truecolor(Self, theme? : TerminalTheme, foreground? : Bool) -> ColorTriplet
 pub fn Color::is_default(Self) -> Bool
 pub fn Color::is_system_defined(Self) -> Bool
-pub fn Color::new(String, ColorType, number? : Int32, triplet? : ColorTriplet) -> Self
 pub fn Color::parse(String) -> Self raise ColorParseError
 pub fn Color::system(Self) -> ColorSystem
 pub impl Show for Color
@@ -79,8 +79,8 @@ pub(all) struct ColorTriplet {
   green : Int32
   blue : Int32
 }
+pub fn ColorTriplet::ColorTriplet(Int32, Int32, Int32) -> Self
 pub fn ColorTriplet::hex(Self) -> String
-pub fn ColorTriplet::new(Int32, Int32, Int32) -> Self
 pub fn ColorTriplet::normalized(Self) -> (Double, Double, Double)
 pub fn ColorTriplet::rgb(Self) -> String
 pub impl Show for ColorTriplet
@@ -98,18 +98,18 @@ pub fn ColorType::to_int(Self) -> Int32
 pub impl Show for ColorType
 
 type Palette
+pub fn Palette::Palette(Array[(Int32, Int32, Int32)]) -> Self
 pub fn Palette::at(Self, Int32) -> ColorTriplet
 pub fn Palette::colors(Self) -> Array[(Int32, Int32, Int32)]
 pub fn Palette::length(Self) -> Int32
 pub fn Palette::match_color(Self, ColorTriplet) -> Int32
-pub fn Palette::new(Array[(Int32, Int32, Int32)]) -> Self
 
 pub struct TerminalTheme {
   background_color : ColorTriplet
   foreground_color : ColorTriplet
   ansi_colors : Palette
 }
-pub fn TerminalTheme::new((Int32, Int32, Int32), (Int32, Int32, Int32), Array[(Int32, Int32, Int32)], bright? : Array[(Int32, Int32, Int32)]) -> Self
+pub fn TerminalTheme::TerminalTheme((Int32, Int32, Int32), (Int32, Int32, Int32), Array[(Int32, Int32, Int32)], bright? : Array[(Int32, Int32, Int32)]) -> Self
 
 // Type aliases
 

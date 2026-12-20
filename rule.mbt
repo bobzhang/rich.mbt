@@ -11,7 +11,7 @@ pub struct Rule {
 }
 
 ///|
-pub fn Rule::new(
+pub fn Rule::Rule(
   title? : &IntoText,
   characters~ : String = "─",
   style? : &IntoStyle,

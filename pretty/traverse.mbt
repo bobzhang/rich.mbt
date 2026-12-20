@@ -46,7 +46,7 @@ pub struct PrettyContext {
 
 ///|
 /// A fresh context for the root of a traversal.
-pub fn PrettyContext::new(
+pub fn PrettyContext::PrettyContext(
   max_length? : Int32,
   max_string? : Int32,
   max_depth? : Int32,
@@ -93,7 +93,7 @@ pub fn PrettyContext::reached_max_depth(self : PrettyContext) -> Bool {
 ///|
 /// An atomic node with the given repr.
 pub fn PrettyContext::leaf(self : PrettyContext, value_repr : String) -> Node {
-  Node::new(value_repr~, last=self.root)
+  Node(value_repr~, last=self.root)
 }
 
 ///|
@@ -146,7 +146,7 @@ pub fn PrettyContext::visit(
   f : () -> Node,
 ) -> Node {
   if self.visited.contains(id.id) {
-    return Node::new(value_repr="...")
+    return Node(value_repr="...")
   }
   self.visited.push(id.id)
   let node = f()
@@ -178,7 +178,7 @@ let pretty_id_counter : Ref[Int32] = { val: 0, }
 
 ///|
 /// A new unique identity.
-pub fn PrettyId::new() -> PrettyId {
+pub fn PrettyId::PrettyId() -> PrettyId {
   pretty_id_counter.val += 1
   { id: pretty_id_counter.val, }
 }
@@ -197,7 +197,7 @@ fn PrettyContext::container(
 ) -> Node {
   let node = self.guard_opt(id, () => {
     if self.reached_max_depth() {
-      Node::new(value_repr="\{open_brace}...\{close_brace}")
+      Node(value_repr="\{open_brace}...\{close_brace}")
     } else if count > 0 {
       let children = []
       let last_item_index = count - 1
@@ -211,13 +211,11 @@ fn PrettyContext::container(
         children.push(child_node)
       }
       if self.max_length is Some(max_length) && count > max_length {
-        children.push(
-          Node::new(value_repr="... +\{count - max_length}", last=true),
-        )
+        children.push(Node(value_repr="... +\{count - max_length}", last=true))
       }
-      Node::new(open_brace~, close_brace~, children~, last=self.root)
+      Node(open_brace~, close_brace~, children~, last=self.root)
     } else {
-      Node::new(empty~, children=[], last=self.root)
+      Node(empty~, children=[], last=self.root)
     }
   })
   node.is_tuple = is_tuple
@@ -300,5 +298,5 @@ pub fn[T : PrettyRepr] traverse(
   max_string? : Int32,
   max_depth? : Int32,
 ) -> Node {
-  value.pretty_node(PrettyContext::new(max_length?, max_string?, max_depth?))
+  value.pretty_node(PrettyContext(max_length?, max_string?, max_depth?))
 }

@@ -15,8 +15,8 @@ fn string_console(
   no_color? : Bool,
   style? : &@rich.IntoStyle,
 ) -> (@rich.Console, @rich.StringIO) raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width?,
     height?,
@@ -36,11 +36,9 @@ fn string_console(
 
 ///|
 test "test_dumb_terminal" {
-  let console = @rich.Console::new(force_terminal=true, environ={})
+  let console = @rich.Console(force_terminal=true, environ={})
   assert_true(console.color_system() is Some(_))
-  let console = @rich.Console::new(force_terminal=true, environ={
-    "TERM": "dumb",
-  })
+  let console = @rich.Console(force_terminal=true, environ={ "TERM": "dumb" })
   assert_eq(console.color_system(), None)
   let { width, height, } = console.size()
   assert_eq(width, 80)
@@ -56,7 +54,7 @@ test "test_soft_wrap" {
 
 ///|
 test "test_16color_terminal" {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     force_terminal=true,
     environ={ "TERM": "xterm-16color" },
     legacy_windows=false,
@@ -66,7 +64,7 @@ test "test_16color_terminal" {
 
 ///|
 test "test_truecolor_terminal" {
-  let console = @rich.Console::new(force_terminal=true, legacy_windows=false, environ={
+  let console = @rich.Console(force_terminal=true, legacy_windows=false, environ={
     "COLORTERM": "truecolor",
     "TERM": "xterm-16color",
   })
@@ -75,7 +73,7 @@ test "test_truecolor_terminal" {
 
 ///|
 test "test_kitty_terminal" {
-  let console = @rich.Console::new(force_terminal=true, legacy_windows=false, environ={
+  let console = @rich.Console(force_terminal=true, legacy_windows=false, environ={
     "TERM": "xterm-kitty",
   })
   assert_eq(console.color_system(), Some("256"))
@@ -128,19 +126,19 @@ test "test_console_options_update_height" {
 
 ///|
 test "test_init" {
-  let console = @rich.Console::new(color_system=None)
+  let console = @rich.Console(color_system=None)
   assert_true(console.color_system_enum() is None)
-  let console = @rich.Console::new(color_system=Some("standard"))
+  let console = @rich.Console(color_system=Some("standard"))
   assert_true(console.color_system_enum() is Some(Standard))
-  ignore(@rich.Console::new(color_system=Some("auto")))
+  ignore(@rich.Console(color_system=Some("auto")))
 }
 
 ///|
 test "test_size" {
-  let console = @rich.Console::new()
+  let console = @rich.Console()
   let { width: w, .. } = console.size()
   assert_eq(console.width(), w)
-  let console = @rich.Console::new(width=99, height=101, legacy_windows=false)
+  let console = @rich.Console(width=99, height=101, legacy_windows=false)
   let { width: w, height: h, } = console.size()
   assert_true(w == 99 && h == 101)
 }
@@ -149,7 +147,7 @@ test "test_size" {
 
 ///|
 test "test_repr" {
-  let console = @rich.Console::new(width=80, color_system=Some("truecolor"), environ={})
+  let console = @rich.Console(width=80, color_system=Some("truecolor"), environ={})
   assert_eq(console.repr(), "<console width=80 ColorSystem.TRUECOLOR>")
 }
 
@@ -238,8 +236,8 @@ test "test_print_json_indent_none" {
 
 ///|
 test "test_log" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -254,8 +252,8 @@ test "test_log" {
 
 ///|
 test "test_log_milliseconds" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     log_time_formatter=_ => @rich.Text::new(text="TIME"),
@@ -324,13 +322,13 @@ test "test_clear_no_terminal" {
 
 ///|
 test "test_get_style" {
-  let console = @rich.Console::new()
+  let console = @rich.Console()
   assert_true(console.get_style("repr.brace") == @rich.Style::new(bold=true))
 }
 
 ///|
 test "test_get_style_default" {
-  let console = @rich.Console::new()
+  let console = @rich.Console()
   assert_true(
     console.get_style("foobar", default=Def("red")) == @rich.Style::parse("red"),
   )
@@ -338,7 +336,7 @@ test "test_get_style_default" {
 
 ///|
 test "test_get_style_error" {
-  let console = @rich.Console::new()
+  let console = @rich.Console()
   try console.get_style("nosuchstyle") catch {
     MissingStyle(_) => ()
     e => fail("unexpected error \{e}")
@@ -369,7 +367,7 @@ test "test_control" {
 
 ///|
 test "test_capture" {
-  let console = @rich.Console::new(width=80)
+  let console = @rich.Console(width=80)
   let result = console.capture(() => console.print("Hello"))
   assert_eq(result, "Hello\n")
 }
@@ -434,17 +432,14 @@ fn panel_console(width : Int32) -> (@rich.Console, @rich.StringIO) raise {
 ///|
 test "test_justify_renderable_none" {
   let (console, file) = panel_console(20)
-  console.print(@panel.Panel::new("FOO", expand=false, padding=[0]))
+  console.print(@panel.Panel("FOO", expand=false, padding=[0]))
   assert_eq(file.getvalue(), "╭───╮\n│FOO│\n╰───╯\n")
 }
 
 ///|
 test "test_justify_renderable_left" {
   let (console, file) = panel_console(10)
-  console.print(
-    @panel.Panel::new("FOO", expand=false, padding=[0]),
-    justify=Left,
-  )
+  console.print(@panel.Panel("FOO", expand=false, padding=[0]), justify=Left)
   assert_eq(
     file.getvalue(),
     "╭───╮     \n│FOO│     \n╰───╯     \n",
@@ -454,10 +449,7 @@ test "test_justify_renderable_left" {
 ///|
 test "test_justify_renderable_center" {
   let (console, file) = panel_console(10)
-  console.print(
-    @panel.Panel::new("FOO", expand=false, padding=[0]),
-    justify=Center,
-  )
+  console.print(@panel.Panel("FOO", expand=false, padding=[0]), justify=Center)
   assert_eq(
     file.getvalue(),
     "  ╭───╮   \n  │FOO│   \n  ╰───╯   \n",
@@ -467,10 +459,7 @@ test "test_justify_renderable_center" {
 ///|
 test "test_justify_renderable_right" {
   let (console, file) = panel_console(20)
-  console.print(
-    @panel.Panel::new("FOO", expand=false, padding=[0]),
-    justify=Right,
-  )
+  console.print(@panel.Panel("FOO", expand=false, padding=[0]), justify=Right)
   assert_eq(
     file.getvalue(),
     "               ╭───╮\n               │FOO│\n               ╰───╯\n",
@@ -479,7 +468,7 @@ test "test_justify_renderable_right" {
 
 ///|
 fn record_console(width~ : Int32 = 100) -> @rich.Console raise {
-  @rich.Console::new(record=true, width~, file=@rich.NullFile::new(), environ={})
+  @rich.Console(record=true, width~, file=@rich.NullFile(), environ={})
 }
 
 ///|
@@ -597,7 +586,7 @@ test "test_soft_wrap_print" {
 
 ///|
 test "test_bell" {
-  let console = @rich.Console::new(force_terminal=true, environ={})
+  let console = @rich.Console(force_terminal=true, environ={})
   console.begin_capture()
   console.bell()
   assert_eq(console.end_capture(), "\u{07}")
@@ -615,7 +604,7 @@ impl @rich.Pager for MockPager with fn show(self, content) {
 
 ///|
 test "test_pager" {
-  let console = @rich.Console::new(width=80, environ={})
+  let console = @rich.Console(width=80, environ={})
   let pager_content : Ref[String?] = Ref(None)
   let pager = MockPager::{ content: pager_content, }
   console.pager(() => console.print("[bold]Hello World"), pager~)
@@ -631,7 +620,7 @@ test "test_pager" {
 
 ///|
 test "test_out" {
-  let console = @rich.Console::new(width=10, environ={})
+  let console = @rich.Console(width=10, environ={})
   console.begin_capture()
   console.out_many(Array::make(5, "foo bar"), sep=".", end="X")
   assert_eq(console.end_capture(), "foo bar.foo bar.foo bar.foo bar.foo barX")
@@ -641,11 +630,9 @@ test "test_out" {
 test "test_render_group" {
   let renderables : Array[&@rich.Renderable] = []
   for _ in 0..<4 {
-    renderables.push(
-      @rich.Group::new(["one", "two", "three", "four"], fit=false),
-    )
+    renderables.push(@rich.Group(["one", "two", "three", "four"], fit=false))
   }
-  let console = @rich.Console::new(width=42, environ={})
+  let console = @rich.Console(width=42, environ={})
   let { minimum: min_width, .. } = @rich.measure_renderables(
     console,
     console.options(),
@@ -658,9 +645,9 @@ test "test_render_group" {
 test "test_render_group_fit" {
   let renderables : Array[&@rich.Renderable] = []
   for _ in 0..<4 {
-    renderables.push(@rich.Group::new(["one", "two", "three", "four"]))
+    renderables.push(@rich.Group(["one", "two", "three", "four"]))
   }
-  let console = @rich.Console::new(width=42, environ={})
+  let console = @rich.Console(width=42, environ={})
   let { minimum: min_width, .. } = @rich.measure_renderables(
     console,
     console.options(),
@@ -671,7 +658,7 @@ test "test_render_group_fit" {
 
 ///|
 test "test_get_time" {
-  let console = @rich.Console::new(get_time=() => 99.0, get_datetime=() => {
+  let console = @rich.Console(get_time=() => 99.0, get_datetime=() => {
     142214400.0
   })
   assert_eq((console.get_time)(), 99.0)
@@ -701,7 +688,7 @@ test "test_quiet" {
 
 ///|
 test "test_screen" {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     color_system=None,
     force_terminal=true,
     force_interactive=true,
@@ -716,7 +703,7 @@ test "test_screen" {
 
 ///|
 test "test_screen_update" {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     width=20,
     height=4,
     color_system=Some("truecolor"),
@@ -736,19 +723,19 @@ test "test_screen_update" {
 
 ///|
 test "test_height" {
-  let console = @rich.Console::new(width=80, height=46)
+  let console = @rich.Console(width=80, height=46)
   assert_eq(console.height(), 46)
 }
 
 ///|
 test "test_columns_env" {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     environ={ "COLUMNS": "314" },
     legacy_windows=false,
   )
   assert_eq(console.width(), 314)
   // width take precedence
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     width=40,
     environ={ "COLUMNS": "314" },
     legacy_windows=false,
@@ -756,7 +743,7 @@ test "test_columns_env" {
   assert_eq(console.width(), 40)
   // Should not fail
   ignore(
-    @rich.Console::new(
+    @rich.Console(
       width=40,
       environ={ "COLUMNS": "broken" },
       legacy_windows=false,
@@ -766,25 +753,25 @@ test "test_columns_env" {
 
 ///|
 test "test_lines_env" {
-  let console = @rich.Console::new(environ={ "LINES": "220" })
+  let console = @rich.Console(environ={ "LINES": "220" })
   assert_eq(console.height(), 220)
   // height take precedence
-  let console = @rich.Console::new(height=40, environ={ "LINES": "220" })
+  let console = @rich.Console(height=40, environ={ "LINES": "220" })
   assert_eq(console.height(), 40)
   // Should not fail
-  ignore(@rich.Console::new(width=40, environ={ "LINES": "broken" }))
+  ignore(@rich.Console(width=40, environ={ "LINES": "broken" }))
 }
 
 ///|
 test "test_screen_update_class" {
-  let screen_update = @rich.ScreenUpdate::new(
-    [[@rich.Segment::new("foo")], [@rich.Segment::new("bar")]],
+  let screen_update = @rich.ScreenUpdate(
+    [[@rich.Segment("foo")], [@rich.Segment("bar")]],
     5,
     10,
   )
   assert_eq(screen_update.x, 5)
   assert_eq(screen_update.y, 10)
-  let console = @rich.Console::new(force_terminal=true, environ={})
+  let console = @rich.Console(force_terminal=true, environ={})
   console.begin_capture()
   console.print(screen_update)
   let result = console.end_capture()
@@ -793,7 +780,7 @@ test "test_screen_update_class" {
 
 ///|
 test "test_is_alt_screen" {
-  let console = @rich.Console::new(force_terminal=true, environ={})
+  let console = @rich.Console(force_terminal=true, environ={})
   assert_true(!console.is_alt_screen())
   let inside = Ref(false)
   console.capture(() => {
@@ -806,14 +793,14 @@ test "test_is_alt_screen" {
 
 ///|
 test "test_set_console_title" {
-  let console = @rich.Console::new(force_terminal=true, environ={})
+  let console = @rich.Console(force_terminal=true, environ={})
   let result = console.capture(() => console.set_window_title("hello") |> ignore)
   assert_eq(result, "\u{1b}]0;hello\u{07}")
 }
 
 ///|
 test "test_update_screen" {
-  let console = @rich.Console::new(force_terminal=true, width=20, height=5, environ={})
+  let console = @rich.Console(force_terminal=true, width=20, height=5, environ={})
   try console.update_screen("foo") catch {
     @rich.NoAltScreen(_) => ()
     e => fail("unexpected error \{e}")
@@ -832,7 +819,7 @@ test "test_update_screen" {
 
 ///|
 test "test_update_screen_lines" {
-  let console = @rich.Console::new(force_terminal=true, width=20, height=5, environ={})
+  let console = @rich.Console(force_terminal=true, width=20, height=5, environ={})
   try console.update_screen_lines([]) catch {
     @rich.NoAltScreen(_) => ()
     e => fail("unexpected error \{e}")
@@ -843,7 +830,7 @@ test "test_update_screen_lines" {
 
 ///|
 test "test_update_options_markup" {
-  let console = @rich.Console::new()
+  let console = @rich.Console()
   let options = console.options()
   assert_eq(options.update(markup=Some(false)).markup, Some(false))
   assert_eq(options.update(markup=Some(true)).markup, Some(true))
@@ -851,14 +838,14 @@ test "test_update_options_markup" {
 
 ///|
 test "test_print_width_zero" {
-  let console = @rich.Console::new(width=80)
+  let console = @rich.Console(width=80)
   let result = console.capture(() => console.print("Hello", width=0))
   assert_eq(result, "")
 }
 
 ///|
 test "test_size_properties" {
-  let console = @rich.Console::new(width=80, height=25, legacy_windows=false)
+  let console = @rich.Console(width=80, height=25, legacy_windows=false)
   assert_eq(console.size(), { width: 80, height: 25, })
   console.set_size(10, 20)
   assert_eq(console.size(), { width: 10, height: 20, })
@@ -870,7 +857,7 @@ test "test_size_properties" {
 
 ///|
 test "test_print_newline_start" {
-  let console = @rich.Console::new(width=80, height=25)
+  let console = @rich.Console(width=80, height=25)
   console.begin_capture()
   console.print("Foo", new_line_start=true)
   console.print("Foo\nbar\n", new_line_start=true)
@@ -882,7 +869,7 @@ test "test_print_newline_start" {
 
 ///|
 test "test_detect_color_system" {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     environ={ "TERM": "rxvt-unicode-256color" },
     force_terminal=true,
   )
@@ -894,12 +881,12 @@ struct Panels {}
 
 ///|
 impl @rich.Renderable for Panels with fn rich_console(_self, _console, _options) {
-  [Child(@panel.Panel::new("foo")), Child(@panel.Panel::new("bar"))]
+  [Child(@panel.Panel("foo")), Child(@panel.Panel("bar"))]
 }
 
 ///|
 test "test_reset_height" {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     force_terminal=true,
     color_system=Some("truecolor"),
     width=20,
@@ -908,7 +895,7 @@ test "test_reset_height" {
     environ={},
   )
   let result = console.capture(() => {
-    console.print(@panel.Panel::new(Panels::{ }), height=12)
+    console.print(@panel.Panel(Panels::{ }), height=12)
   })
   let expected = "╭──────────────────╮\n│ ╭──────────────╮ │\n│ │ foo          │ │\n│ ╰──────────────╯ │\n│ ╭──────────────╮ │\n│ │ bar          │ │\n│ ╰──────────────╯ │\n│                  │\n│                  │\n│                  │\n│                  │\n╰──────────────────╯\n"
   assert_eq(result, expected)
@@ -916,7 +903,7 @@ test "test_reset_height" {
 
 ///|
 test "test_render_lines_height_minus_vertical_pad_is_negative" {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     force_terminal=true,
     color_system=Some("truecolor"),
     width=20,
@@ -926,18 +913,12 @@ test "test_render_lines_height_minus_vertical_pad_is_negative" {
   )
   let options = console.options().update_height(1)
   // Ensuring that no exception is raised...
-  console.render_lines(@rich.Padding::new("hello", pad=[1, 0]), options~)
-  |> ignore
+  console.render_lines(@rich.Padding("hello", pad=[1, 0]), options~) |> ignore
 }
 
 ///|
 test "test_recording_no_stdout_and_no_stderr_files" {
-  let console = @rich.Console::new(
-    record=true,
-    file=@rich.NullFile::new(),
-    width=80,
-    environ={},
-  )
+  let console = @rich.Console(record=true, file=@rich.NullFile(), width=80, environ={})
   console.print("hello world")
   let text = console.export_text()
   assert_eq(text, "hello world\n")
@@ -945,7 +926,7 @@ test "test_recording_no_stdout_and_no_stderr_files" {
 
 ///|
 test "test_capturing_no_stdout_and_no_stderr_files" {
-  let console = @rich.Console::new(file=@rich.NullFile::new(), width=80, environ={})
+  let console = @rich.Console(file=@rich.NullFile(), width=80, environ={})
   let result = console.capture(() => console.print("hello world"))
   assert_eq(result, "hello world\n")
 }
@@ -953,8 +934,8 @@ test "test_capturing_no_stdout_and_no_stderr_files" {
 ///|
 test "test_force_color_jupyter" {
   // FORCE_COLOR above doesn't happen in a Jupyter kernel
-  let console = @rich.Console::new(
-    file=@rich.StringIO::new(),
+  let console = @rich.Console(
+    file=@rich.StringIO(),
     environ={ "FORCE_COLOR": "1" },
     force_jupyter=true,
   )
@@ -963,7 +944,7 @@ test "test_force_color_jupyter" {
 
 ///|
 test "test_force_color" {
-  let console = @rich.Console::new(file=@rich.StringIO::new(), environ={
+  let console = @rich.Console(file=@rich.StringIO(), environ={
     "FORCE_COLOR": "1",
     "TERM": "xterm-256color",
     "COLORTERM": "truecolor",
@@ -976,8 +957,8 @@ test "test_force_color" {
 
 ///|
 test "test_reenable_highlighting" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     environ={
       "FORCE_COLOR": "1",
@@ -1018,26 +999,26 @@ test "test_capture_and_record" {
 ///|
 test "test_tty_interactive" {
   // Bytes file, not interactive
-  let console = @rich.Console::new(file=@rich.StringIO::new(), environ={})
+  let console = @rich.Console(file=@rich.StringIO(), environ={})
   assert_true(!console.is_interactive)
   // Bytes file, force interactive
-  let console = @rich.Console::new(file=@rich.StringIO::new(), environ={
+  let console = @rich.Console(file=@rich.StringIO(), environ={
     "TTY_INTERACTIVE": "1",
   })
   assert_true(console.is_interactive)
   // Force tty compatible, should be interactive
-  let console = @rich.Console::new(file=@rich.StringIO::new(), environ={
+  let console = @rich.Console(file=@rich.StringIO(), environ={
     "TTY_COMPATIBLE": "1",
   })
   assert_true(console.is_interactive)
   // Force tty compatible, force not interactive
-  let console = @rich.Console::new(file=@rich.StringIO::new(), environ={
+  let console = @rich.Console(file=@rich.StringIO(), environ={
     "TTY_COMPATIBLE": "1",
     "TTY_INTERACTIVE": "0",
   })
   assert_true(!console.is_interactive)
   // Bytes file, Unknown value of TTY_INTERACTIVE should still auto-detect
-  let console = @rich.Console::new(file=@rich.StringIO::new(), environ={
+  let console = @rich.Console(file=@rich.StringIO(), environ={
     "TTY_INTERACTIVE": "foo",
   })
   assert_true(!console.is_interactive)
@@ -1084,7 +1065,7 @@ impl @rich.ConsoleFile for AsciiFile with fn encoding(_self) {
 test "ascii encoding substitutes boxes and rules" {
   // computed with upstream Rich and a file whose encoding is "ascii"
   let file = AsciiFile::{ buffer: StringBuilder(), }
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=None,
@@ -1092,11 +1073,11 @@ test "ascii encoding substitutes boxes and rules" {
     environ={},
   )
   assert_eq(console.encoding(), "ascii")
-  let table = @rich.Table::new(headers=["a", "b"])
+  let table = @rich.Table(headers=["a", "b"])
   table.add_row(["1", "2"])
   console.print(table)
   console.rule(title="x")
-  console.print(@rich.Rule::new(characters="*"))
+  console.print(@rich.Rule(characters="*"))
   console.print("café")
   assert_eq(
     file.buffer.to_string(),
@@ -1107,8 +1088,8 @@ test "ascii encoding substitutes boxes and rules" {
 ///|
 test "legacy windows boxes and windows colors" {
   // computed with upstream Rich
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("windows"),
@@ -1117,7 +1098,7 @@ test "legacy windows boxes and windows colors" {
     environ={},
   )
   assert_eq(console.size(), { width: 20, height: 25, })
-  let table = @rich.Table::new(headers=["a", "b"], border_style="#ff8800")
+  let table = @rich.Table(headers=["a", "b"], border_style="#ff8800")
   table.add_row(["[on #123456]1", "[bold bright_red]2"])
   console.print(table)
   console.rule(title="x")
@@ -1131,7 +1112,7 @@ test "legacy windows boxes and windows colors" {
 test "test_tty_compatible" {
   // Console file is not a TTY
   let file = fake_file(false)
-  let console = @rich.Console::new(file~, environ={})
+  let console = @rich.Console(file~, environ={})
   // Not a TTY, so is_terminal should be False
   assert_true(!console.is_terminal())
   // Should have called isatty to auto-detect tty support
@@ -1139,7 +1120,7 @@ test "test_tty_compatible" {
 
   // Not a terminal
   let file = fake_file(false)
-  let console = @rich.Console::new(file~, environ={ "TTY_COMPATIBLE": "1" })
+  let console = @rich.Console(file~, environ={ "TTY_COMPATIBLE": "1" })
   // env TTY_COMPATIBLE=1 should report that it is a terminal
   assert_true(console.is_terminal())
   // Should not have called file.isattry
@@ -1147,7 +1128,7 @@ test "test_tty_compatible" {
 
   // File is a fake TTY
   let file = fake_file(true)
-  let console = @rich.Console::new(file~, environ={})
+  let console = @rich.Console(file~, environ={})
   // Should report True
   assert_true(console.is_terminal())
   // Should have auto-detected
@@ -1155,7 +1136,7 @@ test "test_tty_compatible" {
 
   // File is a fake TTY
   let file = fake_file(true)
-  let console = @rich.Console::new(file~, environ={ "TTY_COMPATIBLE": "" })
+  let console = @rich.Console(file~, environ={ "TTY_COMPATIBLE": "" })
   // Blank TTY_COMPATIBLE should auto-detect, so is_terminal is True
   assert_true(console.is_terminal())
   // Should have auto-detected
@@ -1163,9 +1144,7 @@ test "test_tty_compatible" {
 
   // File is a fake TTY
   let file = fake_file(true)
-  let console = @rich.Console::new(file~, environ={
-    "TTY_COMPATIBLE": "whatever",
-  })
+  let console = @rich.Console(file~, environ={ "TTY_COMPATIBLE": "whatever" })
   // Any pother value should auto-detect
   assert_true(console.is_terminal())
   // Should have auto-detected
@@ -1173,7 +1152,7 @@ test "test_tty_compatible" {
 
   // TTY_COMPATIBLE should override file.isattry
   let file = fake_file(true)
-  let console = @rich.Console::new(file~, environ={ "TTY_COMPATIBLE": "0" })
+  let console = @rich.Console(file~, environ={ "TTY_COMPATIBLE": "0" })
   // Should report that it is *not* a terminal
   assert_true(!console.is_terminal())
   // Should not have auto-detected

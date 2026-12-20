@@ -70,7 +70,7 @@ struct StringIO {
 
 ///|
 /// Create an in-memory file. With `isatty`, it claims to be a terminal.
-pub fn StringIO::new(isatty~ : Bool = false) -> StringIO {
+pub fn StringIO::StringIO(isatty~ : Bool = false) -> StringIO {
   { buffer: StringBuilder(), tty: isatty, }
 }
 
@@ -101,7 +101,7 @@ pub impl ConsoleFile for StringIO with fn isatty(self) {
 pub struct NullFile {}
 
 ///|
-pub fn NullFile::new() -> NullFile {
+pub fn NullFile::NullFile() -> NullFile {
   NullFile::{ }
 }
 
@@ -123,13 +123,13 @@ pub struct NewLine {
 }
 
 ///|
-pub fn NewLine::new(count~ : Int32 = 1) -> NewLine {
+pub fn NewLine::NewLine(count~ : Int32 = 1) -> NewLine {
   { count, }
 }
 
 ///|
 pub impl Renderable for NewLine with fn rich_console(self, _console, _options) {
-  [Seg(Segment::new("\n".repeat(self.count)))]
+  [Seg(Segment("\n".repeat(self.count)))]
 }
 
 ///|
@@ -141,7 +141,7 @@ pub struct ScreenUpdate {
 }
 
 ///|
-pub fn ScreenUpdate::new(
+pub fn ScreenUpdate::ScreenUpdate(
   lines : Array[Array[Segment]],
   x : Int32,
   y : Int32,
@@ -174,7 +174,7 @@ pub struct Group {
 }
 
 ///|
-pub fn Group::new(
+pub fn Group::Group(
   renderables : Array[&Renderable],
   fit~ : Bool = true,
 ) -> Group {
@@ -276,7 +276,7 @@ pub(all) struct Console {
 /// color. `environ` replaces the process environment (for testing).
 /// `log_time_formatter` (upstream: a callable `log_time_format`) formats
 /// the time of `log` instead of `log_time_format`.
-pub fn Console::new(
+pub fn Console::Console(
   color_system~ : String? = Some("auto"),
   force_terminal? : Bool,
   force_jupyter? : Bool,
@@ -345,7 +345,7 @@ pub fn Console::new(
     style: style_opt(style),
     highlighter: match highlighter {
       Some(h) => h
-      None => ReprHighlighter::new()
+      None => ReprHighlighter()
     },
     get_datetime: match get_datetime {
       Some(f) => f
@@ -364,7 +364,7 @@ pub fn Console::new(
     color_system_: None,
     force_terminal,
     environ,
-    log_render: LogRender::new(
+    log_render: LogRender(
       show_time=log_time,
       show_path=log_path,
       time_format=log_time_format,
@@ -372,7 +372,7 @@ pub fn Console::new(
     ),
     buffer: [],
     buffer_index: 0,
-    theme_stack: ThemeStack::new(theme.unwrap_or(default_theme)),
+    theme_stack: ThemeStack(theme.unwrap_or(default_theme)),
     record_buffer: [],
     render_hooks: [],
     live_stack: [],
@@ -749,7 +749,7 @@ pub fn Console::bell(self : Console) -> Unit raise {
 /// Write new line(s).
 pub fn Console::line(self : Console, count~ : Int32 = 1) -> Unit raise {
   guard count >= 0 else { raise ValueError("count must be >= 0") }
-  self.print(NewLine::new(count~))
+  self.print(NewLine(count~))
 }
 
 ///|
@@ -826,7 +826,7 @@ pub fn Console::screen_context(
   {
     console: self,
     hide_cursor,
-    screen: Screen::new([], style=style_or_empty(style)),
+    screen: Screen([], style=style_or_empty(style)),
     changed: false,
   }
 }
@@ -840,7 +840,7 @@ pub fn ScreenContext::update(
 ) -> Unit raise {
   if renderables.length() > 0 {
     self.screen.renderable = if renderables.length() > 1 {
-      (Group::new(renderables) : &Renderable)
+      (Group(renderables) : &Renderable)
     } else {
       renderables[0]
     }
@@ -1000,12 +1000,9 @@ pub fn Console::render_lines(
     let extra_lines = h - lines.length()
     if extra_lines > 0 {
       let pad_line = if new_lines {
-        [
-          Segment::new(space_string(render_options.max_width), style?),
-          Segment::new("\n"),
-        ]
+        [Segment(space_string(render_options.max_width), style?), Segment("\n")]
       } else {
-        [Segment::new(space_string(render_options.max_width), style?)]
+        [Segment(space_string(render_options.max_width), style?)]
       }
       for _ in 0..<extra_lines {
         lines.push(pad_line)
@@ -1123,9 +1120,9 @@ fn Console::collect_renderables(
   let text : Array[Text] = []
   fn append(renderable : &Renderable) -> Unit {
     match justify {
-      Some(Left) => renderables.push(Align::new(renderable, Left))
-      Some(Center) => renderables.push(Align::new(renderable, Center))
-      Some(Right) => renderables.push(Align::new(renderable, Right))
+      Some(Left) => renderables.push(Align(renderable, Left))
+      Some(Center) => renderables.push(Align(renderable, Center))
+      Some(Right) => renderables.push(Align(renderable, Right))
       _ => renderables.push(renderable)
     }
   }
@@ -1134,7 +1131,7 @@ fn Console::collect_renderables(
     (highlight is None && self.highlight_) {
     self.highlighter
   } else {
-    NullHighlighter::new()
+    NullHighlighter()
   }
   fn check_text() {
     if !text.is_empty() {
@@ -1158,7 +1155,7 @@ fn Console::collect_renderables(
   check_text()
   if self.style is Some(style) {
     let style = self.get_style(style)
-    return renderables.map(r => (Styled::new(r, style) : &Renderable))
+    return renderables.map(r => (Styled(r, style) : &Renderable))
   }
   renderables
 }
@@ -1172,7 +1169,7 @@ pub fn Console::rule(
   style? : &IntoStyle,
   align~ : AlignMethod = Center,
 ) -> Unit raise {
-  let rule = Rule::new(
+  let rule = Rule(
     title=match title {
       Some(t) => t
       None => ""
@@ -1302,7 +1299,7 @@ pub fn Console::print_many(
 ) -> Unit raise {
   let objects : ArrayView[&Renderable] = if objects.length() == 0 {
     if end == "\n" {
-      [NewLine::new()]
+      [NewLine()]
     } else {
       [""]
     }
@@ -1408,7 +1405,7 @@ pub fn Console::print_json(
 ) -> Unit raise {
   let renderable = match json {
     Some(j) =>
-      JSON::new(j, indent~, indent_str?, highlight~, ensure_ascii~, sort_keys~)
+      JSON(j, indent~, indent_str?, highlight~, ensure_ascii~, sort_keys~)
     None =>
       JSON::from_data(
         data.unwrap_or(Json::null()),
@@ -1464,7 +1461,7 @@ pub fn Console::update_screen_lines(
   if !self.is_alt_screen() {
     raise NoAltScreen("Alt screen must be enabled to call update_screen")
   }
-  let screen_update = ScreenUpdate::new(lines, x, y)
+  let screen_update = ScreenUpdate(lines, x, y)
   let segments = self.render(screen_update)
   self.buffer.append(segments)
   self.check_buffer()
@@ -1527,7 +1524,7 @@ pub fn Console::log_many(
   loc~ : SourceLoc,
 ) -> Unit raise {
   let objects : ArrayView[&Renderable] = if objects.length() == 0 {
-    [NewLine::new()]
+    [NewLine()]
   } else {
     objects
   }
@@ -1546,7 +1543,7 @@ pub fn Console::log_many(
     )
     if style is Some(style) {
       let style = style.into_style_type()
-      renderables = renderables.map(r => (Styled::new(r, style) : &Renderable))
+      renderables = renderables.map(r => (Styled(r, style) : &Renderable))
     }
     let (filename, line_no) = parse_source_loc(loc)
     let link_path = if filename.has_prefix("<") { None } else { Some(filename) }
@@ -1857,7 +1854,7 @@ pub fn Console::pager(
 ) -> Unit raise {
   let pager : &Pager = match pager {
     Some(p) => p
-    None => SystemPager::new()
+    None => SystemPager()
   }
   self.enter_buffer()
   {

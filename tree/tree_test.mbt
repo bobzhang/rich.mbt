@@ -9,7 +9,7 @@ fn capture(
   legacy_windows~ : Bool = false,
   file? : &@rich.ConsoleFile,
 ) -> String raise {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     color_system?,
     force_terminal?,
     width~,
@@ -24,20 +24,20 @@ fn capture(
 
 ///|
 test "render single node" {
-  let tree = @tree.Tree::new("foo")
+  let tree = @tree.Tree("foo")
   assert_eq(capture(tree, color_system=None), "foo\n")
 }
 
 ///|
 test "render single branch" {
-  let tree = @tree.Tree::new("foo")
+  let tree = @tree.Tree("foo")
   ignore(tree.add("bar"))
   assert_eq(capture(tree, color_system=None), "foo\n└── bar\n")
 }
 
 ///|
 test "render double branch" {
-  let tree = @tree.Tree::new("foo")
+  let tree = @tree.Tree("foo")
   ignore(tree.add("bar"))
   ignore(tree.add("baz"))
   assert_eq(
@@ -65,16 +65,16 @@ impl @rich.ConsoleFile for AsciiFile with fn encoding(_self) {
 
 ///|
 test "render ascii" {
-  let tree = @tree.Tree::new("foo")
+  let tree = @tree.Tree("foo")
   ignore(tree.add("bar"))
   ignore(tree.add("baz"))
-  let file : AsciiFile = { io: @rich.StringIO::new(), }
+  let file : AsciiFile = { io: @rich.StringIO(), }
   assert_eq(capture(tree, color_system=None, file~), "foo\n+-- bar\n`-- baz\n")
 }
 
 ///|
 fn styled_tree(hide_root~ : Bool = false) -> @tree.Tree {
-  let tree = @tree.Tree::new("foo", hide_root~)
+  let tree = @tree.Tree("foo", hide_root~)
   ignore(tree.add("bar", style="italic"))
   let baz_tree = tree.add("baz", guide_style="bold red", style="on blue")
   ignore(baz_tree.add("1"))
@@ -131,10 +131,10 @@ test "render tree hide root win32" {
 
 ///|
 test "tree measure" {
-  let tree = @tree.Tree::new("foo")
+  let tree = @tree.Tree("foo")
   ignore(tree.add("bar"))
   ignore(tree.add("mushroom risotto"))
-  let console = @rich.Console::new(environ={})
+  let console = @rich.Console(environ={})
   let measurement = @rich.Measurement::get(console, console.options(), tree)
-  assert_eq(measurement, @rich.Measurement::new(12, 20))
+  assert_eq(measurement, @rich.Measurement(12, 20))
 }

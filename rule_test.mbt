@@ -2,16 +2,16 @@
 
 ///|
 test "test_rule" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width=16,
     file~,
     force_terminal=true,
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new())
-  console.print(@rich.Rule::new(title="foo"))
+  console.print(@rich.Rule())
+  console.print(@rich.Rule(title="foo"))
   console.rule(title=@rich.Text::new(text="foo", style="bold"))
   console.rule(title="foobarbazeggfoobarbazegg")
   let expected = "\u{1b}[92m────────────────\u{1b}[0m\n" +
@@ -25,8 +25,8 @@ test "test_rule" {
 
 ///|
 test "test_rule_align" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(width=16, file~, legacy_windows=false, environ={})
+  let file = @rich.StringIO()
+  let console = @rich.Console(width=16, file~, legacy_windows=false, environ={})
   console.rule(title="foo")
   console.rule(title="foo", align=Left)
   console.rule(title="foo", align=Center)
@@ -38,8 +38,8 @@ test "test_rule_align" {
 
 ///|
 test "test_rule_cjk" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width=16,
     file~,
     force_terminal=true,
@@ -53,8 +53,8 @@ test "test_rule_cjk" {
 
 ///|
 fn rule_console(width : Int32) -> (@rich.Console, @rich.StringIO) raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(width~, file~, record=true, environ={})
+  let file = @rich.StringIO()
+  let console = @rich.Console(width~, file~, record=true, environ={})
   (console, file)
 }
 
@@ -106,8 +106,8 @@ test "test_rule_just_enough_width_available_for_title" {
 
 ///|
 test "test_characters" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width=16,
     file~,
     force_terminal=true,
@@ -117,7 +117,7 @@ test "test_characters" {
   )
   console.rule(characters="+*")
   console.rule(title="foo", characters="+*")
-  console.print(@rich.Rule::new(characters=".,"))
+  console.print(@rich.Rule(characters=".,"))
   let expected = "+*+*+*+*+*+*+*+*\n" +
     "+*+*+ foo +*+*+*\n" +
     ".,.,.,.,.,.,.,.,\n"
@@ -126,13 +126,13 @@ test "test_characters" {
 
 ///|
 test "test_repr" {
-  let rule = @rich.Rule::new(title="foo")
+  let rule = @rich.Rule(title="foo")
   assert_eq(rule.repr(), "Rule('foo', '─')")
 }
 
 ///|
 test "test_error" {
-  try @rich.Rule::new(characters="") catch {
+  try @rich.Rule(characters="") catch {
     ValueError(_) => ()
     e => fail("unexpected error \{e}")
   } noraise {
@@ -143,17 +143,13 @@ test "test_error" {
 ///|
 test "test_rule_in_unexpanded_table" {
   for expand in [None, Some(false)] {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(width=32, file~, legacy_windows=false, environ={})
-    let table = @rich.Table::new(
-      box_=@rich.box_ascii,
-      show_header=false,
-      expand?,
-    )
+    let file = @rich.StringIO()
+    let console = @rich.Console(width=32, file~, legacy_windows=false, environ={})
+    let table = @rich.Table(box_=@rich.box_ascii, show_header=false, expand?)
     table.add_column()
     table.add_column()
     table.add_row(["COL1", "COL2"])
-    table.add_row(["COL1", @rich.Rule::new()])
+    table.add_row(["COL1", @rich.Rule()])
     table.add_row(["COL1", "COL2"])
     console.print(table)
     let expected =
@@ -169,18 +165,14 @@ test "test_rule_in_unexpanded_table" {
 
 ///|
 test "test_rule_in_expanded_table" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(width=32, file~, legacy_windows=false, environ={})
-  let table = @rich.Table::new(
-    box_=@rich.box_ascii,
-    expand=true,
-    show_header=false,
-  )
+  let file = @rich.StringIO()
+  let console = @rich.Console(width=32, file~, legacy_windows=false, environ={})
+  let table = @rich.Table(box_=@rich.box_ascii, expand=true, show_header=false)
   table.add_column()
   table.add_column()
   table.add_row(["COL1", "COL2"])
   // upstream: Rule(style=None)
-  table.add_row(["COL1", @rich.Rule::new(style="")])
+  table.add_row(["COL1", @rich.Rule(style="")])
   table.add_row(["COL1", "COL2"])
   console.print(table)
   let expected =
@@ -195,17 +187,13 @@ test "test_rule_in_expanded_table" {
 
 ///|
 test "test_rule_in_ratio_table" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(width=32, file~, legacy_windows=false, environ={})
-  let table = @rich.Table::new(
-    box_=@rich.box_ascii,
-    expand=true,
-    show_header=false,
-  )
+  let file = @rich.StringIO()
+  let console = @rich.Console(width=32, file~, legacy_windows=false, environ={})
+  let table = @rich.Table(box_=@rich.box_ascii, expand=true, show_header=false)
   table.add_column(ratio=1)
   table.add_column()
   table.add_row(["COL1", "COL2"])
-  table.add_row(["COL1", @rich.Rule::new(style="")])
+  table.add_row(["COL1", @rich.Rule(style="")])
   table.add_row(["COL1", "COL2"])
   console.print(table)
   let expected =

@@ -19,12 +19,12 @@ pub(all) struct Live {
   mut vertical_overflow : VerticalOverflowMethod
   // private fields
 }
+pub fn Live::Live(renderable? : &@rich.Renderable, console? : @rich.Console, screen? : Bool, auto_refresh? : Bool, refresh_per_second? : Double, transient? : Bool, redirect_stdout? : Bool, redirect_stderr? : Bool, vertical_overflow? : VerticalOverflowMethod, get_renderable? : () -> &@rich.Renderable raise) -> Self
 pub fn Live::enter(Self) -> Unit raise
 pub fn Live::get_renderable(Self) -> &@rich.Renderable raise
 pub fn Live::is_nested(Self) -> Bool
 pub fn Live::is_started(Self) -> Bool
 pub fn Live::live_render(Self) -> LiveRender
-pub fn Live::new(renderable? : &@rich.Renderable, console? : @rich.Console, screen? : Bool, auto_refresh? : Bool, refresh_per_second? : Double, transient? : Bool, redirect_stdout? : Bool, redirect_stderr? : Bool, vertical_overflow? : VerticalOverflowMethod, get_renderable? : () -> &@rich.Renderable raise) -> Self
 pub fn Live::refresh(Self) -> Unit raise
 pub fn Live::renderable(Self) -> &@rich.Renderable raise
 pub fn Live::run(Self, () -> Unit raise) -> Unit raise
@@ -41,8 +41,8 @@ pub(all) struct LiveRender {
   mut vertical_overflow : VerticalOverflowMethod
   mut shape : (Int32, Int32)?
 }
+pub fn LiveRender::LiveRender(&@rich.Renderable, style? : &@rich.IntoStyle, vertical_overflow? : VerticalOverflowMethod) -> Self
 pub fn LiveRender::last_render_height(Self) -> Int32
-pub fn LiveRender::new(&@rich.Renderable, style? : &@rich.IntoStyle, vertical_overflow? : VerticalOverflowMethod) -> Self
 pub fn LiveRender::position_cursor(Self) -> @rich.Control
 pub fn LiveRender::restore_cursor(Self) -> @rich.Control
 pub fn LiveRender::set_renderable(Self, &@rich.Renderable) -> Unit

@@ -38,7 +38,7 @@ priv struct ActiveStyles {
 }
 
 ///|
-fn ActiveStyles::new(style_map : FixedArray[Style]) -> ActiveStyles {
+fn ActiveStyles::ActiveStyles(style_map : FixedArray[Style]) -> ActiveStyles {
   { style_map, stack: [], cache: None, }
 }
 
@@ -104,9 +104,9 @@ fn Text::render_into(
 ) -> Unit raise {
   let text = self.plain()
   if self.spans_.is_empty() {
-    result.push(Segment::new(text))
+    result.push(Segment(text))
     if end != "" {
-      result.push(Segment::new(end))
+      result.push(Segment(end))
     }
     return
   }
@@ -129,7 +129,7 @@ fn Text::render_into(
   }
   events.push(pack_event(text.length(), true, 2 * n + 1))
   events.sort()
-  let active = ActiveStyles::new(style_map)
+  let active = ActiveStyles(style_map)
   let text_length = text.length()
   for i in 0..<(events.length() - 1) {
     let e = events[i]
@@ -147,11 +147,11 @@ fn Text::render_into(
       } else {
         raw_string_view(text, offset, next_offset).to_owned()
       }
-      result.push(Segment::new(segment_text, style=active.current()))
+      result.push(Segment(segment_text, style=active.current()))
     }
   }
   if end != "" {
-    result.push(Segment::new(end))
+    result.push(Segment(end))
   }
 }
 
@@ -191,9 +191,9 @@ fn render_joined_lines(
   }
   if span_count == 0 {
     // the joined text has no spans: a single segment
-    out.push(Segment::new(lines.map(line => line.plain()).join("\n")))
+    out.push(Segment(lines.map(line => line.plain()).join("\n")))
     if end != "" {
-      out.push(Segment::new(end))
+      out.push(Segment(end))
     }
     return
   }
@@ -258,7 +258,7 @@ fn render_joined_lines(
     buf.to_string()
   }
 
-  let active = ActiveStyles::new(style_map)
+  let active = ActiveStyles(style_map)
   active.enter(0)
   let mut group_offset = 0
   let events : Array[UInt64] = []
@@ -291,9 +291,7 @@ fn render_joined_lines(
     for e in events {
       let offset = base + event_offset(e)
       if offset > group_offset {
-        out.push(
-          Segment::new(slice(group_offset, offset), style=active.current()),
-        )
+        out.push(Segment(slice(group_offset, offset), style=active.current()))
         group_offset = offset
       }
       let seq = event_seq(e)
@@ -305,11 +303,9 @@ fn render_joined_lines(
     }
   }
   if total_length > group_offset {
-    out.push(
-      Segment::new(slice(group_offset, total_length), style=active.current()),
-    )
+    out.push(Segment(slice(group_offset, total_length), style=active.current()))
   }
   if end != "" {
-    out.push(Segment::new(end))
+    out.push(Segment(end))
   }
 }

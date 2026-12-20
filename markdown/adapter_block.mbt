@@ -40,7 +40,7 @@ fn compute_line_starts(src : String) -> Array[Int32] {
 }
 
 ///|
-fn Converter::new(
+fn Converter::Converter(
   src : String,
   defs : Map[String, @cmark.LabelDef],
   out : Array[Token],
@@ -104,7 +104,7 @@ fn normalize_source(s : String) -> String {
 pub fn parse_tokens(markup : String) -> Array[Token] {
   let src = normalize_source(markup)
   let doc = parse_cmark(src, Map([]))
-  let conv = Converter::new(src, doc.defs, [])
+  let conv = Converter(src, doc.defs, [])
   conv.container_content(doc.block)
   conv.out
 }

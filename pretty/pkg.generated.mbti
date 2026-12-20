@@ -41,13 +41,13 @@ pub fn[T : PrettyRepr] traverse(T, max_length? : Int32, max_string? : Int32, max
 pub struct Dict {
   items : Array[(&PrettyRepr, &PrettyRepr)]
 }
-pub fn Dict::new(Array[(&PrettyRepr, &PrettyRepr)]) -> Self
+pub fn Dict::Dict(Array[(&PrettyRepr, &PrettyRepr)]) -> Self
 pub impl PrettyRepr for Dict
 
 pub struct Leaf {
   repr : String
 }
-pub fn Leaf::new(String) -> Self
+pub fn Leaf::Leaf(String) -> Self
 pub impl PrettyRepr for Leaf
 
 pub(all) struct Node {
@@ -63,10 +63,10 @@ pub(all) struct Node {
   mut key_separator : String
   mut separator : String
 }
+pub fn Node::Node(key_repr? : String, value_repr? : String, open_brace? : String, close_brace? : String, empty? : String, last? : Bool, is_tuple? : Bool, is_namedtuple? : Bool, children? : Array[Self], key_separator? : String, separator? : String) -> Self
 pub fn Node::check_length(Self, Int32, Int32) -> Bool
 pub fn Node::copy(Self) -> Self
 pub fn Node::iter_tokens(Self) -> Iter[String]
-pub fn Node::new(key_repr? : String, value_repr? : String, open_brace? : String, close_brace? : String, empty? : String, last? : Bool, is_tuple? : Bool, is_namedtuple? : Bool, children? : Array[Self], key_separator? : String, separator? : String) -> Self
 pub fn Node::render(Self, max_width? : Int32, indent_size? : Int32, expand_all? : Bool) -> String
 pub impl PrettyRepr for Node
 pub impl Show for Node
@@ -86,7 +86,7 @@ pub(all) struct Pretty {
   mut margin : Int32
   mut insert_line : Bool
 }
-pub fn Pretty::new(&PrettyRepr, highlighter? : &@rich.Highlighter, indent_size? : Int32, justify? : @rich.JustifyMethod, overflow? : @rich.OverflowMethod, no_wrap? : Bool?, indent_guides? : Bool, max_length? : Int32, max_string? : Int32, max_depth? : Int32, expand_all? : Bool, margin? : Int32, insert_line? : Bool) -> Self
+pub fn Pretty::Pretty(&PrettyRepr, highlighter? : &@rich.Highlighter, indent_size? : Int32, justify? : @rich.JustifyMethod, overflow? : @rich.OverflowMethod, no_wrap? : Bool?, indent_guides? : Bool, max_length? : Int32, max_string? : Int32, max_depth? : Int32, expand_all? : Bool, margin? : Int32, insert_line? : Bool) -> Self
 pub impl @rich.Renderable for Pretty
 
 pub struct PrettyContext {
@@ -97,13 +97,13 @@ pub struct PrettyContext {
   root : Bool
   // private fields
 }
+pub fn PrettyContext::PrettyContext(max_length? : Int32, max_string? : Int32, max_depth? : Int32) -> Self
 pub fn[T : PrettyRepr] PrettyContext::child(Self, T) -> Node
 pub fn PrettyContext::dataclass(Self, String, ArrayView[(String, &PrettyRepr)], id? : PrettyId) -> Node
 pub fn[K : PrettyRepr] PrettyContext::key_repr(Self, K) -> String
 pub fn PrettyContext::leaf(Self, String) -> Node
 pub fn[K : PrettyRepr, V : PrettyRepr] PrettyContext::mapping(Self, ArrayView[(K, V)], open_brace? : String, close_brace? : String, empty? : String, id? : PrettyId) -> Node
 pub fn PrettyContext::namedtuple(Self, String, ArrayView[(String, &PrettyRepr)], id? : PrettyId) -> Node
-pub fn PrettyContext::new(max_length? : Int32, max_string? : Int32, max_depth? : Int32) -> Self
 pub fn PrettyContext::reached_max_depth(Self) -> Bool
 pub fn PrettyContext::rich_repr(Self, String, ArrayView[ReprArg], angular? : Bool, id? : PrettyId) -> Node
 pub fn[T : PrettyRepr] PrettyContext::sequence(Self, ArrayView[T], open_brace? : String, close_brace? : String, empty? : String, is_tuple? : Bool, id? : PrettyId) -> Node
@@ -113,7 +113,7 @@ pub fn PrettyContext::tuple(Self, ArrayView[&PrettyRepr]) -> Node
 pub fn PrettyContext::visit(Self, PrettyId, () -> Node) -> Node
 
 type PrettyId
-pub fn PrettyId::new() -> Self
+pub fn PrettyId::PrettyId() -> Self
 
 pub(all) enum ReprArg {
   Positional(&PrettyRepr)
@@ -124,7 +124,7 @@ pub(all) enum ReprArg {
 pub struct Tuple {
   items : Array[&PrettyRepr]
 }
-pub fn Tuple::new(Array[&PrettyRepr]) -> Self
+pub fn Tuple::Tuple(Array[&PrettyRepr]) -> Self
 pub impl PrettyRepr for Tuple
 
 // Type aliases

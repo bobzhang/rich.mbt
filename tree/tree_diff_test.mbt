@@ -8,8 +8,8 @@ fn render(
   width~ : Int32 = 40,
   justify? : @rich.JustifyMethod,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width~,
     file~,
     color_system=Some("truecolor"),
@@ -23,7 +23,7 @@ fn render(
 
 ///|
 fn case1() -> @tree.Tree {
-  let root = @tree.Tree::new("[b green]Rich Tree", highlight=true)
+  let root = @tree.Tree("[b green]Rich Tree", highlight=true)
   let a = root.add("node [red]A[/red] 123", guide_style="red")
   let a1 = a.add("[bold yellow]Atomic", guide_style="uu green")
   ignore(a1.add("leaf one which is rather long and will need to wrap around"))
@@ -38,7 +38,7 @@ fn case1() -> @tree.Tree {
 
 ///|
 fn case2() -> @tree.Tree {
-  let root = @tree.Tree::new("root", hide_root=true, guide_style="bold")
+  let root = @tree.Tree("root", hide_root=true, guide_style="bold")
   let x = root.add("x")
   ignore(x.add("x1"))
   ignore(x.add("x2").add("x21"))
@@ -78,7 +78,7 @@ test "hide root with bold guides" {
 test "text label" {
   assert_eq(
     render(
-      @tree.Tree::new(@rich.Text::new(text="text label", style="blue")),
+      @tree.Tree(@rich.Text::new(text="text label", style="blue")),
       width=20,
     ),
     "\u{1b}[34mtext label\u{1b}[0m\n",
@@ -87,13 +87,13 @@ test "text label" {
 
 ///|
 test "measure nested" {
-  let console = @rich.Console::new(width=80, environ={})
+  let console = @rich.Console(width=80, environ={})
   assert_eq(
     @rich.Measurement::get(console, console.options(), case1()),
-    @rich.Measurement::new(28, 70),
+    @rich.Measurement(28, 70),
   )
   assert_eq(
     @rich.Measurement::get(console, console.options(), case2()),
-    @rich.Measurement::new(15, 15),
+    @rich.Measurement(15, 15),
   )
 }

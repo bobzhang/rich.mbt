@@ -84,7 +84,7 @@ pub(all) struct ColorTriplet {
 }
 
 ///|
-pub fn ColorTriplet::new(
+pub fn ColorTriplet::ColorTriplet(
   red : Int32,
   green : Int32,
   blue : Int32,
@@ -174,7 +174,7 @@ struct Palette {
 }
 
 ///|
-pub fn Palette::new(colors : Array[(Int32, Int32, Int32)]) -> Palette {
+pub fn Palette::Palette(colors : Array[(Int32, Int32, Int32)]) -> Palette {
   { colors, cache: Map([]), }
 }
 
@@ -246,7 +246,7 @@ pub struct TerminalTheme {
 ///|
 /// `normal` holds 8 normal intensity colors; `bright` the 8 bright ones (or
 /// `normal` again when omitted).
-pub fn TerminalTheme::new(
+pub fn TerminalTheme::TerminalTheme(
   background : (Int32, Int32, Int32),
   foreground : (Int32, Int32, Int32),
   normal : Array[(Int32, Int32, Int32)],
@@ -268,7 +268,7 @@ pub fn TerminalTheme::new(
       green: foreground.1,
       blue: foreground.2,
     },
-    ansi_colors: Palette::new(colors),
+    ansi_colors: Palette(colors),
   }
 }
 
@@ -301,7 +301,7 @@ pub(all) struct Color {
 }
 
 ///|
-pub fn Color::new(
+pub fn Color::Color(
   name : String,
   type_ : ColorType,
   number? : Int32,
@@ -442,7 +442,7 @@ pub fn Color::default() -> Color {
 }
 
 ///|
-let parse_cache : @memo.Memo[String, Color] = @memo.Memo::new(1024)
+let parse_cache : @memo.Memo[String, Color] = @memo.Memo(1024)
 
 ///|
 /// Python `str.isspace()` for a single character (also what `\s` matches).

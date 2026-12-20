@@ -30,8 +30,8 @@ fn compare_code_points(a : String, b : String) -> Int32 {
 /// ```mbt check
 /// test {
 ///   let scope : Map[String, &@pretty.PrettyRepr] = { "foo": 1, "bar": "baz" }
-///   let console = @rich.Console::new(
-///     file=@rich.StringIO::new(),
+///   let console = @rich.Console(
+///     file=@rich.StringIO(),
 ///     width=40,
 ///     color_system=None,
 ///     environ={},
@@ -59,7 +59,7 @@ pub fn render_scope(
   max_depth? : Int32,
   overflow? : @rich.OverflowMethod,
 ) -> @panel.Panel {
-  let highlighter = @rich.ReprHighlighter::new()
+  let highlighter = @rich.ReprHighlighter()
   // the padding is valid, so constructing the grid cannot fail
   let items_table = try! @rich.Table::grid(padding=[0, 1], expand=false)
   items_table.add_column(justify=Right)
@@ -105,7 +105,7 @@ pub fn render_scope(
     ])
     items_table.add_row([
       key_text,
-      @pretty.Pretty::new(
+      @pretty.Pretty(
         value,
         highlighter~,
         indent_guides~,

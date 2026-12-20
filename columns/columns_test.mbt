@@ -11,14 +11,12 @@ let column_data : Array[String] = [
 
 ///|
 fn render_columns() -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=100, legacy_windows=false, environ={})
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=100, legacy_windows=false, environ={})
   console.rule(title="empty")
-  let empty_columns = @columns.Columns::new([])
+  let empty_columns = @columns.Columns([])
   console.print(empty_columns)
-  let columns = @columns.Columns::new(
-    column_data.map(s => (s : &@rich.Renderable)),
-  )
+  let columns = @columns.Columns(column_data.map(s => (s : &@rich.Renderable)))
   columns.add_renderable("Myrmecophaga tridactyla")
   console.rule(title="optimal")
   console.print(columns)
@@ -52,10 +50,10 @@ test "render" {
 
 ///|
 fn render_align() -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=100, legacy_windows=false, environ={})
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=100, legacy_windows=false, environ={})
   let panel = @panel.Panel::fit("foo", box_=@rich.box_square, padding=[0])
-  let columns = @columns.Columns::new([panel, panel, panel, panel])
+  let columns = @columns.Columns([panel, panel, panel, panel])
   columns.expand = true
   console.rule(title="no align")
   console.print(columns)

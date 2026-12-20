@@ -12,10 +12,10 @@ Python implementation.
 ```mbt check
 ///|
 test "print markup and a table" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=30, color_system=None)
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=30, color_system=None)
   console.print("Hello, [bold magenta]World[/]!")
-  let table = @rich.Table::new(headers=["Name", "Value"])
+  let table = @rich.Table(headers=["Name", "Value"])
   table.add_row(["foo", "1"])
   table.add_row(["bar", "2"])
   console.print(table)
@@ -52,22 +52,18 @@ More renderables live in their own packages, as in upstream
 ```mbt nocheck
 ///|
 fn main raise {
-  let console = @rich.Console::new()
-  console.print(@panel.Panel::new("Hello, [red]World!", title="Greeting"))
-  let tree = @tree.Tree::new("Rich Tree")
+  let console = @rich.Console()
+  console.print(@panel.Panel("Hello, [red]World!", title="Greeting"))
+  let tree = @tree.Tree("Rich Tree")
   tree.add("foo").add("bar") |> ignore
   console.print(tree)
   console.print(
-    @syntax.Syntax::new(
-      "def f(x):\n    return x + 1",
-      "python",
-      line_numbers=true,
-    ),
+    @syntax.Syntax("def f(x):\n    return x + 1", "python", line_numbers=true),
   )
-  console.print(@markdown.Markdown::new("# Title\n\n* one\n* **two**"))
+  console.print(@markdown.Markdown("# Title\n\n* one\n* **two**"))
   let data : Json = { "numbers": [1, 2, 3], "ok": true }
-  console.print(@pretty.Pretty::new(data))
-  let progress = @progress.Progress::new()
+  console.print(@pretty.Pretty(data))
+  let progress = @progress.Progress()
   progress.start()
   let task = progress.add_task("Working...", total=Some(10.0))
   for _ in 0..<10 {
@@ -84,7 +80,7 @@ awaits:
 ```mbt nocheck
 ///|
 async fn main {
-  let progress = @progress.Progress::new()
+  let progress = @progress.Progress()
   @aio.run_progress(progress, () => {
     let task = progress.add_task("Downloading", total=Some(3.0))
     for _ in 0..<3 {

@@ -12,7 +12,7 @@ pub(all) struct ColumnState {
 }
 
 ///|
-pub fn ColumnState::new(
+pub fn ColumnState::ColumnState(
   table_column? : @rich.Column,
   max_refresh? : Double,
 ) -> ColumnState {
@@ -42,7 +42,7 @@ pub(open) trait ProgressColumn {
 impl ProgressColumn with fn get_table_column(self) {
   match self.column_state().table_column {
     Some(c) => c
-    None => @rich.Column::new()
+    None => @rich.Column()
   }
 }
 
@@ -69,12 +69,12 @@ pub impl ProgressColumn for String with fn render(self, task) {
 
 ///|
 pub impl ProgressColumn for String with fn column_state(_self) {
-  ColumnState::new()
+  ColumnState()
 }
 
 ///|
 pub impl ProgressColumn for String with fn get_table_column(_self) {
-  @rich.Column::new(no_wrap=true)
+  @rich.Column(no_wrap=true)
 }
 
 ///|
@@ -92,11 +92,11 @@ pub(all) struct RenderableColumn {
 }
 
 ///|
-pub fn RenderableColumn::new(
+pub fn RenderableColumn::RenderableColumn(
   renderable~ : &@rich.Renderable = "",
   table_column? : @rich.Column,
 ) -> RenderableColumn {
-  { renderable, state: ColumnState::new(table_column?), }
+  { renderable, state: ColumnState(table_column?), }
 }
 
 ///|
@@ -123,19 +123,19 @@ pub(all) struct SpinnerColumn {
 ///|
 /// Create a spinner column. `finished_text` (a string is parsed as markup)
 /// is shown when the task is finished.
-pub fn SpinnerColumn::new(
+pub fn SpinnerColumn::SpinnerColumn(
   spinner_name~ : String = "dots",
   style~ : &@rich.IntoStyle = "progress.spinner",
   speed~ : Double = 1.0,
   finished_text~ : &@rich.IntoText = " ",
   table_column? : @rich.Column,
 ) -> SpinnerColumn raise @rich.RichError {
-  let spinner = @spinner.Spinner::new(spinner_name, style~, speed~)
+  let spinner = @spinner.Spinner(spinner_name, style~, speed~)
   let finished_text = match finished_text.into_text_type() {
     Str(s) => @rich.Text::from_markup(s)
     Text(t) => t
   }
-  { spinner, finished_text, state: ColumnState::new(table_column?), }
+  { spinner, finished_text, state: ColumnState(table_column?), }
 }
 
 ///|
@@ -146,11 +146,7 @@ pub fn SpinnerColumn::set_spinner(
   spinner_style~ : &@rich.IntoStyle = "progress.spinner",
   speed~ : Double = 1.0,
 ) -> Unit raise @rich.RichError {
-  self.spinner = @spinner.Spinner::new(
-    spinner_name,
-    style=spinner_style,
-    speed~,
-  )
+  self.spinner = @spinner.Spinner(spinner_name, style=spinner_style, speed~)
 }
 
 ///|
@@ -185,7 +181,7 @@ pub(all) struct TextColumn {
 }
 
 ///|
-pub fn TextColumn::new(
+pub fn TextColumn::TextColumn(
   text_format : String,
   style~ : &@rich.IntoStyle = "none",
   justify~ : @rich.JustifyMethod = Left,
@@ -199,8 +195,8 @@ pub fn TextColumn::new(
     style: style.into_style_type(),
     markup,
     highlighter,
-    state: ColumnState::new(
-      table_column=table_column.unwrap_or(@rich.Column::new(no_wrap=true)),
+    state: ColumnState(
+      table_column=table_column.unwrap_or(@rich.Column(no_wrap=true)),
     ),
   }
 }
@@ -265,7 +261,7 @@ pub(all) struct BarColumn {
 
 ///|
 /// Create a bar column. `bar_width=None` renders a full width bar.
-pub fn BarColumn::new(
+pub fn BarColumn::BarColumn(
   bar_width~ : Int32? = Some(40),
   style~ : &@rich.IntoStyle = "bar.back",
   complete_style~ : &@rich.IntoStyle = "bar.complete",
@@ -279,7 +275,7 @@ pub fn BarColumn::new(
     complete_style: complete_style.into_style_type(),
     finished_style: finished_style.into_style_type(),
     pulse_style: pulse_style.into_style_type(),
-    state: ColumnState::new(table_column?),
+    state: ColumnState(table_column?),
   }
 }
 
@@ -289,7 +285,7 @@ pub fn BarColumn::render(
   self : BarColumn,
   task : Task,
 ) -> @progress_bar.ProgressBar {
-  @progress_bar.ProgressBar::new(
+  @progress_bar.ProgressBar(
     total=task.total.map(t => @cmp.maximum(0.0, t)),
     completed=@cmp.maximum(0.0, task.completed),
     width?=self.bar_width.map(w => @cmp.maximum(1, w)),
@@ -345,10 +341,10 @@ pub(all) struct TimeElapsedColumn {
 }
 
 ///|
-pub fn TimeElapsedColumn::new(
+pub fn TimeElapsedColumn::TimeElapsedColumn(
   table_column? : @rich.Column,
 ) -> TimeElapsedColumn {
-  { state: ColumnState::new(table_column?), }
+  { state: ColumnState(table_column?), }
 }
 
 ///|
@@ -404,7 +400,7 @@ pub(all) struct TaskProgressColumn {
 }
 
 ///|
-pub fn TaskProgressColumn::new(
+pub fn TaskProgressColumn::TaskProgressColumn(
   text_format~ : String = "[progress.percentage]{task.percentage:>3.0f}%",
   text_format_no_percentage~ : String = "",
   style~ : &@rich.IntoStyle = "none",
@@ -422,8 +418,8 @@ pub fn TaskProgressColumn::new(
     markup,
     highlighter,
     show_speed,
-    state: ColumnState::new(
-      table_column=table_column.unwrap_or(@rich.Column::new(no_wrap=true)),
+    state: ColumnState(
+      table_column=table_column.unwrap_or(@rich.Column(no_wrap=true)),
     ),
   }
 }
@@ -498,7 +494,7 @@ pub(all) struct TimeRemainingColumn {
 }
 
 ///|
-pub fn TimeRemainingColumn::new(
+pub fn TimeRemainingColumn::TimeRemainingColumn(
   compact~ : Bool = false,
   elapsed_when_finished~ : Bool = false,
   table_column? : @rich.Column,
@@ -506,7 +502,7 @@ pub fn TimeRemainingColumn::new(
   {
     compact,
     elapsed_when_finished,
-    state: ColumnState::new(table_column?, max_refresh=0.5),
+    state: ColumnState(table_column?, max_refresh=0.5),
   }
 }
 
@@ -574,8 +570,10 @@ pub(all) struct FileSizeColumn {
 }
 
 ///|
-pub fn FileSizeColumn::new(table_column? : @rich.Column) -> FileSizeColumn {
-  { state: ColumnState::new(table_column?), }
+pub fn FileSizeColumn::FileSizeColumn(
+  table_column? : @rich.Column,
+) -> FileSizeColumn {
+  { state: ColumnState(table_column?), }
 }
 
 ///|
@@ -606,10 +604,10 @@ pub(all) struct TotalFileSizeColumn {
 }
 
 ///|
-pub fn TotalFileSizeColumn::new(
+pub fn TotalFileSizeColumn::TotalFileSizeColumn(
   table_column? : @rich.Column,
 ) -> TotalFileSizeColumn {
-  { state: ColumnState::new(table_column?), }
+  { state: ColumnState(table_column?), }
 }
 
 ///|
@@ -648,11 +646,11 @@ pub(all) struct MofNCompleteColumn {
 }
 
 ///|
-pub fn MofNCompleteColumn::new(
+pub fn MofNCompleteColumn::MofNCompleteColumn(
   separator~ : String = "/",
   table_column? : @rich.Column,
 ) -> MofNCompleteColumn {
-  { separator, state: ColumnState::new(table_column?), }
+  { separator, state: ColumnState(table_column?), }
 }
 
 ///|
@@ -698,11 +696,11 @@ pub(all) struct DownloadColumn {
 }
 
 ///|
-pub fn DownloadColumn::new(
+pub fn DownloadColumn::DownloadColumn(
   binary_units~ : Bool = false,
   table_column? : @rich.Column,
 ) -> DownloadColumn {
-  { binary_units, state: ColumnState::new(table_column?), }
+  { binary_units, state: ColumnState(table_column?), }
 }
 
 ///|
@@ -762,10 +760,10 @@ pub(all) struct TransferSpeedColumn {
 }
 
 ///|
-pub fn TransferSpeedColumn::new(
+pub fn TransferSpeedColumn::TransferSpeedColumn(
   table_column? : @rich.Column,
 ) -> TransferSpeedColumn {
-  { state: ColumnState::new(table_column?), }
+  { state: ColumnState(table_column?), }
 }
 
 ///|

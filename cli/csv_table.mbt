@@ -51,7 +51,7 @@ fn Context::render_csv(
   } else {
     None
   }
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=has_header,
     box_=if has_header { @rich.box_heavy_head } else { @rich.box_square },
     border_style="blue",

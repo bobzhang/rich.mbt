@@ -12,7 +12,7 @@ pub struct Formatter {
 
 ///|
 /// Create a formatter; `fmt` defaults to `"%(message)s"`.
-pub fn Formatter::new(
+pub fn Formatter::Formatter(
   fmt~ : String = "%(message)s",
   datefmt? : String,
 ) -> Formatter {

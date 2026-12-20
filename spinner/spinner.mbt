@@ -31,7 +31,7 @@ pub(all) struct Spinner {
 /// is parsed as console markup.
 ///
 /// Raises `ValueError` (upstream `KeyError`) for an unknown spinner name.
-pub fn Spinner::new(
+pub fn Spinner::Spinner(
   name : String,
   text~ : &@rich.Renderable = "",
   style? : &@rich.IntoStyle,

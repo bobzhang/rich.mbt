@@ -11,7 +11,7 @@ struct InputStream {
 
 ///|
 /// Create a stream that reads from `text`.
-pub fn InputStream::new(text : String) -> InputStream {
+pub fn InputStream::InputStream(text : String) -> InputStream {
   { text, pos: 0, }
 }
 

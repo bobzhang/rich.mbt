@@ -3,8 +3,8 @@
 
 ///|
 test "oracle nested live" {
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(
+  let file = @rich.StringIO()
+  let c = @rich.Console(
     file~,
     width=30,
     height=10,
@@ -13,8 +13,8 @@ test "oracle nested live" {
     color_system=None,
     environ={},
   )
-  let a = @live.Live::new(renderable="outer", console=c, auto_refresh=false)
-  let b = @live.Live::new(renderable="inner", console=c, auto_refresh=false)
+  let a = @live.Live(renderable="outer", console=c, auto_refresh=false)
+  let b = @live.Live(renderable="inner", console=c, auto_refresh=false)
   a.start(refresh=true)
   b.start(refresh=true)
   b.update("inner2", refresh=true)
@@ -30,8 +30,8 @@ test "oracle nested live" {
 
 ///|
 test "oracle live file transient=False" {
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(
+  let file = @rich.StringIO()
+  let c = @rich.Console(
     file~,
     width=30,
     height=10,
@@ -40,7 +40,7 @@ test "oracle live file transient=False" {
     color_system=None,
     environ={},
   )
-  let live = @live.Live::new(
+  let live = @live.Live(
     renderable="[bold]x",
     console=c,
     auto_refresh=false,
@@ -56,8 +56,8 @@ test "oracle live file transient=False" {
 
 ///|
 test "oracle live file transient=True" {
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(
+  let file = @rich.StringIO()
+  let c = @rich.Console(
     file~,
     width=30,
     height=10,
@@ -66,7 +66,7 @@ test "oracle live file transient=True" {
     color_system=None,
     environ={},
   )
-  let live = @live.Live::new(
+  let live = @live.Live(
     renderable="[bold]x",
     console=c,
     auto_refresh=false,
@@ -82,8 +82,8 @@ test "oracle live file transient=True" {
 
 ///|
 test "oracle live screen updates" {
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(
+  let file = @rich.StringIO()
+  let c = @rich.Console(
     file~,
     width=12,
     height=4,
@@ -92,7 +92,7 @@ test "oracle live screen updates" {
     color_system=Some("truecolor"),
     environ={},
   )
-  let live = @live.Live::new(
+  let live = @live.Live(
     renderable=@rich.Text::new(text="start", style="green"),
     console=c,
     auto_refresh=false,
@@ -110,8 +110,8 @@ test "oracle live screen updates" {
 
 ///|
 test "oracle live ellipsis styled" {
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(
+  let file = @rich.StringIO()
+  let c = @rich.Console(
     file~,
     width=12,
     height=4,
@@ -120,7 +120,7 @@ test "oracle live ellipsis styled" {
     color_system=Some("truecolor"),
     environ={},
   )
-  let live = @live.Live::new(console=c, auto_refresh=false)
+  let live = @live.Live(console=c, auto_refresh=false)
   live.run(() => {
     live.update("a\nb\nc\nd\ne\nf", refresh=true)
     c.print("[u]log line")

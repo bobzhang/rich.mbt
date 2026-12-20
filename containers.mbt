@@ -7,7 +7,9 @@ pub struct Renderables {
 }
 
 ///|
-pub fn Renderables::new(renderables~ : Array[&Renderable] = []) -> Renderables {
+pub fn Renderables::Renderables(
+  renderables~ : Array[&Renderable] = [],
+) -> Renderables {
   { renderables: renderables.copy(), }
 }
 
@@ -61,7 +63,7 @@ pub struct Lines {
 }
 
 ///|
-pub fn Lines::new(lines : ArrayView[Text]) -> Lines {
+pub fn Lines::Lines(lines : ArrayView[Text]) -> Lines {
   { lines: lines.to_owned(), }
 }
 

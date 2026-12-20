@@ -4,8 +4,8 @@
 ///|
 test "oracle progress bar" {
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("truecolor"),
@@ -27,7 +27,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -43,8 +43,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("truecolor"),
@@ -66,7 +66,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -82,8 +82,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("truecolor"),
@@ -105,7 +105,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -121,8 +121,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("truecolor"),
@@ -144,7 +144,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -160,8 +160,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("256"),
@@ -183,7 +183,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -199,8 +199,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("256"),
@@ -222,7 +222,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -238,8 +238,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("256"),
@@ -261,7 +261,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -277,8 +277,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("256"),
@@ -300,7 +300,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -316,8 +316,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("standard"),
@@ -339,7 +339,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -355,8 +355,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("standard"),
@@ -378,7 +378,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -394,8 +394,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("standard"),
@@ -417,7 +417,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -433,8 +433,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=Some("standard"),
@@ -456,7 +456,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -472,8 +472,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=None,
@@ -495,7 +495,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -511,8 +511,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=None,
@@ -534,7 +534,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -550,8 +550,8 @@ test "oracle progress bar" {
     )
   }
   {
-    let file = @rich.StringIO::new()
-    let console = @rich.Console::new(
+    let file = @rich.StringIO()
+    let console = @rich.Console(
       file~,
       width=24,
       color_system=None,
@@ -573,7 +573,7 @@ test "oracle progress bar" {
     ]
     for case in cases {
       let (total, completed, width, pulse, animation_time) = case
-      let bar = @progress_bar.ProgressBar::new(
+      let bar = @progress_bar.ProgressBar(
         total~,
         completed~,
         width?,
@@ -588,8 +588,8 @@ test "oracle progress bar" {
       "|\n------ |\n------ |\n----------|\n------------------------|\n------------|\n|\n---------------|\n------------------------|\n",
     )
   }
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=24,
     color_system=None,
@@ -611,7 +611,7 @@ test "oracle progress bar" {
   ]
   for case in cases {
     let (total, completed, width, pulse, animation_time) = case
-    let bar = @progress_bar.ProgressBar::new(
+    let bar = @progress_bar.ProgressBar(
       total~,
       completed~,
       width?,

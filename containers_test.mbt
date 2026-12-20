@@ -2,20 +2,20 @@
 
 ///|
 fn containers_console() -> @rich.Console raise {
-  @rich.Console::new(file=@rich.StringIO::new(), width=80, environ={})
+  @rich.Console(file=@rich.StringIO(), width=80, environ={})
 }
 
 ///|
 test "renderables_measure" {
   let console = containers_console()
   let text = @rich.Text::new(text="foo")
-  let renderables = @rich.Renderables::new(renderables=[text])
+  let renderables = @rich.Renderables(renderables=[text])
   let result = @rich.Renderable::rich_measure(
     renderables,
     console,
     console.options(),
   )
-  assert_eq(result, Some(@rich.Measurement::new(3, 3)))
+  assert_eq(result, Some(@rich.Measurement(3, 3)))
   inspect(renderables.renderables.length(), content="1")
   match renderables.renderables[0].text_kind() {
     Text(t) => assert_true(physical_equal(t, text))
@@ -26,19 +26,19 @@ test "renderables_measure" {
 ///|
 test "renderables_empty" {
   let console = containers_console()
-  let renderables = @rich.Renderables::new()
+  let renderables = @rich.Renderables()
   let result = @rich.Renderable::rich_measure(
     renderables,
     console,
     console.options(),
   )
-  assert_eq(result, Some(@rich.Measurement::new(1, 1)))
+  assert_eq(result, Some(@rich.Measurement(1, 1)))
 }
 
 ///|
 test "lines_rich_console" {
   let console = containers_console()
-  let lines = @rich.Lines::new([@rich.Text::new(text="foo")])
+  let lines = @rich.Lines([@rich.Text::new(text="foo")])
   let result = @rich.Renderable::rich_console(lines, console, console.options())
   inspect(result.length(), content="1")
   match result[0] {
@@ -54,7 +54,7 @@ test "lines_rich_console" {
 ///|
 test "lines_justify" {
   let console = containers_console()
-  let lines1 = @rich.Lines::new([
+  let lines1 = @rich.Lines([
     @rich.Text::new(text="foo", style="b"),
     @rich.Text::new(text="test", style="b"),
   ])
@@ -73,16 +73,16 @@ test "lines_justify" {
     @rich.Text::new(text="       foo"),
     @rich.Text::new(text="      test"),
   ])
-  let lines2 = @rich.Lines::new([
+  let lines2 = @rich.Lines([
     @rich.Text::new(text="foo bar", style="b"),
     @rich.Text::new(text="test", style="b"),
   ])
   lines2.justify(console, 7, justify=Full)
   assert_eq(lines2.lines, [
     @rich.Text::new(text="foo bar", spans=[
-      @rich.Span::new(0, 3, "b"),
-      @rich.Span::new(3, 4, @rich.Style::parse("bold")),
-      @rich.Span::new(4, 7, "b"),
+      @rich.Span(0, 3, "b"),
+      @rich.Span(3, 4, @rich.Style::parse("bold")),
+      @rich.Span(4, 7, "b"),
     ]),
     @rich.Text::new(text="test"),
   ])
@@ -91,7 +91,7 @@ test "lines_justify" {
 ///|
 test "lines copies its input" {
   let source = [@rich.Text::new(text="a")]
-  let lines = @rich.Lines::new(source)
+  let lines = @rich.Lines(source)
   lines.append(@rich.Text::new(text="b"))
   inspect(source.length(), content="1")
   inspect(lines.length(), content="2")
@@ -99,6 +99,6 @@ test "lines copies its input" {
 
 ///|
 test "lines repr" {
-  let lines = @rich.Lines::new([@rich.Text::new(text="a", style="bold")])
+  let lines = @rich.Lines([@rich.Text::new(text="a", style="bold")])
   inspect(lines.repr(), content="Lines([<text 'a' [] 'bold'>])")
 }

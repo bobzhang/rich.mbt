@@ -14,8 +14,8 @@ fn count(haystack : String, needle : String) -> Int32 {
 ///|
 test "advance refreshes when the refresh interval elapsed" {
   let time = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     force_terminal=true,
@@ -24,7 +24,7 @@ test "advance refreshes when the refresh interval elapsed" {
     get_time=() => time.val,
     environ={},
   )
-  let progress = @progress.Progress::new(
+  let progress = @progress.Progress(
     columns=["{task.description} {task.completed:.0f}"],
     console~,
     refresh_per_second=10.0,
@@ -53,8 +53,8 @@ test "advance refreshes when the refresh interval elapsed" {
 ///|
 test "track with auto refresh advances every update_period" {
   let time = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     force_terminal=true,
@@ -63,7 +63,7 @@ test "track with auto refresh advances every update_period" {
     get_time=() => time.val,
     environ={},
   )
-  let progress = @progress.Progress::new(
+  let progress = @progress.Progress(
     columns=["{task.description} {task.completed:.0f}"],
     console~,
     refresh_per_second=4.0,
@@ -90,8 +90,8 @@ test "track with auto refresh advances every update_period" {
 ///|
 test "module track with auto refresh" {
   let time = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     force_terminal=true,
@@ -116,8 +116,8 @@ test "module track with auto refresh" {
   assert_true(count(file.getvalue(), "sum") <= 13)
   assert_true(file.getvalue().has_suffix(" 100% 0:00:00\n\u{1b}[?25h"))
   // without a size hint the total is unknown: the speed is shown
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     force_terminal=true,

@@ -87,7 +87,7 @@ pub(all) struct LogRecord {
 ///|
 /// Create a log record. `created` defaults to the current time (seconds
 /// since the epoch); `levelname` is derived from `level`.
-pub fn LogRecord::new(
+pub fn LogRecord::LogRecord(
   name~ : String = "root",
   level : Int32,
   msg : String,

@@ -25,7 +25,7 @@ pub(all) struct Columns {
 
 ///|
 /// Create columns from any number of renderables (including strings).
-pub fn Columns::new(
+pub fn Columns::Columns(
   renderables : ArrayView[&@rich.Renderable],
   padding~ : ArrayView[Int32] = [0, 1],
   width? : Int32,
@@ -189,14 +189,14 @@ pub impl @rich.Renderable for Columns with fn rich_console(
     cells = cells.map(r => {
       r.map(r => {
         (
-          @rich.Constrain::new(r, width=Some(renderable_widths[0])) :
+          @rich.Constrain(r, width=Some(renderable_widths[0])) :
           &@rich.Renderable)
       })
     })
   }
   if self.align is Some(align) {
     cells = cells.map(r => {
-      r.map(r => (@rich.Align::new(r, align) : &@rich.Renderable))
+      r.map(r => (@rich.Align(r, align) : &@rich.Renderable))
     })
   }
   for start = 0; start < cells.length(); start = start + column_count {

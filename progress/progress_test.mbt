@@ -11,7 +11,7 @@ struct MockClock {
 }
 
 ///|
-fn MockClock::new(time~ : Double = 0.0, auto~ : Bool = true) -> MockClock {
+fn MockClock::MockClock(time~ : Double = 0.0, auto~ : Bool = true) -> MockClock {
   { time, auto, }
 }
 
@@ -32,8 +32,8 @@ fn make_console(
   force_terminal~ : Bool = true,
   force_interactive? : Bool,
 ) -> @rich.Console raise {
-  @rich.Console::new(
-    file=@rich.StringIO::new(),
+  @rich.Console(
+    file=@rich.StringIO(),
     force_terminal~,
     force_interactive?,
     color_system=Some("truecolor"),
@@ -54,11 +54,9 @@ fn plain(r : &@rich.Renderable) -> String {
 
 ///|
 test "bar_columns" {
-  let bar_column = @progress.BarColumn::new(bar_width=Some(100))
+  let bar_column = @progress.BarColumn(bar_width=Some(100))
   assert_eq(bar_column.bar_width, Some(100))
-  let task = @progress.Task::new(1, "test", Some(100.0), 20.0, get_time=() => {
-    1.0
-  })
+  let task = @progress.Task(1, "test", Some(100.0), 20.0, get_time=() => 1.0)
   let bar = bar_column.render(task)
   assert_eq(bar.completed, 20.0)
   assert_eq(bar.total, Some(100.0))
@@ -66,29 +64,23 @@ test "bar_columns" {
 
 ///|
 test "text_column" {
-  let text_column = @progress.TextColumn::new(
+  let text_column = @progress.TextColumn(
     "[b]foo",
-    highlighter=@rich.NullHighlighter::new(),
+    highlighter=@rich.NullHighlighter(),
   )
-  let task = @progress.Task::new(1, "test", Some(100.0), 20.0, get_time=() => {
-    1.0
-  })
+  let task = @progress.Task(1, "test", Some(100.0), 20.0, get_time=() => 1.0)
   let text = text_column.render(task)
   assert_eq(text.plain(), "foo")
-  let text_column = @progress.TextColumn::new("[b]bar", markup=false)
-  let task = @progress.Task::new(1, "test", Some(100.0), 20.0, get_time=() => {
-    1.0
-  })
+  let text_column = @progress.TextColumn("[b]bar", markup=false)
+  let task = @progress.Task(1, "test", Some(100.0), 20.0, get_time=() => 1.0)
   let text = text_column.render(task)
   assert_true(text == @rich.Text::new(text="[b]bar"))
 }
 
 ///|
 test "time_elapsed_column" {
-  let column = @progress.TimeElapsedColumn::new()
-  let task = @progress.Task::new(1, "test", Some(100.0), 20.0, get_time=() => {
-    1.0
-  })
+  let column = @progress.TimeElapsedColumn()
+  let task = @progress.Task(1, "test", Some(100.0), 20.0, get_time=() => 1.0)
   let text = column.render(task)
   assert_eq(text.plain(), "-:--:--")
 }
@@ -97,8 +89,8 @@ test "time_elapsed_column" {
 /// A task whose estimated time remaining is `task_time` (upstream fakes
 /// the `time_remaining` property): one step per second has been done.
 fn task_with_time_remaining(task_time : Int32?) -> @progress.Task raise {
-  let clock = MockClock::new(auto=false)
-  let progress = @progress.Progress::new(
+  let clock = MockClock(auto=false)
+  let progress = @progress.Progress(
     console=make_console(),
     get_time=clock.get_time(),
     auto_refresh=false,
@@ -118,15 +110,13 @@ fn task_with_time_remaining(task_time : Int32?) -> @progress.Task raise {
 
 ///|
 test "time_remaining_column" {
-  let column = @progress.TimeRemainingColumn::new()
-  let task = @progress.Task::new(1, "test", Some(100.0), 20.0, get_time=() => {
-    1.0
-  })
+  let column = @progress.TimeRemainingColumn()
+  let task = @progress.Task(1, "test", Some(100.0), 20.0, get_time=() => 1.0)
   let text = @progress.ProgressColumn::call(column, task)
   assert_eq(plain(text), "-:--:--")
   // time_remaining = 60
-  let clock = MockClock::new(auto=false)
-  let progress = @progress.Progress::new(
+  let clock = MockClock(auto=false)
+  let progress = @progress.Progress(
     console=make_console(),
     get_time=clock.get_time(),
     auto_refresh=false,
@@ -153,27 +143,23 @@ test "compact_time_remaining_column" {
   for case in cases {
     let (task_time, formatted) = case
     let task = task_with_time_remaining(task_time)
-    let column = @progress.TimeRemainingColumn::new(compact=true)
+    let column = @progress.TimeRemainingColumn(compact=true)
     assert_eq(column.render(task).plain(), formatted)
   }
 }
 
 ///|
 test "time_remaining_column_elapsed_when_finished" {
-  let task = @progress.Task::new(1, "test", Some(100.0), 20.0, get_time=() => {
-    1.0
-  })
+  let task = @progress.Task(1, "test", Some(100.0), 20.0, get_time=() => 1.0)
   task.finished_time = Some(71.0)
-  let column = @progress.TimeRemainingColumn::new(elapsed_when_finished=true)
+  let column = @progress.TimeRemainingColumn(elapsed_when_finished=true)
   assert_eq(column.render(task).plain(), "0:01:11")
 }
 
 ///|
 test "renderable_column" {
-  let column = @progress.RenderableColumn::new(renderable="foo")
-  let task = @progress.Task::new(1, "test", Some(100.0), 20.0, get_time=() => {
-    1.0
-  })
+  let column = @progress.RenderableColumn(renderable="foo")
+  let task = @progress.Task(1, "test", Some(100.0), 20.0, get_time=() => 1.0)
   assert_true(
     @progress.ProgressColumn::render(column, task).text_kind() is Str("foo"),
   )
@@ -182,9 +168,9 @@ test "renderable_column" {
 ///|
 test "spinner_column" {
   let time = Ref(1.0)
-  let column = @progress.SpinnerColumn::new()
+  let column = @progress.SpinnerColumn()
   column.set_spinner("dots2")
-  let task = @progress.Task::new(1, "test", Some(100.0), 20.0, get_time=() => {
+  let task = @progress.Task(1, "test", Some(100.0), 20.0, get_time=() => {
     time.val
   })
   let result = @progress.ProgressColumn::render(column, task)
@@ -197,8 +183,8 @@ test "spinner_column" {
 
 ///|
 test "download_progress_uses_decimal_units" {
-  let column = @progress.DownloadColumn::new()
-  let test_task = @progress.Task::new(1, "test", Some(1000.0), 500.0, get_time=() => {
+  let column = @progress.DownloadColumn()
+  let test_task = @progress.Task(1, "test", Some(1000.0), 500.0, get_time=() => {
     1.0
   })
   assert_eq(column.render(test_task).plain(), "0.5/1.0 kB")
@@ -206,8 +192,8 @@ test "download_progress_uses_decimal_units" {
 
 ///|
 test "download_progress_uses_binary_units" {
-  let column = @progress.DownloadColumn::new(binary_units=true)
-  let test_task = @progress.Task::new(1, "test", Some(1024.0), 512.0, get_time=() => {
+  let column = @progress.DownloadColumn(binary_units=true)
+  let test_task = @progress.Task(1, "test", Some(1024.0), 512.0, get_time=() => {
     1.0
   })
   assert_eq(column.render(test_task).plain(), "0.5/1.0 KiB")
@@ -227,9 +213,9 @@ test "finished" {
 
 ///|
 fn make_progress() -> (@progress.Progress, @rich.StringIO) raise {
-  let clock = MockClock::new()
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let clock = MockClock()
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     force_terminal=true,
     color_system=Some("truecolor"),
@@ -237,7 +223,7 @@ fn make_progress() -> (@progress.Progress, @rich.StringIO) raise {
     legacy_windows=false,
     environ={},
   )
-  let progress = @progress.Progress::new(
+  let progress = @progress.Progress(
     console~,
     get_time=clock.get_time(),
     auto_refresh=false,
@@ -274,8 +260,8 @@ fn render_progress() -> String raise {
 
 ///|
 test "expand_bar" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     force_terminal=true,
     width=10,
@@ -283,8 +269,8 @@ test "expand_bar" {
     legacy_windows=false,
     environ={},
   )
-  let progress = @progress.Progress::new(
-    columns=[@progress.BarColumn::new(bar_width=None)],
+  let progress = @progress.Progress(
+    columns=[@progress.BarColumn(bar_width=None)],
     console~,
     get_time=() => 1.0,
     auto_refresh=false,
@@ -299,8 +285,8 @@ test "expand_bar" {
 
 ///|
 test "progress_with_none_total_renders_a_pulsing_bar" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     force_terminal=true,
     width=10,
@@ -308,8 +294,8 @@ test "progress_with_none_total_renders_a_pulsing_bar" {
     legacy_windows=false,
     environ={},
   )
-  let progress = @progress.Progress::new(
-    columns=[@progress.BarColumn::new(bar_width=None)],
+  let progress = @progress.Progress(
+    columns=[@progress.BarColumn(bar_width=None)],
     console~,
     get_time=() => 1.0,
     auto_refresh=false,
@@ -332,8 +318,8 @@ test "render" {
 
 ///|
 test "track" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     force_terminal=true,
     width=60,
@@ -349,7 +335,7 @@ test "track" {
     description="test",
     console~,
     auto_refresh=false,
-    get_time=MockClock::new(auto=true).get_time(),
+    get_time=MockClock(auto=true).get_time(),
   )
   assert_eq(seen, test_values)
   assert_eq(
@@ -360,8 +346,8 @@ test "track" {
 
 ///|
 test "progress_track" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     force_terminal=true,
     width=60,
@@ -369,10 +355,10 @@ test "progress_track" {
     legacy_windows=false,
     environ={},
   )
-  let progress = @progress.Progress::new(
+  let progress = @progress.Progress(
     console~,
     auto_refresh=false,
-    get_time=MockClock::new(auto=true).get_time(),
+    get_time=MockClock(auto=true).get_time(),
   )
   let test_values = ["foo", "bar", "baz"]
   let seen = []
@@ -392,8 +378,8 @@ test "progress_track" {
 
 ///|
 test "columns" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     force_terminal=true,
     width=80,
@@ -403,24 +389,24 @@ test "columns" {
     log_path=false,
     environ={},
   )
-  let progress = @progress.Progress::new(
+  let progress = @progress.Progress(
     columns=[
       "test",
-      @progress.TextColumn::new("{task.description}"),
-      @progress.BarColumn::new(bar_width=None),
-      @progress.TimeRemainingColumn::new(),
-      @progress.TimeElapsedColumn::new(),
-      @progress.FileSizeColumn::new(),
-      @progress.TotalFileSizeColumn::new(),
-      @progress.DownloadColumn::new(),
-      @progress.TransferSpeedColumn::new(),
-      @progress.MofNCompleteColumn::new(),
-      @progress.MofNCompleteColumn::new(separator=" of "),
+      @progress.TextColumn("{task.description}"),
+      @progress.BarColumn(bar_width=None),
+      @progress.TimeRemainingColumn(),
+      @progress.TimeElapsedColumn(),
+      @progress.FileSizeColumn(),
+      @progress.TotalFileSizeColumn(),
+      @progress.DownloadColumn(),
+      @progress.TransferSpeedColumn(),
+      @progress.MofNCompleteColumn(),
+      @progress.MofNCompleteColumn(separator=" of "),
     ],
     transient=true,
     console~,
     auto_refresh=false,
-    get_time=MockClock::new().get_time(),
+    get_time=MockClock().get_time(),
   )
   let task1 = progress.add_task("foo", total=Some(10.0))
   let task2 = progress.add_task("bar", total=Some(7.0))
@@ -444,21 +430,21 @@ test "columns" {
 ///|
 test "using_default_columns" {
   // Upstream checks the column classes; check the count here.
-  let progress = @progress.Progress::new(console=make_console())
+  let progress = @progress.Progress(console=make_console())
   assert_eq(progress.columns.length(), 4)
   let columns : Array[&@progress.ProgressColumn] = [
-    @progress.SpinnerColumn::new(),
+    @progress.SpinnerColumn(),
     ..@progress.Progress::get_default_columns(),
     "Elapsed:",
-    @progress.TimeElapsedColumn::new(),
+    @progress.TimeElapsedColumn(),
   ]
-  let progress = @progress.Progress::new(columns~, console=make_console())
+  let progress = @progress.Progress(columns~, console=make_console())
   assert_eq(progress.columns.length(), 7)
 }
 
 ///|
 test "task_create" {
-  let task = @progress.Task::new(1, "foo", Some(100.0), 0.0, get_time=() => 1.0)
+  let task = @progress.Task(1, "foo", Some(100.0), 0.0, get_time=() => 1.0)
   assert_eq(task.elapsed(), None)
   assert_true(!task.finished())
   assert_eq(task.percentage(), 0.0)
@@ -470,7 +456,7 @@ test "task_create" {
 test "task_start" {
   let current_time = Ref(1.0)
   let get_time = () => current_time.val
-  let task = @progress.Task::new(1, "foo", Some(100.0), 0.0, get_time~)
+  let task = @progress.Task(1, "foo", Some(100.0), 0.0, get_time~)
   task.start_time = Some(get_time())
   assert_true(task.started())
   assert_eq(task.elapsed(), Some(0.0))
@@ -484,13 +470,13 @@ test "task_start" {
 
 ///|
 test "task_zero_total" {
-  let task = @progress.Task::new(1, "foo", Some(0.0), 0.0, get_time=() => 1.0)
+  let task = @progress.Task(1, "foo", Some(0.0), 0.0, get_time=() => 1.0)
   assert_eq(task.percentage(), 0.0)
 }
 
 ///|
 test "progress_create" {
-  let progress = @progress.Progress::new(console=make_console())
+  let progress = @progress.Progress(console=make_console())
   assert_true(progress.finished())
   assert_eq(progress.tasks().length(), 0)
   assert_eq(progress.task_ids(), [])
@@ -498,7 +484,7 @@ test "progress_create" {
 
 ///|
 test "reset" {
-  let progress = @progress.Progress::new(console=make_console())
+  let progress = @progress.Progress(console=make_console())
   let task_id = progress.add_task("foo")
   progress.advance(task_id, advance=1.0)
   progress.advance(task_id, advance=1.0)
@@ -530,17 +516,17 @@ test "progress_max_refresh" {
     time.val = time.val + 1.0
     t
   }
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     color_system=None,
     width=80,
     legacy_windows=false,
     force_terminal=true,
-    file=@rich.StringIO::new(),
+    file=@rich.StringIO(),
     environ={},
   )
-  let column = @progress.TextColumn::new("{task.description}")
+  let column = @progress.TextColumn("{task.description}")
   column.state.max_refresh = Some(3.0)
-  let progress = @progress.Progress::new(
+  let progress = @progress.Progress(
     columns=[column],
     get_time~,
     auto_refresh=false,
@@ -562,7 +548,7 @@ test "progress_max_refresh" {
 
 ///|
 test "live_is_started_if_progress_is_enabled" {
-  let progress = @progress.Progress::new(
+  let progress = @progress.Progress(
     console=make_console(),
     auto_refresh=false,
     disable=false,
@@ -572,7 +558,7 @@ test "live_is_started_if_progress_is_enabled" {
 
 ///|
 test "live_is_not_started_if_progress_is_disabled" {
-  let progress = @progress.Progress::new(
+  let progress = @progress.Progress(
     console=make_console(),
     auto_refresh=false,
     disable=true,
@@ -582,8 +568,8 @@ test "live_is_not_started_if_progress_is_disabled" {
 
 ///|
 test "no_output_if_progress_is_disabled" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     force_terminal=true,
     width=60,
@@ -591,7 +577,7 @@ test "no_output_if_progress_is_disabled" {
     legacy_windows=false,
     environ={},
   )
-  let progress = @progress.Progress::new(console~, disable=true)
+  let progress = @progress.Progress(console~, disable=true)
   let test_values = ["foo", "bar", "baz"]
   let seen = []
   progress.run(() => {
@@ -607,8 +593,8 @@ test "no_output_if_progress_is_disabled" {
 
 ///|
 test "no_output_if_progress_is_disabled_non_interactive" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     force_interactive=false,
     width=60,
@@ -616,7 +602,7 @@ test "no_output_if_progress_is_disabled_non_interactive" {
     legacy_windows=false,
     environ={},
   )
-  let progress = @progress.Progress::new(console~, disable=true)
+  let progress = @progress.Progress(console~, disable=true)
   let test_values = ["foo", "bar", "baz"]
   let seen = []
   progress.run(() => {

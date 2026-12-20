@@ -16,7 +16,7 @@ pub struct LogRender {
 ///|
 /// `time_format` is a C `strftime` format; `time_formatter` overrides it
 /// with a function from the time (seconds since the epoch) to a Text.
-pub fn LogRender::new(
+pub fn LogRender::LogRender(
   show_time~ : Bool = true,
   show_level~ : Bool = false,
   show_path~ : Bool = true,
@@ -98,7 +98,7 @@ pub fn LogRender::render(
       None => row.push("")
     }
   }
-  row.push(Renderables::new(renderables~))
+  row.push(Renderables(renderables~))
   if self.show_path && path is Some(path) {
     let path_text = Text::new()
     path_text.append_str(

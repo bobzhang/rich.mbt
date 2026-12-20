@@ -36,7 +36,7 @@ pub(all) struct Column {
 }
 
 ///|
-pub fn Column::new(
+pub fn Column::Column(
   header~ : &Renderable = "",
   footer~ : &Renderable = "",
   header_style? : &IntoStyle,
@@ -108,12 +108,12 @@ impl IntoColumn with fn into_table_column(self, highlight~) {
 
 ///|
 pub impl IntoColumn for String with fn into_column(self) {
-  Column::new(header=self)
+  Column(header=self)
 }
 
 ///|
 pub impl IntoColumn for String with fn into_table_column(self, highlight~) {
-  Column::new(header=self, highlight~)
+  Column(header=self, highlight~)
 }
 
 ///|
@@ -172,7 +172,7 @@ pub(all) struct Table {
 ///|
 /// Create a table. `headers` are column headers (strings or `Column`s).
 /// `box_` is the box style; pass `no_box=true` for no box.
-pub fn Table::new(
+pub fn Table::Table(
   headers~ : Array[&IntoColumn] = [],
   title? : &IntoText,
   caption? : &IntoText,
@@ -260,7 +260,7 @@ pub fn Table::grid(
   pad_edge~ : Bool = false,
   expand~ : Bool = false,
 ) -> Table raise RichError {
-  Table::new(
+  Table(
     headers~,
     no_box=true,
     padding~,
@@ -396,7 +396,7 @@ pub fn Table::add_column(
   ratio? : Int32,
   no_wrap~ : Bool = false,
 ) -> Unit {
-  let column = Column::new(
+  let column = Column(
     header~,
     footer~,
     header_style?,
@@ -430,7 +430,7 @@ pub fn Table::add_row(
   }
   for index, renderable in cells {
     let column = if index == self.columns.length() {
-      let column = Column::new(highlight=self.highlight)
+      let column = Column(highlight=self.highlight)
       column.index = index
       for _ in self.rows {
         column.cells_.push(Text::new())
@@ -456,7 +456,7 @@ pub fn Table::add_section(self : Table) -> Unit {
 ///|
 pub impl Renderable for Table with fn rich_console(self, console, options) {
   if self.columns.is_empty() {
-    return [Seg(Segment::new("\n"))]
+    return [Seg(Segment("\n"))]
   }
   let mut max_width = options.max_width
   if self.width is Some(w) {
@@ -740,11 +740,7 @@ fn Table::get_cells(
     let vertical = renderable.vertical_align().unwrap_or(column.vertical)
     if any_padding {
       let p = get_padding(i == 0, i == n - 1)
-      cells.push({
-        style,
-        renderable: Padding::new(renderable, pad=p),
-        vertical,
-      })
+      cells.push({ style, renderable: Padding(renderable, pad=p), vertical, })
     } else {
       cells.push({ style, renderable, vertical, })
     }
@@ -865,24 +861,24 @@ fn Table::render_table(
   let box_segments = match box_ {
     Some(b) => {
       if show_edge {
-        out.push(Segment::new(b.get_top(widths), style=border_style))
+        out.push(Segment(b.get_top(widths), style=border_style))
         out.push(new_line)
       }
       [
         (
-          Segment::new(b.head_left, style=border_style),
-          Segment::new(b.head_right, style=border_style),
-          Segment::new(b.head_vertical, style=border_style),
+          Segment(b.head_left, style=border_style),
+          Segment(b.head_right, style=border_style),
+          Segment(b.head_vertical, style=border_style),
         ),
         (
-          Segment::new(b.mid_left, style=border_style),
-          Segment::new(b.mid_right, style=border_style),
-          Segment::new(b.mid_vertical, style=border_style),
+          Segment(b.mid_left, style=border_style),
+          Segment(b.mid_right, style=border_style),
+          Segment(b.mid_vertical, style=border_style),
         ),
         (
-          Segment::new(b.foot_left, style=border_style),
-          Segment::new(b.foot_right, style=border_style),
-          Segment::new(b.foot_vertical, style=border_style),
+          Segment(b.foot_left, style=border_style),
+          Segment(b.foot_right, style=border_style),
+          Segment(b.foot_vertical, style=border_style),
         ),
       ]
     }
@@ -965,7 +961,7 @@ fn Table::render_table(
       Some(b) => {
         if last && show_footer {
           out.push(
-            Segment::new(
+            Segment(
               b.get_row(widths, level=Foot, edge=show_edge),
               style=border_style,
             ),
@@ -982,7 +978,7 @@ fn Table::render_table(
         let divider = if py_strip(divider_.text) != "" {
           divider_
         } else {
-          Segment::new(
+          Segment(
             divider_.text,
             style=row_style.background_style().add_opt(divider_.style),
           )
@@ -1013,7 +1009,7 @@ fn Table::render_table(
     }
     if box_ is Some(b) && first && show_header {
       out.push(
-        Segment::new(
+        Segment(
           b.get_row(widths, level=Head, edge=show_edge),
           style=border_style,
         ),
@@ -1030,14 +1026,14 @@ fn Table::render_table(
         !(show_header && header_row) {
         if leading != 0 {
           out.push(
-            Segment::new(
+            Segment(
               b.get_row(widths, level=Mid, edge=show_edge).repeat(leading),
               style=border_style,
             ),
           )
         } else {
           out.push(
-            Segment::new(
+            Segment(
               b.get_row(widths, level=Row, edge=show_edge),
               style=border_style,
             ),
@@ -1048,7 +1044,7 @@ fn Table::render_table(
     }
   }
   if box_ is Some(b) && show_edge {
-    out.push(Segment::new(b.get_bottom(widths), style=border_style))
+    out.push(Segment(b.get_bottom(widths), style=border_style))
     out.push(new_line)
   }
   out

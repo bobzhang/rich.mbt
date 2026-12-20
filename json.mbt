@@ -454,7 +454,7 @@ pub struct JSON {
 
 ///|
 /// Pretty print a JSON string.
-pub fn JSON::new(
+pub fn JSON::JSON(
   json : String,
   indent~ : Int32? = Some(2),
   indent_str? : String,
@@ -505,9 +505,9 @@ pub fn JSON::from_value(
 ) -> JSON raise {
   let json = data.dumps(indent~, indent_str?, ensure_ascii~, sort_keys~)
   let highlighter : &Highlighter = if highlight {
-    (JSONHighlighter::new() : &Highlighter)
+    (JSONHighlighter() : &Highlighter)
   } else {
-    (NullHighlighter::new() : &Highlighter)
+    (NullHighlighter() : &Highlighter)
   }
   let text = highlighter.apply(json)
   text.no_wrap = Some(true)

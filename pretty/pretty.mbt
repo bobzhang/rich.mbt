@@ -69,7 +69,7 @@ pub(all) struct Pretty {
 /// * `margin`: subtract a margin from the width to force containers to
 ///   expand earlier.
 /// * `insert_line`: insert a blank line before a multi-line repr.
-pub fn Pretty::new(
+pub fn Pretty::Pretty(
   value : &PrettyRepr,
   highlighter? : &@rich.Highlighter,
   indent_size~ : Int32 = 4,
@@ -88,7 +88,7 @@ pub fn Pretty::new(
     value,
     highlighter: match highlighter {
       Some(h) => h
-      None => @rich.ReprHighlighter::new()
+      None => @rich.ReprHighlighter()
     },
     indent_size,
     justify,
@@ -171,7 +171,7 @@ pub impl @rich.Renderable for Pretty with fn rich_measure(
       }
     }
   }
-  Some(@rich.Measurement::new(text_width, text_width))
+  Some(@rich.Measurement(text_width, text_width))
 }
 
 ///|
@@ -191,7 +191,7 @@ pub fn[T : PrettyRepr] pprint(
     None => @rich.get_console()
   }
   console.print(
-    Pretty::new(
+    Pretty(
       value,
       max_length?,
       max_string?,

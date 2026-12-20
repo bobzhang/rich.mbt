@@ -12,8 +12,8 @@ impl @rich.Renderable for Counter with fn rich_console(self, _console, _options)
 
 ///|
 fn terminal_console() -> (@rich.Console, @rich.StringIO) raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -28,11 +28,7 @@ fn terminal_console() -> (@rich.Console, @rich.StringIO) raise {
 async test "run_live refreshes from a timer while the body sleeps" {
   let (console, file) = terminal_console()
   let counter = Counter::{ renders: 0, }
-  let live = @live.Live::new(
-    renderable=counter,
-    console~,
-    refresh_per_second=20.0,
-  )
+  let live = @live.Live(renderable=counter, console~, refresh_per_second=20.0)
   let result : Int32 = @aio.run_live(live, () => {
     @async.sleep(300)
     42
@@ -49,7 +45,7 @@ async test "run_live refreshes from a timer while the body sleeps" {
 ///|
 async test "run_live stops the display when the body raises" {
   let (console, _) = terminal_console()
-  let live = @live.Live::new(renderable="x", console~)
+  let live = @live.Live(renderable="x", console~)
   let body : async () -> Unit = () => {
     @async.sleep(10)
     fail("boom")
@@ -65,7 +61,7 @@ async test "run_live stops the display when the body raises" {
 ///|
 async test "status spinner animates while the body sleeps" {
   let (console, file) = terminal_console()
-  let status = @status.Status::new("Working", console~, refresh_per_second=20.0)
+  let status = @status.Status("Working", console~, refresh_per_second=20.0)
   @aio.run_status(status, () => @async.sleep(300))
   // several distinct spinner frames were written
   let frames = [
@@ -78,7 +74,7 @@ async test "status spinner animates while the body sleeps" {
 ///|
 async test "async track advances a progress bar" {
   let (console, file) = terminal_console()
-  let progress = @progress.Progress::new(console~, refresh_per_second=50.0)
+  let progress = @progress.Progress(console~, refresh_per_second=50.0)
   let seen = []
   @aio.track(
     [1, 2, 3],
@@ -96,9 +92,9 @@ async test "async track advances a progress bar" {
 ///|
 async test "nested displays do not start their own timer" {
   let (console, file) = terminal_console()
-  let outer = @live.Live::new(renderable="outer", console~, auto_refresh=false)
+  let outer = @live.Live(renderable="outer", console~, auto_refresh=false)
   outer.start(refresh=true)
-  let status = @status.Status::new("inner", console~, refresh_per_second=20.0)
+  let status = @status.Status("inner", console~, refresh_per_second=20.0)
   @aio.run_status(status, () => @async.sleep(200))
   outer.stop()
   // no timer redraws: only the start/stop refreshes of the displays
@@ -110,11 +106,7 @@ async test "nested displays do not start their own timer" {
 async test "timer shares the refresh throttle with update" {
   let (console, _) = terminal_console()
   let counter = Counter::{ renders: 0, }
-  let live = @live.Live::new(
-    renderable=counter,
-    console~,
-    refresh_per_second=5.0,
-  )
+  let live = @live.Live(renderable=counter, console~, refresh_per_second=5.0)
   @aio.run_live(live, () => {
     // updates at 5 Hz plus a 5 Hz timer must not double the refresh rate
     for _ in 0..<5 {
@@ -129,7 +121,7 @@ async test "timer shares the refresh throttle with update" {
 ///|
 async test "async track refreshes after each item without auto refresh" {
   let (console, file) = terminal_console()
-  let progress = @progress.Progress::new(console~, auto_refresh=false)
+  let progress = @progress.Progress(console~, auto_refresh=false)
   @aio.track([1, 2, 3, 4], _ => @async.sleep(1), description="Items", progress~)
   let out = file.getvalue()
   assert_true(out.contains(" 25%"), msg=out.escape())

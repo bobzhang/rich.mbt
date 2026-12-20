@@ -47,7 +47,7 @@ pub(all) struct Task {
 
 ///|
 /// Create a task (normally done by `Progress::add_task`).
-pub fn Task::new(
+pub fn Task::Task(
   id : Int32,
   description : String,
   total : Double?,

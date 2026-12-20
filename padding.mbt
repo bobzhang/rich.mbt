@@ -30,7 +30,7 @@ pub fn unpack_padding(
 }
 
 ///|
-pub fn Padding::new(
+pub fn Padding::Padding(
   renderable : &Renderable,
   pad~ : ArrayView[Int32] = [0, 0, 0, 0],
   style? : &IntoStyle,
@@ -96,18 +96,18 @@ pub impl Renderable for Padding with fn rich_console(self, console, options) {
   let out = []
   // the items repeated on every line are made once (they are immutable)
   let left = if self.left != 0 {
-    Some(Seg(Segment::new(space_string(self.left), style~)))
+    Some(Seg(Segment(space_string(self.left), style~)))
   } else {
     None
   }
   let right = if self.right != 0 {
-    Some(Seg(Segment::new(space_string(self.right), style~)))
+    Some(Seg(Segment(space_string(self.right), style~)))
   } else {
     None
   }
   let new_line = Seg(Segment::line())
   if self.top != 0 {
-    let blank_line = Seg(Segment::new(space_string(width) + "\n", style~))
+    let blank_line = Seg(Segment(space_string(width) + "\n", style~))
     for _ in 0..<self.top {
       out.push(blank_line)
     }
@@ -125,7 +125,7 @@ pub impl Renderable for Padding with fn rich_console(self, console, options) {
     out.push(new_line)
   }
   if self.bottom != 0 {
-    let blank_line = Seg(Segment::new(space_string(width) + "\n", style~))
+    let blank_line = Seg(Segment(space_string(width) + "\n", style~))
     for _ in 0..<self.bottom {
       out.push(blank_line)
     }

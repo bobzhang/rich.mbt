@@ -23,7 +23,7 @@ pub impl Show for LayoutError
 // Types and methods
 pub struct ColumnSplitter {
 }
-pub fn ColumnSplitter::new() -> Self
+pub fn ColumnSplitter::ColumnSplitter() -> Self
 pub impl IntoSplitter for ColumnSplitter
 pub impl Splitter for ColumnSplitter
 
@@ -36,13 +36,13 @@ pub(all) struct Layout {
   mut splitter : &Splitter
   // private fields
 }
+pub fn Layout::Layout(renderable? : &@rich.Renderable, name? : String, size? : Int32, minimum_size? : Int32, ratio? : Int32, visible? : Bool) -> Self
 pub fn Layout::add_split(Self, ArrayView[&IntoLayout]) -> Unit
 #alias("_[_]")
 pub fn Layout::at(Self, String) -> Self raise LayoutError
 pub fn Layout::children(Self) -> Array[Self]
 pub fn Layout::get(Self, String) -> Self?
 pub fn Layout::map(Self) -> Map[Self, LayoutRender]
-pub fn Layout::new(renderable? : &@rich.Renderable, name? : String, size? : Int32, minimum_size? : Int32, ratio? : Int32, visible? : Bool) -> Self
 pub fn Layout::pretty_repr(Self, max_width? : Int32, indent_size? : Int32) -> String
 pub fn Layout::refresh_screen(Self, @rich.Console, String) -> Unit raise
 pub fn Layout::render(Self, @rich.Console, @rich.ConsoleOptions) -> Map[Self, LayoutRender] raise
@@ -67,7 +67,7 @@ pub(all) struct LayoutRender {
 
 pub struct RowSplitter {
 }
-pub fn RowSplitter::new() -> Self
+pub fn RowSplitter::RowSplitter() -> Self
 pub impl IntoSplitter for RowSplitter
 pub impl Splitter for RowSplitter
 

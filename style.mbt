@@ -633,7 +633,7 @@ fn write_decimal(buf : StringBuilder, n : Int32) -> Unit {
 }
 
 ///|
-let normalize_cache : @memo.Memo[String, String] = @memo.Memo::new(1024)
+let normalize_cache : @memo.Memo[String, String] = @memo.Memo(1024)
 
 ///|
 /// Normalize a style definition so that styles with the same effect have
@@ -650,7 +650,7 @@ pub fn Style::normalize(style : String) -> String {
 }
 
 ///|
-let parse_cache : @memo.Memo[String, Style] = @memo.Memo::new(4096)
+let parse_cache : @memo.Memo[String, Style] = @memo.Memo(4096)
 
 ///|
 fn split_words(s : String) -> Array[String] {
@@ -1087,7 +1087,7 @@ fn Style::add_style(self : Style, style : Style) -> Style {
 
 ///|
 /// Memo table of `Style::add_style` (upstream `lru_cache(maxsize=1024)`).
-let add_cache : @memo.Memo[(Style, Style), Style] = @memo.Memo::new(1024)
+let add_cache : @memo.Memo[(Style, Style), Style] = @memo.Memo(1024)
 
 ///|
 fn Style::add_style_uncached(self : Style, style : Style) -> Style {
@@ -1176,7 +1176,7 @@ struct StyleStack {
 }
 
 ///|
-pub fn StyleStack::new(default_style : Style) -> StyleStack {
+pub fn StyleStack::StyleStack(default_style : Style) -> StyleStack {
   { stack: [default_style], }
 }
 

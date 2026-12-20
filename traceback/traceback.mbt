@@ -137,7 +137,7 @@ fn normalize_path(path : String) -> String {
 ///   native, nothing elsewhere).
 /// * `path_exists`: whether a file exists (default: `source_reader`
 ///   returns `Some` if a reader was given, else the file system).
-pub fn Traceback::new(
+pub fn Traceback::Traceback(
   trace : Trace,
   width~ : Int32? = Some(100),
   code_width~ : Int32? = Some(88),
@@ -291,7 +291,7 @@ fn Traceback::read_lines(self : Traceback, filename : String) -> Array[String] {
 }
 
 ///|
-let path_highlighter_instance : @rich.RegexHighlighter = try! @rich.RegexHighlighter::new([
+let path_highlighter_instance : @rich.RegexHighlighter = try! @rich.RegexHighlighter([
     "(?P<dim>.*/)(?P<bold>.+)",
   ],
 )
@@ -304,7 +304,7 @@ struct PathHighlighter {
 }
 
 ///|
-pub fn PathHighlighter::new() -> PathHighlighter {
+pub fn PathHighlighter::PathHighlighter() -> PathHighlighter {
   { inner: path_highlighter_instance, }
 }
 
@@ -314,10 +314,10 @@ pub impl @rich.Highlighter for PathHighlighter with fn highlight(self, text) {
 }
 
 ///|
-let path_highlighter : &@rich.Highlighter = PathHighlighter::new()
+let path_highlighter : &@rich.Highlighter = PathHighlighter()
 
 ///|
-let repr_highlighter : &@rich.Highlighter = @rich.ReprHighlighter::new()
+let repr_highlighter : &@rich.Highlighter = @rich.ReprHighlighter()
 
 ///|
 fn Traceback::render_locals(
@@ -442,7 +442,7 @@ fn Traceback::render_frames(
         continue
       }
     }
-    let syntax = @syntax.Syntax::new(
+    let syntax = @syntax.Syntax(
       code,
       lexer_name,
       theme=self.theme,
@@ -487,12 +487,12 @@ fn Traceback::render_frames(
       Some(locals) if locals.length() > 0 => {
         let renderables : Array[&@rich.Renderable] = [syntax]
         renderables.append(self.render_locals(frame))
-        out.push(@columns.Columns::new(renderables, padding=[1]))
+        out.push(@columns.Columns(renderables, padding=[1]))
       }
       _ => out.push(syntax)
     }
   }
-  @rich.Group::new(out)
+  @rich.Group(out)
 }
 
 ///|
@@ -523,7 +523,7 @@ fn Traceback::render_syntax_error(
     style="pygments.text",
   )
   out.push(syntax_error_text.concat(marker))
-  @rich.Group::new(out)
+  @rich.Group(out)
 }
 
 ///|
@@ -541,7 +541,7 @@ fn Traceback::render_stack(
   let background_style = self.theme.get_background_style()
   let out : Array[&@rich.Renderable] = []
   if stack.frames.length() > 0 {
-    let stack_renderable = @panel.Panel::new(
+    let stack_renderable = @panel.Panel(
       self.render_frames(stack),
       title="[traceback.title]Traceback [dim](most recent call last)",
       style=background_style,
@@ -549,13 +549,13 @@ fn Traceback::render_stack(
       expand=true,
       padding=[0, 1],
     )
-    out.push(@rich.Constrain::new(stack_renderable, width=self.width))
+    out.push(@rich.Constrain(stack_renderable, width=self.width))
   }
   match stack.syntax_error {
     Some(syntax_error) => {
       out.push(
-        @rich.Constrain::new(
-          @panel.Panel::new(
+        @rich.Constrain(
+          @panel.Panel(
             self.render_syntax_error(syntax_error),
             style=background_style,
             border_style="traceback.border.syntax_error",
@@ -602,9 +602,9 @@ fn Traceback::render_stack(
       }
       out.push("")
       out.push(
-        @rich.Constrain::new(
-          @panel.Panel::new(
-            @rich.Group::new(grouped_exceptions),
+        @rich.Constrain(
+          @panel.Panel(
+            @rich.Group(grouped_exceptions),
             title="Sub-exception #\{i + 1}",
             border_style="traceback.group.border",
           ),
@@ -628,7 +628,7 @@ fn Traceback::render_stack(
       )
     }
   }
-  @rich.Group::new(out)
+  @rich.Group(out)
 }
 
 ///|
@@ -661,7 +661,7 @@ pub fn print_exception(
   max_frames~ : Int32 = 100,
   source_reader? : (String) -> String?,
 ) -> Unit raise {
-  let traceback = Traceback::new(
+  let traceback = Traceback(
     trace,
     width~,
     extra_lines~,

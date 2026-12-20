@@ -9,8 +9,8 @@ fn render(
   height? : Int32,
   color~ : Bool = true,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width~,
     height?,
     file~,
@@ -25,28 +25,28 @@ fn render(
 
 ///|
 fn demo() -> @layout.Layout raise {
-  let layout = @layout.Layout::new()
+  let layout = @layout.Layout()
   layout.split_column([
-    @layout.Layout::new(name="header", size=3),
-    @layout.Layout::new(ratio=1, name="main"),
-    @layout.Layout::new(size=4, name="footer"),
+    @layout.Layout(name="header", size=3),
+    @layout.Layout(ratio=1, name="main"),
+    @layout.Layout(size=4, name="footer"),
   ])
   layout["main"].split_row([
-    @layout.Layout::new(name="side"),
-    @layout.Layout::new(name="body", ratio=2),
+    @layout.Layout(name="side"),
+    @layout.Layout(name="body", ratio=2),
   ])
   layout["body"].split_row([
-    @layout.Layout::new(name="content", ratio=2),
-    @layout.Layout::new(name="s2"),
+    @layout.Layout(name="content", ratio=2),
+    @layout.Layout(name="s2"),
   ])
   layout["s2"].split_column([
-    @layout.Layout::new(name="top"),
-    @layout.Layout::new(name="middle"),
-    @layout.Layout::new(name="bottom"),
+    @layout.Layout(name="top"),
+    @layout.Layout(name="middle"),
+    @layout.Layout(name="bottom"),
   ])
   layout["side"].split_column([
-    @layout.Layout::new(renderable=layout.tree(), name="left1"),
-    @layout.Layout::new(name="left2"),
+    @layout.Layout(renderable=layout.tree(), name="left1"),
+    @layout.Layout(name="left2"),
   ])
   layout["content"].update("foo")
   layout
@@ -54,20 +54,16 @@ fn demo() -> @layout.Layout raise {
 
 ///|
 fn sized() -> @layout.Layout {
-  let layout = @layout.Layout::new(name="root")
-  let a = @layout.Layout::new(
+  let layout = @layout.Layout(name="root")
+  let a = @layout.Layout(
     renderable=@rich.Text::new(text="left text", style="red"),
     name="a",
     minimum_size=5,
     ratio=3,
   )
-  let b = @layout.Layout::new(
-    renderable=@panel.Panel::new("middle"),
-    name="b",
-    size=12,
-  )
-  let c = @layout.Layout::new(name="c")
-  let hidden = @layout.Layout::new(
+  let b = @layout.Layout(renderable=@panel.Panel("middle"), name="b", size=12)
+  let c = @layout.Layout(name="c")
+  let hidden = @layout.Layout(
     renderable="hidden!",
     name="hidden",
     visible=false,
@@ -128,12 +124,9 @@ test "render map" {
 
 ///|
 test "add split and unsplit" {
-  let layout = @layout.Layout::new()
+  let layout = @layout.Layout()
   layout.split(
-    [
-      @layout.Layout::new(renderable="one"),
-      @layout.Layout::new(renderable="two"),
-    ],
+    [@layout.Layout(renderable="one"), @layout.Layout(renderable="two")],
     splitter="row",
   )
   layout.add_split(["three"])
@@ -150,64 +143,64 @@ test "add split and unsplit" {
 
 ///|
 test "pretty repr" {
-  assert_eq(@layout.Layout::new().pretty_repr(max_width=3), "Layout()")
-  assert_eq(@layout.Layout::new().pretty_repr(max_width=12), "Layout()")
-  assert_eq(@layout.Layout::new().pretty_repr(max_width=20), "Layout()")
-  assert_eq(@layout.Layout::new().pretty_repr(max_width=80), "Layout()")
+  assert_eq(@layout.Layout().pretty_repr(max_width=3), "Layout()")
+  assert_eq(@layout.Layout().pretty_repr(max_width=12), "Layout()")
+  assert_eq(@layout.Layout().pretty_repr(max_width=20), "Layout()")
+  assert_eq(@layout.Layout().pretty_repr(max_width=80), "Layout()")
   assert_eq(
-    @layout.Layout::new(name="foo").pretty_repr(max_width=3),
+    @layout.Layout(name="foo").pretty_repr(max_width=3),
     "Layout(\n    name='foo'\n)",
   )
   assert_eq(
-    @layout.Layout::new(name="foo").pretty_repr(max_width=12),
+    @layout.Layout(name="foo").pretty_repr(max_width=12),
     "Layout(\n    name='foo'\n)",
   )
   assert_eq(
-    @layout.Layout::new(name="foo").pretty_repr(max_width=20),
+    @layout.Layout(name="foo").pretty_repr(max_width=20),
     "Layout(name='foo')",
   )
   assert_eq(
-    @layout.Layout::new(name="foo").pretty_repr(max_width=80),
+    @layout.Layout(name="foo").pretty_repr(max_width=80),
     "Layout(name='foo')",
   )
   assert_eq(
-    @layout.Layout::new(name="foo", size=2, minimum_size=3, ratio=4).pretty_repr(
+    @layout.Layout(name="foo", size=2, minimum_size=3, ratio=4).pretty_repr(
       max_width=3,
     ),
     "Layout(\n    name='foo',\n    size=2,\n    minimum_size=3,\n    ratio=4\n)",
   )
   assert_eq(
-    @layout.Layout::new(name="foo", size=2, minimum_size=3, ratio=4).pretty_repr(
+    @layout.Layout(name="foo", size=2, minimum_size=3, ratio=4).pretty_repr(
       max_width=12,
     ),
     "Layout(\n    name='foo',\n    size=2,\n    minimum_size=3,\n    ratio=4\n)",
   )
   assert_eq(
-    @layout.Layout::new(name="foo", size=2, minimum_size=3, ratio=4).pretty_repr(
+    @layout.Layout(name="foo", size=2, minimum_size=3, ratio=4).pretty_repr(
       max_width=20,
     ),
     "Layout(\n    name='foo',\n    size=2,\n    minimum_size=3,\n    ratio=4\n)",
   )
   assert_eq(
-    @layout.Layout::new(name="foo", size=2, minimum_size=3, ratio=4).pretty_repr(
+    @layout.Layout(name="foo", size=2, minimum_size=3, ratio=4).pretty_repr(
       max_width=80,
     ),
     "Layout(name='foo', size=2, minimum_size=3, ratio=4)",
   )
   assert_eq(
-    @layout.Layout::new(name="it's \"q\"").pretty_repr(max_width=3),
+    @layout.Layout(name="it's \"q\"").pretty_repr(max_width=3),
     "Layout(\n    name='it\\'s \"q\"'\n)",
   )
   assert_eq(
-    @layout.Layout::new(name="it's \"q\"").pretty_repr(max_width=12),
+    @layout.Layout(name="it's \"q\"").pretty_repr(max_width=12),
     "Layout(\n    name='it\\'s \"q\"'\n)",
   )
   assert_eq(
-    @layout.Layout::new(name="it's \"q\"").pretty_repr(max_width=20),
+    @layout.Layout(name="it's \"q\"").pretty_repr(max_width=20),
     "Layout(\n    name='it\\'s \"q\"'\n)",
   )
   assert_eq(
-    @layout.Layout::new(name="it's \"q\"").pretty_repr(max_width=80),
+    @layout.Layout(name="it's \"q\"").pretty_repr(max_width=80),
     "Layout(name='it\\'s \"q\"')",
   )
 }

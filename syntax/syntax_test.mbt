@@ -6,8 +6,8 @@ fn render(
   renderable : &@rich.Renderable,
   no_wrap~ : Bool = false,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width=100,
     file~,
     color_system=Some("truecolor"),
@@ -27,7 +27,7 @@ fn assert_style(actual : @rich.Style, expected : @rich.Style) -> Unit raise {
 
 ///|
 test "blank_lines" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     "\n\nimport this\n\n",
     "python",
     theme="ascii_light",
@@ -40,7 +40,7 @@ test "blank_lines" {
 ///|
 test "python_render" {
   let syntax = @panel.Panel::fit(
-    @syntax.Syntax::new(
+    @syntax.Syntax(
       code,
       "python",
       line_numbers=true,
@@ -56,7 +56,7 @@ test "python_render" {
 
 ///|
 test "python_render_simple" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     code,
     "python",
     line_numbers=false,
@@ -69,7 +69,7 @@ test "python_render_simple" {
 
 ///|
 test "python_render_simple_passing_lexer_instance" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     code,
     @lexers.python_lexer(),
     line_numbers=false,
@@ -85,7 +85,7 @@ test "python_render_simple_passing_lexer_instance" {
 
 ///|
 test "python_render_simple_indent_guides" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     code,
     "python",
     line_numbers=false,
@@ -99,7 +99,7 @@ test "python_render_simple_indent_guides" {
 
 ///|
 test "python_render_line_range_indent_guides" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     code,
     "python",
     line_numbers=false,
@@ -115,7 +115,7 @@ test "python_render_line_range_indent_guides" {
 ///|
 test "python_render_indent_guides" {
   let syntax = @panel.Panel::fit(
-    @syntax.Syntax::new(
+    @syntax.Syntax(
       code,
       "python",
       line_numbers=true,
@@ -141,7 +141,7 @@ test "pygments_syntax_theme_non_str" {
 
 ///|
 test "pygments_syntax_theme" {
-  let style = @syntax.PygmentsSyntaxTheme::new("default")
+  let style = @syntax.PygmentsSyntaxTheme("default")
   assert_style(
     @syntax.SyntaxTheme::get_style_for_token(style, @token.from_string("abc")),
     @rich.Style::parse("none"),
@@ -150,9 +150,9 @@ test "pygments_syntax_theme" {
 
 ///|
 test "get_line_color_none" {
-  let style = @syntax.PygmentsSyntaxTheme::new("default")
+  let style = @syntax.PygmentsSyntaxTheme("default")
   style.background_style = @rich.Style::new()
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     code,
     "python",
     line_numbers=true,
@@ -167,7 +167,7 @@ test "get_line_color_none" {
 
 ///|
 test "highlight_background_color" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     code,
     "python",
     line_numbers=true,
@@ -185,13 +185,13 @@ test "highlight_background_color" {
 
 ///|
 test "get_number_styles" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     code,
     "python",
     theme="monokai",
     line_numbers=true,
   )
-  let console = @rich.Console::new(color_system=Some("windows"), environ={})
+  let console = @rich.Console(color_system=Some("windows"), environ={})
   let (background, number, highlight_number) = syntax.get_number_styles(console)
   assert_style(background, @rich.Style::parse("on #272822"))
   assert_style(number, @rich.Style::parse("dim on #272822"))
@@ -200,9 +200,9 @@ test "get_number_styles" {
 
 ///|
 test "get_style_for_token" {
-  let style = @syntax.PygmentsSyntaxTheme::new("default")
+  let style = @syntax.PygmentsSyntaxTheme("default")
   style.style_cache = Map::from_array([(@token.text, @rich.Style::new())])
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     code,
     "python",
     line_numbers=true,
@@ -217,7 +217,7 @@ test "get_style_for_token" {
 
 ///|
 test "option_no_wrap" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     code,
     "python",
     line_numbers=true,
@@ -231,7 +231,7 @@ test "option_no_wrap" {
 
 ///|
 test "syntax_highlight_ranges" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     code,
     "python",
     line_numbers=true,
@@ -279,7 +279,7 @@ test "syntax_highlight_ranges" {
 ///|
 test "ansi_theme" {
   let style = @rich.Style::parse("red")
-  let theme = @syntax.ANSISyntaxTheme::new(
+  let theme = @syntax.ANSISyntaxTheme(
     Map::from_array([(@token.from_string("foo.bar"), style)]),
   )
   assert_style(
@@ -371,10 +371,10 @@ test "syntax_guess_lexer" {
 
 ///|
 test "syntax_padding" {
-  let syntax = @syntax.Syntax::new("x = 1", "python", padding=[1, 3])
-  let console = @rich.Console::new(
+  let syntax = @syntax.Syntax("x = 1", "python", padding=[1, 3])
+  let console = @rich.Console(
     width=20,
-    file=@rich.StringIO::new(),
+    file=@rich.StringIO(),
     color_system=Some("truecolor"),
     legacy_windows=false,
     record=true,
@@ -387,18 +387,18 @@ test "syntax_padding" {
 
 ///|
 test "syntax_measure" {
-  let console = @rich.Console::new(environ={})
-  let code = @syntax.Syntax::new("Hello, World", "python")
+  let console = @rich.Console(environ={})
+  let code = @syntax.Syntax("Hello, World", "python")
   assert_eq(
     @rich.Renderable::rich_measure(code, console, console.options()),
-    Some(@rich.Measurement::new(0, 12)),
+    Some(@rich.Measurement(0, 12)),
   )
-  let code = @syntax.Syntax::new("Hello, World", "python", line_numbers=true)
+  let code = @syntax.Syntax("Hello, World", "python", line_numbers=true)
   assert_eq(
     @rich.Renderable::rich_measure(code, console, console.options()),
-    Some(@rich.Measurement::new(3, 16)),
+    Some(@rich.Measurement(3, 16)),
   )
-  let code = @syntax.Syntax::new(
+  let code = @syntax.Syntax(
     "Hello, World",
     "python",
     code_width=20,
@@ -406,18 +406,18 @@ test "syntax_measure" {
   )
   assert_eq(
     @rich.Renderable::rich_measure(code, console, console.options()),
-    Some(@rich.Measurement::new(3, 24)),
+    Some(@rich.Measurement(3, 24)),
   )
-  let code = @syntax.Syntax::new("", "python", code_width=20, line_numbers=true)
+  let code = @syntax.Syntax("", "python", code_width=20, line_numbers=true)
   assert_eq(
     @rich.Renderable::rich_measure(code, console, console.options()),
-    Some(@rich.Measurement::new(3, 24)),
+    Some(@rich.Measurement(3, 24)),
   )
 }
 
 ///|
 test "background_color_override_includes_padding" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     "x = 1",
     "python",
     padding=[1, 3],
@@ -428,9 +428,9 @@ test "background_color_override_includes_padding" {
 
 ///|
 test "padding_plus_wrap" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(width=24, file~, legacy_windows=false, environ={})
-  let syntax = @syntax.Syntax::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(width=24, file~, legacy_windows=false, environ={})
+  let syntax = @syntax.Syntax(
     "'Hello, World. This should wrap.'",
     "python",
     padding=[0, 3],

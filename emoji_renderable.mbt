@@ -61,5 +61,5 @@ pub impl Debug for Emoji with fn to_repr(self) {
 
 ///|
 pub impl Renderable for Emoji with fn rich_console(self, console, _options) {
-  [Seg(Segment::new(self.char, style=console.get_style(self.style)))]
+  [Seg(Segment(self.char, style=console.get_style(self.style)))]
 }

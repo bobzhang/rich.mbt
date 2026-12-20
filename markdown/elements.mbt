@@ -51,7 +51,7 @@ priv struct Element {
 }
 
 ///|
-fn Element::new(
+fn Element::Element(
   kind : Kind,
   text~ : @rich.Text = @rich.Text::new(),
   justify~ : @rich.JustifyMethod = Default,
@@ -109,15 +109,15 @@ fn Element::style_name(self : Element) -> String {
 fn Element::create(markdown : Markdown, token : Token) -> Element {
   match token.type_ {
     "paragraph_open" =>
-      Element::new(Paragraph, justify=markdown.justify.unwrap_or(Left))
-    "heading_open" => Element::new(Heading(token.tag))
+      Element(Paragraph, justify=markdown.justify.unwrap_or(Left))
+    "heading_open" => Element(Heading(token.tag))
     "fence" | "code_block" => {
       let info = token.info
       let lexer_name = match info.find(" ") {
         Some(i) => substr(info, 0, end=i)
         None => info
       }
-      Element::new(
+      Element(
         CodeBlock(
           if lexer_name == "" && !markdown.code_renderers.contains(token.type_) {
             "text"
@@ -129,24 +129,24 @@ fn Element::create(markdown : Markdown, token : Token) -> Element {
         ),
       )
     }
-    "blockquote_open" => Element::new(BlockQuote)
-    "hr" => Element::new(HorizontalRule)
+    "blockquote_open" => Element(BlockQuote)
+    "hr" => Element(HorizontalRule)
     "bullet_list_open" | "ordered_list_open" => {
       let start = match token.attrs.get("start") {
         Some(s) => @string.parse_int(s) catch { _ => 1 }
         None => 1
       }
-      Element::new(ListElement(token.type_, start))
+      Element(ListElement(token.type_, start))
     }
-    "list_item_open" => Element::new(ListItem)
+    "list_item_open" => Element(ListItem)
     "image" =>
-      Element::new(
+      Element(
         ImageItem(token.attrs.get("src").unwrap_or(""), markdown.hyperlinks),
       )
-    "table_open" => Element::new(TableElement)
-    "tbody_open" => Element::new(TableBody)
-    "thead_open" => Element::new(TableHeader)
-    "tr_open" => Element::new(TableRow)
+    "table_open" => Element(TableElement)
+    "tbody_open" => Element(TableBody)
+    "thead_open" => Element(TableHeader)
+    "tr_open" => Element(TableRow)
     "td_open" | "th_open" => {
       let style = token.attrs.get("style").unwrap_or("None")
       let justify : @rich.JustifyMethod = if style.contains("text-align:right") {
@@ -158,9 +158,9 @@ fn Element::create(markdown : Markdown, token : Token) -> Element {
       } else {
         Default
       }
-      Element::new(TableData, justify~)
+      Element(TableData, justify~)
     }
-    _ => Element::new(Unknown)
+    _ => Element(Unknown)
   }
 }
 
@@ -168,7 +168,7 @@ fn Element::create(markdown : Markdown, token : Token) -> Element {
 /// `Link.create`.
 fn Element::link(token : Token) -> Element {
   let href = token.attrs.get("href").unwrap_or("#")
-  Element::new(Link(href), text=@rich.Text::new(text=token.content))
+  Element(Link(href), text=@rich.Text::new(text=token.content))
 }
 
 ///|
@@ -293,24 +293,20 @@ impl @rich.Renderable for Element with fn rich_console(self, console, options) {
       if renderer is Some(render) {
         return [Child(render(code, lexer_name, theme))]
       }
-      let syntax = @syntax.Syntax::new(
-        code,
-        lexer_name,
-        theme~,
-        word_wrap=true,
-        padding=[1],
-      )
+      let syntax = @syntax.Syntax(code, lexer_name, theme~, word_wrap=true, padding=[
+        1,
+      ])
       [Child(syntax)]
     }
     BlockQuote => {
       let render_options = options.update(width=options.max_width - 4)
       let lines = console.render_lines(
-        @rich.Renderables::new(renderables=self.elements),
+        @rich.Renderables(renderables=self.elements),
         options=render_options,
         style=self.style,
       )
-      let new_line = @rich.Segment::new("\n")
-      let padding = @rich.Segment::new("▌ ", style=self.style)
+      let new_line = @rich.Segment("\n")
+      let padding = @rich.Segment("▌ ", style=self.style)
       let out : Array[@rich.RenderItem] = []
       for line in lines {
         out.push(Seg(padding))
@@ -323,10 +319,10 @@ impl @rich.Renderable for Element with fn rich_console(self, console, options) {
     }
     HorizontalRule => {
       let style = console.get_style("markdown.hr", default=Def("none"))
-      [Child(@rich.Rule::new(style~, characters="-")), Child(@rich.Text::new())]
+      [Child(@rich.Rule(style~, characters="-")), Child(@rich.Text::new())]
     }
     TableElement => {
-      let table = @rich.Table::new(
+      let table = @rich.Table(
         box_=@rich.box_simple,
         pad_edge=false,
         style="markdown.table.border",
@@ -404,7 +400,7 @@ fn Element::render_bullet(
 ) -> Array[@rich.RenderItem] raise {
   let render_options = options.update(width=options.max_width - 3)
   let lines = console.render_lines(
-    @rich.Renderables::new(renderables=self.elements),
+    @rich.Renderables(renderables=self.elements),
     options=render_options,
     style=self.style,
   )
@@ -412,9 +408,9 @@ fn Element::render_bullet(
     "markdown.item.bullet",
     default=Def("none"),
   )
-  let bullet = @rich.Segment::new(" • ", style=bullet_style)
-  let padding = @rich.Segment::new("   ", style=bullet_style)
-  let new_line = @rich.Segment::new("\n")
+  let bullet = @rich.Segment(" • ", style=bullet_style)
+  let padding = @rich.Segment("   ", style=bullet_style)
+  let new_line = @rich.Segment("\n")
   let out : Array[@rich.RenderItem] = []
   for i, line in lines {
     out.push(Seg(if i == 0 { bullet } else { padding }))
@@ -438,7 +434,7 @@ fn Element::render_number(
   let number_width = last_number.to_string().length() + 2
   let render_options = options.update(width=options.max_width - number_width)
   let lines = console.render_lines(
-    @rich.Renderables::new(renderables=self.elements),
+    @rich.Renderables(renderables=self.elements),
     options=render_options,
     style=self.style,
   )
@@ -446,10 +442,10 @@ fn Element::render_number(
     "markdown.item.number",
     default=Def("none"),
   )
-  let new_line = @rich.Segment::new("\n")
-  let padding = @rich.Segment::new(" ".repeat(number_width), style=number_style)
+  let new_line = @rich.Segment("\n")
+  let padding = @rich.Segment(" ".repeat(number_width), style=number_style)
   let label = number.to_string()
-  let numeral = @rich.Segment::new(
+  let numeral = @rich.Segment(
     " ".repeat(number_width - 1 - label.length()) + label + " ",
     style=number_style,
   )

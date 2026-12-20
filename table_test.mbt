@@ -2,8 +2,8 @@
 
 ///|
 fn render_tables() -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width=60,
     force_terminal=true,
     file~,
@@ -11,7 +11,7 @@ fn render_tables() -> String raise {
     color_system=None,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     title="test table",
     caption="table caption",
     expand=false,
@@ -28,12 +28,12 @@ fn render_tables() -> String raise {
   table.add_row(["Averlongwordgoeshere", "banana pancakes", ""])
   assert_eq(
     @rich.Measurement::get(console, console.options(), table),
-    @rich.Measurement::new(41, 48),
+    @rich.Measurement(41, 48),
   )
   table.set_expand(true)
   assert_eq(
     @rich.Measurement::get(console, console.options(), table),
-    @rich.Measurement::new(41, 48),
+    @rich.Measurement(41, 48),
   )
   for width = 10; width < 60; width = width + 5 {
     console.print(table, width~)
@@ -59,12 +59,12 @@ fn render_tables() -> String raise {
   table.width = Some(20)
   assert_eq(
     @rich.Measurement::get(console, console.options(), table),
-    @rich.Measurement::new(20, 20),
+    @rich.Measurement(20, 20),
   )
   table.set_expand(false)
   assert_eq(
     @rich.Measurement::get(console, console.options(), table),
-    @rich.Measurement::new(20, 20),
+    @rich.Measurement(20, 20),
   )
   table.set_expand(true)
   console.print(table)
@@ -91,15 +91,15 @@ test "test_render_table" {
 ///|
 test "test_init_append_column" {
   let header_names = ["header1", "header2", "header3"]
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     headers=header_names.map(h => (h : &@rich.IntoColumn)),
   )
   assert_eq(table.columns.length(), 3)
   for i, column in table.columns {
     assert_true(column.header.text_kind() is Str(h) && h == header_names[i])
   }
-  let test_columns = header_names.map(h => @rich.Column::new(header=h))
-  let table = @rich.Table::new(
+  let test_columns = header_names.map(h => @rich.Column(header=h))
+  let table = @rich.Table(
     headers=test_columns.map(c => (c : &@rich.IntoColumn)),
   )
   assert_eq(table.columns.length(), 3)
@@ -110,39 +110,39 @@ test "test_init_append_column" {
 
 ///|
 test "test_rich_measure" {
-  let console = @rich.Console::new(width=80, environ={})
+  let console = @rich.Console(width=80, environ={})
   assert_eq(
     @rich.Renderable::rich_measure(
-      @rich.Table::new(headers=["test_header"], width=-1),
+      @rich.Table(headers=["test_header"], width=-1),
       console,
       console.options(),
     ),
-    Some(@rich.Measurement::new(0, 0)),
+    Some(@rich.Measurement(0, 0)),
   )
   assert_eq(
     @rich.Renderable::rich_measure(
-      @rich.Table::new(headers=["test_header"]),
+      @rich.Table(headers=["test_header"]),
       console,
       console.options().update_width(10),
     ),
-    Some(@rich.Measurement::new(10, 10)),
+    Some(@rich.Measurement(10, 10)),
   )
 }
 
 ///|
 test "test_min_width" {
-  let table = @rich.Table::new(headers=["foo"], min_width=30)
+  let table = @rich.Table(headers=["foo"], min_width=30)
   table.add_row(["bar"])
-  let console = @rich.Console::new(width=80, environ={})
+  let console = @rich.Console(width=80, environ={})
   assert_eq(
     @rich.Renderable::rich_measure(
       table,
       console,
       console.options().update_width(100),
     ),
-    Some(@rich.Measurement::new(30, 30)),
+    Some(@rich.Measurement(30, 30)),
   )
-  let console = @rich.Console::new(color_system=None, width=80, environ={})
+  let console = @rich.Console(color_system=None, width=80, environ={})
   console.begin_capture()
   console.print(table)
   let output = console.end_capture()
@@ -155,17 +155,17 @@ test "test_min_width" {
 
 ///|
 test "test_no_columns" {
-  let console = @rich.Console::new(color_system=None, width=80, environ={})
+  let console = @rich.Console(color_system=None, width=80, environ={})
   console.begin_capture()
-  console.print(@rich.Table::new())
+  console.print(@rich.Table())
   let output = console.end_capture()
   assert_eq(output, "\n")
 }
 
 ///|
 test "test_get_row_style" {
-  let console = @rich.Console::new(width=80, environ={})
-  let table = @rich.Table::new()
+  let console = @rich.Console(width=80, environ={})
+  let table = @rich.Table()
   table.add_row(["foo"])
   table.add_row(["bar"], style="on red")
   assert_true(table.get_row_style(console, 0) == @rich.Style::parse(""))
@@ -174,11 +174,11 @@ test "test_get_row_style" {
 
 ///|
 test "test_vertical_align_top" {
-  let console = @rich.Console::new(width=80, environ={})
+  let console = @rich.Console(width=80, environ={})
   fn make_table(
     vertical_align : @rich.VerticalAlignMethod,
   ) -> @rich.Table raise {
-    let table = @rich.Table::new(show_header=false, box_=@rich.box_square)
+    let table = @rich.Table(show_header=false, box_=@rich.box_square)
     table.add_column(vertical=vertical_align)
     table.add_row(["foo", ["bar", "bar", "bar", "bar", "bar"].join("\n")])
     table
@@ -224,19 +224,14 @@ test "test_table_show_header_false_substitution" {
   for case in cases {
     let (box_, result) = case
     let table = match box_ {
-      Some(b) => @rich.Table::new(show_header=false, box_=b)
-      None => @rich.Table::new(show_header=false, no_box=true)
+      Some(b) => @rich.Table(show_header=false, box_=b)
+      None => @rich.Table(show_header=false, no_box=true)
     }
     table.add_column()
     table.add_column()
     table.add_row(["1", "2"])
     table.add_row(["3", "4"])
-    let console = @rich.Console::new(
-      record=true,
-      width=80,
-      file=@rich.NullFile::new(),
-      environ={},
-    )
+    let console = @rich.Console(record=true, width=80, file=@rich.NullFile(), environ={})
     console.print(table)
     let output = console.export_text()
     assert_eq(output, result)
@@ -245,7 +240,7 @@ test "test_table_show_header_false_substitution" {
 
 ///|
 test "test_section" {
-  let table = @rich.Table::new(headers=["foo"])
+  let table = @rich.Table(headers=["foo"])
   table.add_section() // Null-op
   table.add_row(["row1"])
   table.add_row(["row2"], end_section=true)
@@ -254,13 +249,13 @@ test "test_section" {
   table.add_section()
   table.add_row(["row5"])
   table.add_section() // Null-op
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     width=80,
     force_terminal=true,
     color_system=Some("truecolor"),
     legacy_windows=false,
     record=true,
-    file=@rich.NullFile::new(),
+    file=@rich.NullFile(),
     environ={},
   )
   console.print(table)
@@ -334,13 +329,13 @@ test "test_placement_table_box_elements" {
     ),
   ]
   // upstream patches the attributes of box.ASCII in place
-  let box_ = @rich.Box::new(
+  let box_ = @rich.Box(
     "abcd\n1 23\nefgh\n4 56\nijkl\nmnop\n7 89\nqrst\n",
     ascii=true,
   )
   for case in cases {
     let (show_header, show_footer, expected) = case
-    let table = @rich.Table::new(box_~, show_header~, show_footer~, padding=[0])
+    let table = @rich.Table(box_~, show_header~, show_footer~, padding=[0])
     table.add_column(header="Month", footer="MONTH", width=5)
     table.add_column(header="Nickname", footer="NICKNAME", width=9)
     table.add_column(header="Cost", footer="COST", width=4)
@@ -349,12 +344,7 @@ test "test_placement_table_box_elements" {
     table.add_row(["May", "Solo", "275M", "393M"])
     table.add_section()
     table.add_row(["Dec", "Last Jedi", "262M", "1333M"])
-    let console = @rich.Console::new(
-      record=true,
-      width=28,
-      file=@rich.NullFile::new(),
-      environ={},
-    )
+    let console = @rich.Console(record=true, width=28, file=@rich.NullFile(), environ={})
     console.print(table)
     let output = console.export_text()
     assert_eq(output, expected)
@@ -363,16 +353,11 @@ test "test_placement_table_box_elements" {
 
 ///|
 test "test_columns_highlight_added_by_add_row" {
-  let table = @rich.Table::new(show_header=false, highlight=true)
+  let table = @rich.Table(show_header=false, highlight=true)
   table.add_row(["1", "'FOO'"])
   assert_eq(table.columns[0].highlight, table.highlight)
   assert_eq(table.columns[1].highlight, table.highlight)
-  let console = @rich.Console::new(
-    record=true,
-    width=80,
-    file=@rich.NullFile::new(),
-    environ={},
-  )
+  let console = @rich.Console(record=true, width=80, file=@rich.NullFile(), environ={})
   console.print(table)
   let output = console.export_text(styles=true)
   let expected = "┌───┬───────┐\n│ \u{1b}[1;36m1\u{1b}[0m │ \u{1b}[32m'FOO'\u{1b}[0m │\n└───┴───────┘\n"
@@ -386,12 +371,7 @@ test "test_padding_width" {
     table.add_column(width=3)
   }
   table.add_row(["aaa", "aaa", "aaa"])
-  let console = @rich.Console::new(
-    record=true,
-    width=80,
-    file=@rich.NullFile::new(),
-    environ={},
-  )
+  let console = @rich.Console(record=true, width=80, file=@rich.NullFile(), environ={})
   console.print(table)
   let output = console.export_text(styles=true)
   assert_eq(output, "aaa aaa aaa\n")
@@ -400,8 +380,8 @@ test "test_padding_width" {
 ///|
 test "string headers inherit table highlight" {
   // Table("n", highlight=True); add_row("123") (computed with upstream Rich)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -409,7 +389,7 @@ test "string headers inherit table highlight" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(headers=["n"], highlight=true)
+  let table = @rich.Table(headers=["n"], highlight=true)
   table.add_row(["123"])
   console.print(table)
   assert_eq(

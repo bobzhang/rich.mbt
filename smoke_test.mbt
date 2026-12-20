@@ -1,7 +1,7 @@
 ///|
 test "smoke" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10,7 +10,7 @@ test "smoke" {
     environ={},
   )
   console.print("Hello, [bold magenta]World[/]!")
-  let table = @rich.Table::new(headers=["Name", "Value"])
+  let table = @rich.Table(headers=["Name", "Value"])
   table.add_row(["foo", "1"])
   table.add_row(["bar", "[red]2"])
   console.print(table)

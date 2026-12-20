@@ -116,16 +116,16 @@ pub fn[T] track(
   show_speed~ : Bool = true,
 ) -> Unit raise {
   let columns : Array[&ProgressColumn] = if description != "" {
-    [TextColumn::new("[progress.description]{task.description}")]
+    [TextColumn("[progress.description]{task.description}")]
   } else {
     []
   }
   columns.push(
-    BarColumn::new(style~, complete_style~, finished_style~, pulse_style~),
+    BarColumn(style~, complete_style~, finished_style~, pulse_style~),
   )
-  columns.push(TaskProgressColumn::new(show_speed~))
-  columns.push(TimeRemainingColumn::new(elapsed_when_finished=true))
-  let progress = Progress::new(
+  columns.push(TaskProgressColumn(show_speed~))
+  columns.push(TimeRemainingColumn(elapsed_when_finished=true))
+  let progress = Progress(
     columns~,
     auto_refresh~,
     console?,

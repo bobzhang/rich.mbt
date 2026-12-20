@@ -5,8 +5,8 @@
 fn plain_console(
   markup~ : Bool = true,
 ) -> (@rich.Console, @rich.StringIO) raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=80, markup~, environ={})
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=80, markup~, environ={})
   (console, file)
 }
 
@@ -18,7 +18,7 @@ test "prompt_str" {
     console~,
     choices=["foo", "bar"],
     default="baz",
-    stream=@prompt.InputStream::new("egg\nfoo"),
+    stream=@prompt.InputStream("egg\nfoo"),
   )
   assert_eq(name, "foo")
   let expected = "what is your name [foo/bar] (baz): Please select one of the available options\nwhat is your name [foo/bar] (baz): "
@@ -34,7 +34,7 @@ test "prompt_str_case_insensitive" {
     choices=["foo", "bar"],
     default="baz",
     case_sensitive=false,
-    stream=@prompt.InputStream::new("egg\nFoO"),
+    stream=@prompt.InputStream("egg\nFoO"),
   )
   assert_eq(name, "foo")
   let expected = "what is your name [foo/bar] (baz): Please select one of the available options\nwhat is your name [foo/bar] (baz): "
@@ -48,7 +48,7 @@ test "prompt_str_default" {
     "what is your name",
     console~,
     default="Will",
-    stream=@prompt.InputStream::new(""),
+    stream=@prompt.InputStream(""),
   )
   assert_eq(name, "Will")
   assert_eq(file.getvalue(), "what is your name (Will): ")
@@ -60,7 +60,7 @@ test "prompt_int" {
   let number = @prompt.IntPrompt::ask(
     "Enter a number",
     console~,
-    stream=@prompt.InputStream::new("foo\n100"),
+    stream=@prompt.InputStream("foo\n100"),
   )
   assert_eq(number, 100)
   assert_eq(
@@ -75,7 +75,7 @@ test "prompt_confirm_no" {
   let answer = @prompt.Confirm::ask(
     "continue",
     console~,
-    stream=@prompt.InputStream::new("foo\nNO\nn"),
+    stream=@prompt.InputStream("foo\nNO\nn"),
   )
   assert_eq(answer, false)
   let expected = "continue [y/n]: Please enter Y or N\ncontinue [y/n]: Please enter Y or N\ncontinue [y/n]: "
@@ -88,7 +88,7 @@ test "prompt_confirm_yes" {
   let answer = @prompt.Confirm::ask(
     "continue",
     console~,
-    stream=@prompt.InputStream::new("foo\nNO\ny"),
+    stream=@prompt.InputStream("foo\nNO\ny"),
   )
   assert_eq(answer, true)
   let expected = "continue [y/n]: Please enter Y or N\ncontinue [y/n]: Please enter Y or N\ncontinue [y/n]: "
@@ -101,7 +101,7 @@ test "prompt_confirm_default" {
   let answer = @prompt.Confirm::ask(
     "continue",
     console~,
-    stream=@prompt.InputStream::new("foo\nNO\ny"),
+    stream=@prompt.InputStream("foo\nNO\ny"),
     default=true,
   )
   assert_eq(answer, true)
@@ -115,7 +115,7 @@ test "prompt_confirm_markup" {
   let answer = @prompt.Confirm::ask(
     "continue",
     console~,
-    stream=@prompt.InputStream::new("foo\nNO\ny"),
+    stream=@prompt.InputStream("foo\nNO\ny"),
     default=true,
   )
   assert_eq(answer, true)

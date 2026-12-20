@@ -14,7 +14,7 @@ pub struct Align {
 }
 
 ///|
-pub fn Align::new(
+pub fn Align::Align(
   renderable : &Renderable,
   align : AlignMethod,
   style? : &IntoStyle,
@@ -36,7 +36,7 @@ pub fn Align::left(
   width? : Int32,
   height? : Int32,
 ) -> Align {
-  Align::new(renderable, Left, style?, vertical?, pad~, width?, height?)
+  Align(renderable, Left, style?, vertical?, pad~, width?, height?)
 }
 
 ///|
@@ -49,7 +49,7 @@ pub fn Align::center(
   width? : Int32,
   height? : Int32,
 ) -> Align {
-  Align::new(renderable, Center, style?, vertical?, pad~, width?, height?)
+  Align(renderable, Center, style?, vertical?, pad~, width?, height?)
 }
 
 ///|
@@ -62,7 +62,7 @@ pub fn Align::right(
   width? : Int32,
   height? : Int32,
 ) -> Align {
-  Align::new(renderable, Right, style?, vertical?, pad~, width?, height?)
+  Align(renderable, Right, style?, vertical?, pad~, width?, height?)
 }
 
 ///|
@@ -70,7 +70,7 @@ pub impl Renderable for Align with fn rich_console(self, console, options) {
   let align = self.align
   let width = console.measure(self.renderable, options~).maximum
   let rendered = console.render(
-    Constrain::new(
+    Constrain(
       self.renderable,
       width=Some(
         match self.width {
@@ -100,7 +100,7 @@ pub impl Renderable for Align with fn rich_console(self, console, options) {
     } else {
       match align {
         Left => {
-          let pad = Segment::new(space_string(excess_space), style?)
+          let pad = Segment(space_string(excess_space), style?)
           for line in lines {
             out.append(line)
             if self.pad {
@@ -111,11 +111,8 @@ pub impl Renderable for Align with fn rich_console(self, console, options) {
         }
         Center => {
           let left = floor_div(excess_space, 2)
-          let pad = Segment::new(space_string(left), style?)
-          let pad_right = Segment::new(
-            space_string(excess_space - left),
-            style?,
-          )
+          let pad = Segment(space_string(left), style?)
+          let pad_right = Segment(space_string(excess_space - left), style?)
           for line in lines {
             if left != 0 {
               out.push(pad)
@@ -128,7 +125,7 @@ pub impl Renderable for Align with fn rich_console(self, console, options) {
           }
         }
         Right => {
-          let pad = Segment::new(space_string(excess_space), style?)
+          let pad = Segment(space_string(excess_space), style?)
           for line in lines {
             out.push(pad)
             out.append(line)
@@ -145,9 +142,9 @@ pub impl Renderable for Align with fn rich_console(self, console, options) {
     _ => options.max_width
   }
   let blank_line = if self.pad {
-    Segment::new(space_string(blank_width) + "\n", style?)
+    Segment(space_string(blank_width) + "\n", style?)
   } else {
-    Segment::new("\n")
+    Segment("\n")
   }
   fn blank_lines(count : Int32) -> Array[Segment] {
     let out = []
@@ -201,7 +198,7 @@ pub struct VerticalCenter {
 }
 
 ///|
-pub fn VerticalCenter::new(
+pub fn VerticalCenter::VerticalCenter(
   renderable : &Renderable,
   style? : &IntoStyle,
 ) -> VerticalCenter {
@@ -231,7 +228,7 @@ pub impl Renderable for VerticalCenter with fn rich_console(
   }
   let top_space = floor_div(height - lines.length(), 2)
   let bottom_space = height - top_space - lines.length()
-  let blank_line = Segment::new(space_string(width), style?)
+  let blank_line = Segment(space_string(width), style?)
   let out = []
   for _ in 0..<top_space {
     out.push(Seg(blank_line))
@@ -267,7 +264,7 @@ pub struct Styled {
 }
 
 ///|
-pub fn Styled::new(renderable : &Renderable, style : &IntoStyle) -> Styled {
+pub fn Styled::Styled(renderable : &Renderable, style : &IntoStyle) -> Styled {
   { renderable, style: style.into_style_type(), }
 }
 
@@ -291,7 +288,7 @@ pub struct Constrain {
 }
 
 ///|
-pub fn Constrain::new(
+pub fn Constrain::Constrain(
   renderable : &Renderable,
   width~ : Int32? = Some(80),
 ) -> Constrain {
@@ -339,16 +336,12 @@ pub struct Screen {
 }
 
 ///|
-pub fn Screen::new(
+pub fn Screen::Screen(
   renderables : Array[&Renderable],
   style? : &IntoStyle,
   application_mode~ : Bool = false,
 ) -> Screen {
-  {
-    renderable: Group::new(renderables),
-    style: style_opt(style),
-    application_mode,
-  }
+  { renderable: Group(renderables), style: style_opt(style), application_mode, }
 }
 
 ///|
@@ -367,7 +360,7 @@ pub impl Renderable for Screen with fn rich_console(self, console, options) {
   )
   let lines = Segment::set_shape(lines, width, height~, style?)
   let new_line = if self.application_mode {
-    Segment::new("\n\r")
+    Segment("\n\r")
   } else {
     Segment::line()
   }
@@ -396,7 +389,7 @@ pub struct SystemPager {
 }
 
 ///|
-pub fn SystemPager::new(command? : String) -> SystemPager {
+pub fn SystemPager::SystemPager(command? : String) -> SystemPager {
   { command, }
 }
 

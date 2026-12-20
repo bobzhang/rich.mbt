@@ -256,8 +256,8 @@ fn oracle_render(
   color_system~ : String?,
   no_wrap~ : Bool = false,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width~,
     color_system~,
@@ -271,7 +271,7 @@ fn oracle_render(
 
 ///|
 test "oracle 0: python monokai {} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(sample_python, "python", theme="monokai")
+  let syntax = @syntax.Syntax(sample_python, "python", theme="monokai")
   let expected : String = "\u{1b}[38;2;255;70;137;48;2;39;40;34mimport\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34mos\u{1b}[0m\u{1b}[48;2;39;40;34m                                                   \u{1b}[0m\n" +
     "\u{1b}[48;2;39;40;34m                                                            \u{1b}[0m\n" +
     "\u{1b}[38;2;166;226;46;48;2;39;40;34m@decorator\u{1b}[0m\u{1b}[48;2;39;40;34m                                                  \u{1b}[0m\n" +
@@ -291,7 +291,7 @@ test "oracle 0: python monokai {} {'width': 60, 'color_system': 'truecolor'}" {
 
 ///|
 test "oracle 1: python default {'line_numbers': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="default",
@@ -313,7 +313,7 @@ test "oracle 1: python default {'line_numbers': True} {'width': 45, 'color_syste
 
 ///|
 test "oracle 2: python ansi_dark {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="ansi_dark",
@@ -346,7 +346,7 @@ test "oracle 2: python ansi_dark {'line_numbers': True, 'word_wrap': True, 'code
 
 ///|
 test "oracle 3: python ansi_light {'indent_guides': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="ansi_light",
@@ -368,7 +368,7 @@ test "oracle 3: python ansi_light {'indent_guides': True} {'width': 50, 'color_s
 
 ///|
 test "oracle 4: python dracula {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="dracula",
@@ -389,7 +389,7 @@ test "oracle 4: python dracula {'indent_guides': True, 'line_numbers': True, 'li
 
 ///|
 test "oracle 5: python solarized-light {'line_range': (3, None), 'highlight_lines': [4]} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="solarized-light",
@@ -410,7 +410,7 @@ test "oracle 5: python solarized-light {'line_range': (3, None), 'highlight_line
 
 ///|
 test "oracle 6: python github-dark {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="github-dark",
@@ -437,7 +437,7 @@ test "oracle 6: python github-dark {'line_numbers': True, 'highlight_lines': [1,
 
 ///|
 test "oracle 7: python nord {'padding': (1, 2), 'background_color': '#203040'} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="nord",
@@ -462,7 +462,7 @@ test "oracle 7: python nord {'padding': (1, 2), 'background_color': '#203040'} {
 
 ///|
 test "oracle 8: python emacs {'tab_size': 8, 'word_wrap': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="emacs",
@@ -489,7 +489,7 @@ test "oracle 8: python emacs {'tab_size': 8, 'word_wrap': True} {'width': 60, 'c
 
 ///|
 test "oracle 9: python vim {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="vim",
@@ -506,7 +506,7 @@ test "oracle 9: python vim {'dedent': True, 'line_numbers': True, 'line_range': 
 
 ///|
 test "oracle 10: python gruvbox-dark {'code_width': 20} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="gruvbox-dark",
@@ -531,7 +531,7 @@ test "oracle 10: python gruvbox-dark {'code_width': 20} {'width': 80, 'color_sys
 
 ///|
 test "oracle 11: python one-dark {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="one-dark",
@@ -559,7 +559,7 @@ test "oracle 11: python one-dark {'padding': 1, 'word_wrap': True, 'line_numbers
 
 ///|
 test "oracle 12: rust solarized-light {} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(sample_rust, "rust", theme="solarized-light")
+  let syntax = @syntax.Syntax(sample_rust, "rust", theme="solarized-light")
   let expected : String = "\u{1b}[38;5;100;48;5;230muse\u{1b}[0m\u{1b}[38;5;242;48;5;230m \u{1b}[0m\u{1b}[38;5;242;48;5;230mstd\u{1b}[0m\u{1b}[38;5;242;48;5;230m::\u{1b}[0m\u{1b}[38;5;242;48;5;230mcollections\u{1b}[0m\u{1b}[38;5;242;48;5;230m::\u{1b}[0m\u{1b}[38;5;242;48;5;230mHashMap\u{1b}[0m\u{1b}[38;5;242;48;5;230m;\u{1b}[0m\u{1b}[48;5;230m               \u{1b}[0m\n" +
     "\u{1b}[48;5;230m                                             \u{1b}[0m\n" +
     "\u{1b}[38;5;246;48;5;230m/// Doc comment\u{1b}[0m\u{1b}[48;5;230m                              \u{1b}[0m\n" +
@@ -576,7 +576,7 @@ test "oracle 12: rust solarized-light {} {'width': 45, 'color_system': '256'}" {
 
 ///|
 test "oracle 13: rust github-dark {'line_numbers': True} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="github-dark",
@@ -601,7 +601,7 @@ test "oracle 13: rust github-dark {'line_numbers': True} {'width': 80, 'color_sy
 
 ///|
 test "oracle 14: rust nord {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="nord",
@@ -627,7 +627,7 @@ test "oracle 14: rust nord {'line_numbers': True, 'word_wrap': True, 'code_width
 
 ///|
 test "oracle 15: rust emacs {'indent_guides': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="emacs",
@@ -652,7 +652,7 @@ test "oracle 15: rust emacs {'indent_guides': True} {'width': 60, 'color_system'
 
 ///|
 test "oracle 16: rust vim {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="vim",
@@ -670,7 +670,7 @@ test "oracle 16: rust vim {'indent_guides': True, 'line_numbers': True, 'line_ra
 
 ///|
 test "oracle 17: rust gruvbox-dark {'line_range': (3, None), 'highlight_lines': [4]} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="gruvbox-dark",
@@ -694,7 +694,7 @@ test "oracle 17: rust gruvbox-dark {'line_range': (3, None), 'highlight_lines': 
 
 ///|
 test "oracle 18: rust one-dark {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="one-dark",
@@ -718,7 +718,7 @@ test "oracle 18: rust one-dark {'line_numbers': True, 'highlight_lines': [1, 3],
 
 ///|
 test "oracle 19: rust no-such-theme {'padding': (1, 2), 'background_color': '#203040'} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="no-such-theme",
@@ -746,7 +746,7 @@ test "oracle 19: rust no-such-theme {'padding': (1, 2), 'background_color': '#20
 
 ///|
 test "oracle 20: rust monokai {'tab_size': 8, 'word_wrap': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="monokai",
@@ -770,7 +770,7 @@ test "oracle 20: rust monokai {'tab_size': 8, 'word_wrap': True} {'width': 45, '
 
 ///|
 test "oracle 21: rust default {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="default",
@@ -790,7 +790,7 @@ test "oracle 21: rust default {'dedent': True, 'line_numbers': True, 'line_range
 
 ///|
 test "oracle 22: rust ansi_dark {'code_width': 20} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="ansi_dark",
@@ -812,7 +812,7 @@ test "oracle 22: rust ansi_dark {'code_width': 20} {'width': 50, 'color_system':
 
 ///|
 test "oracle 23: rust ansi_light {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="ansi_light",
@@ -841,7 +841,7 @@ test "oracle 23: rust ansi_light {'padding': 1, 'word_wrap': True, 'line_numbers
 
 ///|
 test "oracle 24: javascript gruvbox-dark {} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="gruvbox-dark",
@@ -861,7 +861,7 @@ test "oracle 24: javascript gruvbox-dark {} {'width': 80, 'color_system': 'stand
 
 ///|
 test "oracle 25: javascript one-dark {'line_numbers': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="one-dark",
@@ -879,7 +879,7 @@ test "oracle 25: javascript one-dark {'line_numbers': True} {'width': 50, 'color
 
 ///|
 test "oracle 26: javascript no-such-theme {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="no-such-theme",
@@ -904,7 +904,7 @@ test "oracle 26: javascript no-such-theme {'line_numbers': True, 'word_wrap': Tr
 
 ///|
 test "oracle 27: javascript monokai {'indent_guides': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="monokai",
@@ -922,7 +922,7 @@ test "oracle 27: javascript monokai {'indent_guides': True} {'width': 45, 'color
 
 ///|
 test "oracle 28: javascript default {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="default",
@@ -943,7 +943,7 @@ test "oracle 28: javascript default {'indent_guides': True, 'line_numbers': True
 
 ///|
 test "oracle 29: javascript ansi_dark {'line_range': (3, None), 'highlight_lines': [4]} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="ansi_dark",
@@ -960,7 +960,7 @@ test "oracle 29: javascript ansi_dark {'line_range': (3, None), 'highlight_lines
 
 ///|
 test "oracle 30: javascript ansi_light {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="ansi_light",
@@ -983,7 +983,7 @@ test "oracle 30: javascript ansi_light {'line_numbers': True, 'highlight_lines':
 
 ///|
 test "oracle 31: javascript dracula {'padding': (1, 2), 'background_color': '#203040'} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="dracula",
@@ -1004,7 +1004,7 @@ test "oracle 31: javascript dracula {'padding': (1, 2), 'background_color': '#20
 
 ///|
 test "oracle 32: javascript solarized-light {'tab_size': 8, 'word_wrap': True} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="solarized-light",
@@ -1026,7 +1026,7 @@ test "oracle 32: javascript solarized-light {'tab_size': 8, 'word_wrap': True} {
 
 ///|
 test "oracle 33: javascript github-dark {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="github-dark",
@@ -1043,7 +1043,7 @@ test "oracle 33: javascript github-dark {'dedent': True, 'line_numbers': True, '
 
 ///|
 test "oracle 34: javascript nord {'code_width': 20} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="nord",
@@ -1064,7 +1064,7 @@ test "oracle 34: javascript nord {'code_width': 20} {'width': 60, 'color_system'
 
 ///|
 test "oracle 35: javascript emacs {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_javascript,
     "javascript",
     theme="emacs",
@@ -1088,7 +1088,7 @@ test "oracle 35: javascript emacs {'padding': 1, 'word_wrap': True, 'line_number
 
 ///|
 test "oracle 36: c ansi_dark {} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(sample_c, "c", theme="ansi_dark")
+  let syntax = @syntax.Syntax(sample_c, "c", theme="ansi_dark")
   let expected : String = "#include <stdio.h>\n" +
     "\n" +
     "int main(int argc, char **argv) {\n" +
@@ -1101,7 +1101,7 @@ test "oracle 36: c ansi_dark {} {'width': 50, 'color_system': None}" {
 
 ///|
 test "oracle 37: c ansi_light {'line_numbers': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="ansi_light",
@@ -1122,7 +1122,7 @@ test "oracle 37: c ansi_light {'line_numbers': True} {'width': 60, 'color_system
 
 ///|
 test "oracle 38: c dracula {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="dracula",
@@ -1144,7 +1144,7 @@ test "oracle 38: c dracula {'line_numbers': True, 'word_wrap': True, 'code_width
 
 ///|
 test "oracle 39: c solarized-light {'indent_guides': True} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="solarized-light",
@@ -1165,7 +1165,7 @@ test "oracle 39: c solarized-light {'indent_guides': True} {'width': 80, 'color_
 
 ///|
 test "oracle 40: c github-dark {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="github-dark",
@@ -1183,7 +1183,7 @@ test "oracle 40: c github-dark {'indent_guides': True, 'line_numbers': True, 'li
 
 ///|
 test "oracle 41: c nord {'line_range': (3, None), 'highlight_lines': [4]} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="nord",
@@ -1203,7 +1203,7 @@ test "oracle 41: c nord {'line_range': (3, None), 'highlight_lines': [4]} {'widt
 
 ///|
 test "oracle 42: c emacs {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="emacs",
@@ -1223,7 +1223,7 @@ test "oracle 42: c emacs {'line_numbers': True, 'highlight_lines': [1, 3], 'star
 
 ///|
 test "oracle 43: c vim {'padding': (1, 2), 'background_color': '#203040'} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="vim",
@@ -1247,7 +1247,7 @@ test "oracle 43: c vim {'padding': (1, 2), 'background_color': '#203040'} {'widt
 
 ///|
 test "oracle 44: c gruvbox-dark {'tab_size': 8, 'word_wrap': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="gruvbox-dark",
@@ -1266,7 +1266,7 @@ test "oracle 44: c gruvbox-dark {'tab_size': 8, 'word_wrap': True} {'width': 50,
 
 ///|
 test "oracle 45: c one-dark {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="one-dark",
@@ -1286,7 +1286,7 @@ test "oracle 45: c one-dark {'dedent': True, 'line_numbers': True, 'line_range':
 
 ///|
 test "oracle 46: c no-such-theme {'code_width': 20} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="no-such-theme",
@@ -1304,7 +1304,7 @@ test "oracle 46: c no-such-theme {'code_width': 20} {'width': 45, 'color_system'
 
 ///|
 test "oracle 47: c monokai {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_c,
     "c",
     theme="monokai",
@@ -1329,7 +1329,7 @@ test "oracle 47: c monokai {'padding': 1, 'word_wrap': True, 'line_numbers': Tru
 
 ///|
 test "oracle 48: html nord {} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(sample_html, "html", theme="nord")
+  let syntax = @syntax.Syntax(sample_html, "html", theme="nord")
   let expected : String = "\u{1b}[3;38;2;94;129;172;48;2;46;52;64m<!DOCTYPE html>\u{1b}[0m\u{1b}[48;2;46;52;64m                                             \u{1b}[0m\n" +
     "\u{1b}[38;2;236;239;244;48;2;46;52;64m<\u{1b}[0m\u{1b}[38;2;129;161;193;48;2;46;52;64mhtml\u{1b}[0m\u{1b}[38;2;236;239;244;48;2;46;52;64m>\u{1b}[0m\u{1b}[48;2;46;52;64m                                                      \u{1b}[0m\n" +
     "\u{1b}[38;2;216;222;233;48;2;46;52;64m  \u{1b}[0m\u{1b}[38;2;236;239;244;48;2;46;52;64m<\u{1b}[0m\u{1b}[38;2;129;161;193;48;2;46;52;64mbody\u{1b}[0m\u{1b}[38;2;216;222;233;48;2;46;52;64m \u{1b}[0m\u{1b}[38;2;143;188;187;48;2;46;52;64mclass\u{1b}[0m\u{1b}[1;38;2;129;161;193;48;2;46;52;64m=\u{1b}[0m\u{1b}[38;2;163;190;140;48;2;46;52;64m\"main\"\u{1b}[0m\u{1b}[38;2;236;239;244;48;2;46;52;64m>\u{1b}[0m\u{1b}[48;2;46;52;64m                                       \u{1b}[0m\n" +
@@ -1346,7 +1346,7 @@ test "oracle 48: html nord {} {'width': 60, 'color_system': 'truecolor'}" {
 
 ///|
 test "oracle 49: html emacs {'line_numbers': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="emacs",
@@ -1365,7 +1365,7 @@ test "oracle 49: html emacs {'line_numbers': True} {'width': 45, 'color_system':
 
 ///|
 test "oracle 50: html vim {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="vim",
@@ -1391,7 +1391,7 @@ test "oracle 50: html vim {'line_numbers': True, 'word_wrap': True, 'code_width'
 
 ///|
 test "oracle 51: html gruvbox-dark {'indent_guides': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="gruvbox-dark",
@@ -1410,7 +1410,7 @@ test "oracle 51: html gruvbox-dark {'indent_guides': True} {'width': 50, 'color_
 
 ///|
 test "oracle 52: html one-dark {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="one-dark",
@@ -1431,7 +1431,7 @@ test "oracle 52: html one-dark {'indent_guides': True, 'line_numbers': True, 'li
 
 ///|
 test "oracle 53: html no-such-theme {'line_range': (3, None), 'highlight_lines': [4]} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="no-such-theme",
@@ -1449,7 +1449,7 @@ test "oracle 53: html no-such-theme {'line_range': (3, None), 'highlight_lines':
 
 ///|
 test "oracle 54: html monokai {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="monokai",
@@ -1473,7 +1473,7 @@ test "oracle 54: html monokai {'line_numbers': True, 'highlight_lines': [1, 3], 
 
 ///|
 test "oracle 55: html default {'padding': (1, 2), 'background_color': '#203040'} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="default",
@@ -1495,7 +1495,7 @@ test "oracle 55: html default {'padding': (1, 2), 'background_color': '#203040'}
 
 ///|
 test "oracle 56: html ansi_dark {'tab_size': 8, 'word_wrap': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="ansi_dark",
@@ -1518,7 +1518,7 @@ test "oracle 56: html ansi_dark {'tab_size': 8, 'word_wrap': True} {'width': 60,
 
 ///|
 test "oracle 57: html ansi_light {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="ansi_light",
@@ -1535,7 +1535,7 @@ test "oracle 57: html ansi_light {'dedent': True, 'line_numbers': True, 'line_ra
 
 ///|
 test "oracle 58: html dracula {'code_width': 20} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="dracula",
@@ -1557,7 +1557,7 @@ test "oracle 58: html dracula {'code_width': 20} {'width': 80, 'color_system': '
 
 ///|
 test "oracle 59: html solarized-light {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_html,
     "html",
     theme="solarized-light",
@@ -1580,7 +1580,7 @@ test "oracle 59: html solarized-light {'padding': 1, 'word_wrap': True, 'line_nu
 
 ///|
 test "oracle 60: json no-such-theme {} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(sample_json, "json", theme="no-such-theme")
+  let syntax = @syntax.Syntax(sample_json, "json", theme="no-such-theme")
   let expected : String = "\u{1b}[38;5;16;48;5;255m{\u{1b}[0m\u{1b}[48;5;255m                                            \u{1b}[0m\n" +
     "\u{1b}[38;5;249;48;5;255m  \u{1b}[0m\u{1b}[1;38;5;28;48;5;255m\"name\"\u{1b}[0m\u{1b}[38;5;16;48;5;255m:\u{1b}[0m\u{1b}[38;5;249;48;5;255m \u{1b}[0m\u{1b}[38;5;124;48;5;255m\"rich\"\u{1b}[0m\u{1b}[38;5;16;48;5;255m,\u{1b}[0m\u{1b}[48;5;255m                            \u{1b}[0m\n" +
     "\u{1b}[38;5;249;48;5;255m  \u{1b}[0m\u{1b}[1;38;5;28;48;5;255m\"version\"\u{1b}[0m\u{1b}[38;5;16;48;5;255m:\u{1b}[0m\u{1b}[38;5;249;48;5;255m \u{1b}[0m\u{1b}[38;5;16;48;5;255m[\u{1b}[0m\u{1b}[38;5;241;48;5;255m1\u{1b}[0m\u{1b}[38;5;16;48;5;255m,\u{1b}[0m\u{1b}[38;5;249;48;5;255m \u{1b}[0m\u{1b}[38;5;241;48;5;255m2.5\u{1b}[0m\u{1b}[38;5;16;48;5;255m,\u{1b}[0m\u{1b}[38;5;249;48;5;255m \u{1b}[0m\u{1b}[38;5;241;48;5;255m-3e10\u{1b}[0m\u{1b}[38;5;16;48;5;255m],\u{1b}[0m\u{1b}[48;5;255m                \u{1b}[0m\n" +
@@ -1593,7 +1593,7 @@ test "oracle 60: json no-such-theme {} {'width': 45, 'color_system': '256'}" {
 
 ///|
 test "oracle 61: json monokai {'line_numbers': True} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_json,
     "json",
     theme="monokai",
@@ -1614,7 +1614,7 @@ test "oracle 61: json monokai {'line_numbers': True} {'width': 80, 'color_system
 
 ///|
 test "oracle 62: json default {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_json,
     "json",
     theme="default",
@@ -1634,7 +1634,7 @@ test "oracle 62: json default {'line_numbers': True, 'word_wrap': True, 'code_wi
 
 ///|
 test "oracle 63: json ansi_dark {'indent_guides': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_json,
     "json",
     theme="ansi_dark",
@@ -1655,7 +1655,7 @@ test "oracle 63: json ansi_dark {'indent_guides': True} {'width': 60, 'color_sys
 
 ///|
 test "oracle 64: json ansi_light {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_json,
     "json",
     theme="ansi_light",
@@ -1673,7 +1673,7 @@ test "oracle 64: json ansi_light {'indent_guides': True, 'line_numbers': True, '
 
 ///|
 test "oracle 65: json dracula {'line_range': (3, None), 'highlight_lines': [4]} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_json,
     "json",
     theme="dracula",
@@ -1693,7 +1693,7 @@ test "oracle 65: json dracula {'line_range': (3, None), 'highlight_lines': [4]} 
 
 ///|
 test "oracle 66: json solarized-light {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_json,
     "json",
     theme="solarized-light",
@@ -1713,7 +1713,7 @@ test "oracle 66: json solarized-light {'line_numbers': True, 'highlight_lines': 
 
 ///|
 test "oracle 67: json github-dark {'padding': (1, 2), 'background_color': '#203040'} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_json,
     "json",
     theme="github-dark",
@@ -1737,7 +1737,7 @@ test "oracle 67: json github-dark {'padding': (1, 2), 'background_color': '#2030
 
 ///|
 test "oracle 68: json nord {'tab_size': 8, 'word_wrap': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_json,
     "json",
     theme="nord",
@@ -1756,7 +1756,7 @@ test "oracle 68: json nord {'tab_size': 8, 'word_wrap': True} {'width': 45, 'col
 
 ///|
 test "oracle 69: json emacs {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_json,
     "json",
     theme="emacs",
@@ -1776,12 +1776,7 @@ test "oracle 69: json emacs {'dedent': True, 'line_numbers': True, 'line_range':
 
 ///|
 test "oracle 70: json vim {'code_width': 20} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
-    sample_json,
-    "json",
-    theme="vim",
-    code_width=20,
-  )
+  let syntax = @syntax.Syntax(sample_json, "json", theme="vim", code_width=20)
   let expected : String = "{                   \n" +
     "  \"name\": \"rich\",   \n" +
     "  \"version\": [1, 2.5\n" +
@@ -1794,7 +1789,7 @@ test "oracle 70: json vim {'code_width': 20} {'width': 50, 'color_system': None}
 
 ///|
 test "oracle 71: json gruvbox-dark {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_json,
     "json",
     theme="gruvbox-dark",
@@ -1819,7 +1814,7 @@ test "oracle 71: json gruvbox-dark {'padding': 1, 'word_wrap': True, 'line_numbe
 
 ///|
 test "oracle 72: yaml dracula {} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(sample_yaml, "yaml", theme="dracula")
+  let syntax = @syntax.Syntax(sample_yaml, "yaml", theme="dracula")
   let expected : String = "\u{1b}[95;100mkey\u{1b}[0m\u{1b}[97;100m:\u{1b}[0m\u{1b}[97;100m \u{1b}[0m\u{1b}[100mvalue                                                                      \u{1b}[0m\n" +
     "\u{1b}[95;100mlist\u{1b}[0m\u{1b}[97;100m:\u{1b}[0m\u{1b}[100m                                                                           \u{1b}[0m\n" +
     "\u{1b}[97;100m  \u{1b}[0m\u{1b}[100m-\u{1b}[0m\u{1b}[97;100m \u{1b}[0m\u{1b}[100mone                                                                         \u{1b}[0m\n" +
@@ -1835,7 +1830,7 @@ test "oracle 72: yaml dracula {} {'width': 80, 'color_system': 'standard'}" {
 
 ///|
 test "oracle 73: yaml solarized-light {'line_numbers': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="solarized-light",
@@ -1853,7 +1848,7 @@ test "oracle 73: yaml solarized-light {'line_numbers': True} {'width': 50, 'colo
 
 ///|
 test "oracle 74: yaml github-dark {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="github-dark",
@@ -1876,7 +1871,7 @@ test "oracle 74: yaml github-dark {'line_numbers': True, 'word_wrap': True, 'cod
 
 ///|
 test "oracle 75: yaml nord {'indent_guides': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="nord",
@@ -1894,7 +1889,7 @@ test "oracle 75: yaml nord {'indent_guides': True} {'width': 45, 'color_system':
 
 ///|
 test "oracle 76: yaml emacs {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="emacs",
@@ -1915,7 +1910,7 @@ test "oracle 76: yaml emacs {'indent_guides': True, 'line_numbers': True, 'line_
 
 ///|
 test "oracle 77: yaml vim {'line_range': (3, None), 'highlight_lines': [4]} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="vim",
@@ -1932,7 +1927,7 @@ test "oracle 77: yaml vim {'line_range': (3, None), 'highlight_lines': [4]} {'wi
 
 ///|
 test "oracle 78: yaml gruvbox-dark {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="gruvbox-dark",
@@ -1955,7 +1950,7 @@ test "oracle 78: yaml gruvbox-dark {'line_numbers': True, 'highlight_lines': [1,
 
 ///|
 test "oracle 79: yaml one-dark {'padding': (1, 2), 'background_color': '#203040'} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="one-dark",
@@ -1976,7 +1971,7 @@ test "oracle 79: yaml one-dark {'padding': (1, 2), 'background_color': '#203040'
 
 ///|
 test "oracle 80: yaml no-such-theme {'tab_size': 8, 'word_wrap': True} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="no-such-theme",
@@ -1998,7 +1993,7 @@ test "oracle 80: yaml no-such-theme {'tab_size': 8, 'word_wrap': True} {'width':
 
 ///|
 test "oracle 81: yaml monokai {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="monokai",
@@ -2015,7 +2010,7 @@ test "oracle 81: yaml monokai {'dedent': True, 'line_numbers': True, 'line_range
 
 ///|
 test "oracle 82: yaml default {'code_width': 20} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="default",
@@ -2036,7 +2031,7 @@ test "oracle 82: yaml default {'code_width': 20} {'width': 60, 'color_system': '
 
 ///|
 test "oracle 83: yaml ansi_dark {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_yaml,
     "yaml",
     theme="ansi_dark",
@@ -2058,7 +2053,7 @@ test "oracle 83: yaml ansi_dark {'padding': 1, 'word_wrap': True, 'line_numbers'
 
 ///|
 test "oracle 84: bash vim {} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(sample_bash, "bash", theme="vim")
+  let syntax = @syntax.Syntax(sample_bash, "bash", theme="vim")
   let expected : String = "#!/bin/bash                                       \n" +
     "for f in *.txt; do                                \n" +
     "  echo \"file: $f\" | grep -v '^#' > /dev/null      \n" +
@@ -2070,7 +2065,7 @@ test "oracle 84: bash vim {} {'width': 50, 'color_system': None}" {
 
 ///|
 test "oracle 85: bash gruvbox-dark {'line_numbers': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="gruvbox-dark",
@@ -2090,7 +2085,7 @@ test "oracle 85: bash gruvbox-dark {'line_numbers': True} {'width': 60, 'color_s
 
 ///|
 test "oracle 86: bash one-dark {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="one-dark",
@@ -2110,7 +2105,7 @@ test "oracle 86: bash one-dark {'line_numbers': True, 'word_wrap': True, 'code_w
 
 ///|
 test "oracle 87: bash no-such-theme {'indent_guides': True} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="no-such-theme",
@@ -2130,7 +2125,7 @@ test "oracle 87: bash no-such-theme {'indent_guides': True} {'width': 80, 'color
 
 ///|
 test "oracle 88: bash monokai {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="monokai",
@@ -2148,7 +2143,7 @@ test "oracle 88: bash monokai {'indent_guides': True, 'line_numbers': True, 'lin
 
 ///|
 test "oracle 89: bash default {'line_range': (3, None), 'highlight_lines': [4]} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="default",
@@ -2167,7 +2162,7 @@ test "oracle 89: bash default {'line_range': (3, None), 'highlight_lines': [4]} 
 
 ///|
 test "oracle 90: bash ansi_dark {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="ansi_dark",
@@ -2186,7 +2181,7 @@ test "oracle 90: bash ansi_dark {'line_numbers': True, 'highlight_lines': [1, 3]
 
 ///|
 test "oracle 91: bash ansi_light {'padding': (1, 2), 'background_color': '#203040'} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="ansi_light",
@@ -2209,7 +2204,7 @@ test "oracle 91: bash ansi_light {'padding': (1, 2), 'background_color': '#20304
 
 ///|
 test "oracle 92: bash dracula {'tab_size': 8, 'word_wrap': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="dracula",
@@ -2227,7 +2222,7 @@ test "oracle 92: bash dracula {'tab_size': 8, 'word_wrap': True} {'width': 50, '
 
 ///|
 test "oracle 93: bash solarized-light {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="solarized-light",
@@ -2247,7 +2242,7 @@ test "oracle 93: bash solarized-light {'dedent': True, 'line_numbers': True, 'li
 
 ///|
 test "oracle 94: bash github-dark {'code_width': 20} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="github-dark",
@@ -2264,7 +2259,7 @@ test "oracle 94: bash github-dark {'code_width': 20} {'width': 45, 'color_system
 
 ///|
 test "oracle 95: bash nord {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_bash,
     "bash",
     theme="nord",
@@ -2288,7 +2283,7 @@ test "oracle 95: bash nord {'padding': 1, 'word_wrap': True, 'line_numbers': Tru
 
 ///|
 test "oracle 96: sql default {} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(sample_sql, "sql", theme="default")
+  let syntax = @syntax.Syntax(sample_sql, "sql", theme="default")
   let expected : String = "\u{1b}[1;38;2;0;128;0;48;2;248;248;248mSELECT\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248mid\u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248m,\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248mname\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[1;38;2;0;128;0;48;2;248;248;248mFROM\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248musers\u{1b}[0m\u{1b}[48;2;248;248;248m                                  \u{1b}[0m\n" +
     "\u{1b}[1;38;2;0;128;0;48;2;248;248;248mWHERE\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248mage\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;102;102;102;48;2;248;248;248m>\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;102;102;102;48;2;248;248;248m21\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[1;38;2;0;128;0;48;2;248;248;248mAND\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248mname\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[1;38;2;0;128;0;48;2;248;248;248mLIKE\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;186;33;33;48;2;248;248;248m'A%'\u{1b}[0m\u{1b}[48;2;248;248;248m                           \u{1b}[0m\n" +
     "\u{1b}[1;38;2;0;128;0;48;2;248;248;248mORDER\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[1;38;2;0;128;0;48;2;248;248;248mBY\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248mname\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[1;38;2;0;128;0;48;2;248;248;248mDESC\u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248m;\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[3;38;2;61;123;123;48;2;248;248;248m-- comment\u{1b}[0m\u{1b}[48;2;248;248;248m                              \u{1b}[0m\n" +
@@ -2301,7 +2296,7 @@ test "oracle 96: sql default {} {'width': 60, 'color_system': 'truecolor'}" {
 
 ///|
 test "oracle 97: sql ansi_dark {'line_numbers': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="ansi_dark",
@@ -2316,7 +2311,7 @@ test "oracle 97: sql ansi_dark {'line_numbers': True} {'width': 45, 'color_syste
 
 ///|
 test "oracle 98: sql ansi_light {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="ansi_light",
@@ -2337,7 +2332,7 @@ test "oracle 98: sql ansi_light {'line_numbers': True, 'word_wrap': True, 'code_
 
 ///|
 test "oracle 99: sql dracula {'indent_guides': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="dracula",
@@ -2352,7 +2347,7 @@ test "oracle 99: sql dracula {'indent_guides': True} {'width': 50, 'color_system
 
 ///|
 test "oracle 100: sql solarized-light {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="solarized-light",
@@ -2371,7 +2366,7 @@ test "oracle 100: sql solarized-light {'indent_guides': True, 'line_numbers': Tr
 
 ///|
 test "oracle 101: sql github-dark {'line_range': (3, None), 'highlight_lines': [4]} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="github-dark",
@@ -2385,7 +2380,7 @@ test "oracle 101: sql github-dark {'line_range': (3, None), 'highlight_lines': [
 
 ///|
 test "oracle 102: sql nord {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="nord",
@@ -2405,7 +2400,7 @@ test "oracle 102: sql nord {'line_numbers': True, 'highlight_lines': [1, 3], 'st
 
 ///|
 test "oracle 103: sql emacs {'padding': (1, 2), 'background_color': '#203040'} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="emacs",
@@ -2423,7 +2418,7 @@ test "oracle 103: sql emacs {'padding': (1, 2), 'background_color': '#203040'} {
 
 ///|
 test "oracle 104: sql vim {'tab_size': 8, 'word_wrap': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="vim",
@@ -2442,7 +2437,7 @@ test "oracle 104: sql vim {'tab_size': 8, 'word_wrap': True} {'width': 60, 'colo
 
 ///|
 test "oracle 105: sql gruvbox-dark {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="gruvbox-dark",
@@ -2459,7 +2454,7 @@ test "oracle 105: sql gruvbox-dark {'dedent': True, 'line_numbers': True, 'line_
 
 ///|
 test "oracle 106: sql one-dark {'code_width': 20} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="one-dark",
@@ -2477,7 +2472,7 @@ test "oracle 106: sql one-dark {'code_width': 20} {'width': 80, 'color_system': 
 
 ///|
 test "oracle 107: sql no-such-theme {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_sql,
     "sql",
     theme="no-such-theme",
@@ -2496,7 +2491,7 @@ test "oracle 107: sql no-such-theme {'padding': 1, 'word_wrap': True, 'line_numb
 
 ///|
 test "oracle 108: diff github-dark {} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(sample_diff, "diff", theme="github-dark")
+  let syntax = @syntax.Syntax(sample_diff, "diff", theme="github-dark")
   let expected : String = "\u{1b}[38;5;216;48;5;52m--- a/file.txt\u{1b}[0m\u{1b}[48;5;16m                               \u{1b}[0m\n" +
     "\u{1b}[38;5;77;48;5;22m+++ b/file.txt\u{1b}[0m\u{1b}[48;5;16m                               \u{1b}[0m\n" +
     "\u{1b}[38;5;111;48;5;16m@@ -1,3 +1,3 @@\u{1b}[0m\u{1b}[48;5;16m                              \u{1b}[0m\n" +
@@ -2509,7 +2504,7 @@ test "oracle 108: diff github-dark {} {'width': 45, 'color_system': '256'}" {
 
 ///|
 test "oracle 109: diff nord {'line_numbers': True} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="nord",
@@ -2530,7 +2525,7 @@ test "oracle 109: diff nord {'line_numbers': True} {'width': 80, 'color_system':
 
 ///|
 test "oracle 110: diff emacs {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="emacs",
@@ -2550,7 +2545,7 @@ test "oracle 110: diff emacs {'line_numbers': True, 'word_wrap': True, 'code_wid
 
 ///|
 test "oracle 111: diff vim {'indent_guides': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="vim",
@@ -2571,7 +2566,7 @@ test "oracle 111: diff vim {'indent_guides': True} {'width': 60, 'color_system':
 
 ///|
 test "oracle 112: diff gruvbox-dark {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="gruvbox-dark",
@@ -2589,7 +2584,7 @@ test "oracle 112: diff gruvbox-dark {'indent_guides': True, 'line_numbers': True
 
 ///|
 test "oracle 113: diff one-dark {'line_range': (3, None), 'highlight_lines': [4]} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="one-dark",
@@ -2609,7 +2604,7 @@ test "oracle 113: diff one-dark {'line_range': (3, None), 'highlight_lines': [4]
 
 ///|
 test "oracle 114: diff no-such-theme {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="no-such-theme",
@@ -2629,7 +2624,7 @@ test "oracle 114: diff no-such-theme {'line_numbers': True, 'highlight_lines': [
 
 ///|
 test "oracle 115: diff monokai {'padding': (1, 2), 'background_color': '#203040'} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="monokai",
@@ -2653,7 +2648,7 @@ test "oracle 115: diff monokai {'padding': (1, 2), 'background_color': '#203040'
 
 ///|
 test "oracle 116: diff default {'tab_size': 8, 'word_wrap': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="default",
@@ -2672,7 +2667,7 @@ test "oracle 116: diff default {'tab_size': 8, 'word_wrap': True} {'width': 45, 
 
 ///|
 test "oracle 117: diff ansi_dark {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="ansi_dark",
@@ -2692,7 +2687,7 @@ test "oracle 117: diff ansi_dark {'dedent': True, 'line_numbers': True, 'line_ra
 
 ///|
 test "oracle 118: diff ansi_light {'code_width': 20} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="ansi_light",
@@ -2710,7 +2705,7 @@ test "oracle 118: diff ansi_light {'code_width': 20} {'width': 50, 'color_system
 
 ///|
 test "oracle 119: diff dracula {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_diff,
     "diff",
     theme="dracula",
@@ -2735,7 +2730,7 @@ test "oracle 119: diff dracula {'padding': 1, 'word_wrap': True, 'line_numbers':
 
 ///|
 test "oracle 120: go one-dark {} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(sample_go, "go", theme="one-dark")
+  let syntax = @syntax.Syntax(sample_go, "go", theme="one-dark")
   let expected : String = "\u{1b}[95;100mpackage\u{1b}[0m\u{1b}[37;100m \u{1b}[0m\u{1b}[91;100mmain\u{1b}[0m\u{1b}[100m                                                                    \u{1b}[0m\n" +
     "\u{1b}[100m                                                                                \u{1b}[0m\n" +
     "\u{1b}[95;100mimport\u{1b}[0m\u{1b}[37;100m \u{1b}[0m\u{1b}[37;100m\"fmt\"\u{1b}[0m\u{1b}[100m                                                                    \u{1b}[0m\n" +
@@ -2753,7 +2748,7 @@ test "oracle 120: go one-dark {} {'width': 80, 'color_system': 'standard'}" {
 
 ///|
 test "oracle 121: go no-such-theme {'line_numbers': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_go,
     "go",
     theme="no-such-theme",
@@ -2773,7 +2768,7 @@ test "oracle 121: go no-such-theme {'line_numbers': True} {'width': 50, 'color_s
 
 ///|
 test "oracle 122: go monokai {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_go,
     "go",
     theme="monokai",
@@ -2798,7 +2793,7 @@ test "oracle 122: go monokai {'line_numbers': True, 'word_wrap': True, 'code_wid
 
 ///|
 test "oracle 123: go default {'indent_guides': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_go,
     "go",
     theme="default",
@@ -2818,7 +2813,7 @@ test "oracle 123: go default {'indent_guides': True} {'width': 45, 'color_system
 
 ///|
 test "oracle 124: go ansi_dark {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_go,
     "go",
     theme="ansi_dark",
@@ -2839,7 +2834,7 @@ test "oracle 124: go ansi_dark {'indent_guides': True, 'line_numbers': True, 'li
 
 ///|
 test "oracle 125: go ansi_light {'line_range': (3, None), 'highlight_lines': [4]} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_go,
     "go",
     theme="ansi_light",
@@ -2858,7 +2853,7 @@ test "oracle 125: go ansi_light {'line_range': (3, None), 'highlight_lines': [4]
 
 ///|
 test "oracle 126: go dracula {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_go,
     "go",
     theme="dracula",
@@ -2883,7 +2878,7 @@ test "oracle 126: go dracula {'line_numbers': True, 'highlight_lines': [1, 3], '
 
 ///|
 test "oracle 127: go solarized-light {'padding': (1, 2), 'background_color': '#203040'} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_go,
     "go",
     theme="solarized-light",
@@ -2906,7 +2901,7 @@ test "oracle 127: go solarized-light {'padding': (1, 2), 'background_color': '#2
 
 ///|
 test "oracle 128: go github-dark {'tab_size': 8, 'word_wrap': True} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_go,
     "go",
     theme="github-dark",
@@ -2930,7 +2925,7 @@ test "oracle 128: go github-dark {'tab_size': 8, 'word_wrap': True} {'width': 80
 
 ///|
 test "oracle 129: go nord {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_go,
     "go",
     theme="nord",
@@ -2947,12 +2942,7 @@ test "oracle 129: go nord {'dedent': True, 'line_numbers': True, 'line_range': (
 
 ///|
 test "oracle 130: go emacs {'code_width': 20} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
-    sample_go,
-    "go",
-    theme="emacs",
-    code_width=20,
-  )
+  let syntax = @syntax.Syntax(sample_go, "go", theme="emacs", code_width=20)
   let expected : String = "\u{1b}[1;38;2;170;34;255;48;2;248;248;248mpackage\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248mmain\u{1b}[0m\u{1b}[48;2;248;248;248m        \u{1b}[0m\n" +
     "\u{1b}[48;2;248;248;248m                    \u{1b}[0m\n" +
     "\u{1b}[1;38;2;170;34;255;48;2;248;248;248mimport\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;187;68;68;48;2;248;248;248m\"fmt\"\u{1b}[0m\u{1b}[48;2;248;248;248m        \u{1b}[0m\n" +
@@ -2970,7 +2960,7 @@ test "oracle 130: go emacs {'code_width': 20} {'width': 60, 'color_system': 'tru
 
 ///|
 test "oracle 131: go vim {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_go,
     "go",
     theme="vim",
@@ -2994,7 +2984,7 @@ test "oracle 131: go vim {'padding': 1, 'word_wrap': True, 'line_numbers': True}
 
 ///|
 test "oracle 132: css monokai {} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(sample_css, "css", theme="monokai")
+  let syntax = @syntax.Syntax(sample_css, "css", theme="monokai")
   let expected : String = "\u{1b}[38;2;255;70;137;48;2;39;40;34mbody\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;255;70;137;48;2;39;40;34m>\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m.\u{1b}[0m\u{1b}[38;2;166;226;46;48;2;39;40;34mmain\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m:\u{1b}[0m\u{1b}[38;2;166;226;46;48;2;39;40;34mhover\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m{\u{1b}[0m\u{1b}[48;2;39;40;34m                                        \u{1b}[0m\n" +
     "\u{1b}[38;2;248;248;242;48;2;39;40;34m  \u{1b}[0m\u{1b}[38;2;102;217;239;48;2;39;40;34mcolor\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m:\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;174;129;255;48;2;39;40;34m#fff\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m;\u{1b}[0m\u{1b}[48;2;39;40;34m                                              \u{1b}[0m\n" +
     "\u{1b}[38;2;248;248;242;48;2;39;40;34m  \u{1b}[0m\u{1b}[38;2;102;217;239;48;2;39;40;34mmargin\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m:\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;174;129;255;48;2;39;40;34m0\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;102;217;239;48;2;39;40;34mauto\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;149;144;119;48;2;39;40;34m!important\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m;\u{1b}[0m\u{1b}[48;2;39;40;34m                                \u{1b}[0m\n" +
@@ -3009,7 +2999,7 @@ test "oracle 132: css monokai {} {'width': 60, 'color_system': 'truecolor'}" {
 
 ///|
 test "oracle 133: ruby default {'line_numbers': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_ruby,
     "ruby",
     theme="default",
@@ -3026,7 +3016,7 @@ test "oracle 133: ruby default {'line_numbers': True} {'width': 45, 'color_syste
 
 ///|
 test "oracle 134: php ansi_dark {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_php,
     "php",
     theme="ansi_dark",
@@ -3049,7 +3039,7 @@ test "oracle 134: php ansi_dark {'line_numbers': True, 'word_wrap': True, 'code_
 
 ///|
 test "oracle 135: typescript ansi_light {'indent_guides': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_typescript,
     "typescript",
     theme="ansi_light",
@@ -3064,7 +3054,7 @@ test "oracle 135: typescript ansi_light {'indent_guides': True} {'width': 50, 'c
 
 ///|
 test "oracle 136: toml dracula {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_toml,
     "toml",
     theme="dracula",
@@ -3085,7 +3075,7 @@ test "oracle 136: toml dracula {'indent_guides': True, 'line_numbers': True, 'li
 
 ///|
 test "oracle 137: docker solarized-light {'line_range': (3, None), 'highlight_lines': [4]} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_docker,
     "docker",
     theme="solarized-light",
@@ -3100,7 +3090,7 @@ test "oracle 137: docker solarized-light {'line_range': (3, None), 'highlight_li
 
 ///|
 test "oracle 138: make github-dark {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_make,
     "make",
     theme="github-dark",
@@ -3122,7 +3112,7 @@ test "oracle 138: make github-dark {'line_numbers': True, 'highlight_lines': [1,
 
 ///|
 test "oracle 139: java nord {'padding': (1, 2), 'background_color': '#203040'} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_java,
     "java",
     theme="nord",
@@ -3143,7 +3133,7 @@ test "oracle 139: java nord {'padding': (1, 2), 'background_color': '#203040'} {
 
 ///|
 test "oracle 140: haskell emacs {'tab_size': 8, 'word_wrap': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_haskell,
     "haskell",
     theme="emacs",
@@ -3163,7 +3153,7 @@ test "oracle 140: haskell emacs {'tab_size': 8, 'word_wrap': True} {'width': 60,
 
 ///|
 test "oracle 141: lua vim {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_lua,
     "lua",
     theme="vim",
@@ -3180,7 +3170,7 @@ test "oracle 141: lua vim {'dedent': True, 'line_numbers': True, 'line_range': (
 
 ///|
 test "oracle 142: markdown gruvbox-dark {'code_width': 20} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_markdown,
     "markdown",
     theme="gruvbox-dark",
@@ -3204,7 +3194,7 @@ test "oracle 142: markdown gruvbox-dark {'code_width': 20} {'width': 80, 'color_
 
 ///|
 test "oracle 143: ini one-dark {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_ini,
     "ini",
     theme="one-dark",
@@ -3223,7 +3213,7 @@ test "oracle 143: ini one-dark {'padding': 1, 'word_wrap': True, 'line_numbers':
 
 ///|
 test "oracle 144: perl no-such-theme {} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(sample_perl, "perl", theme="no-such-theme")
+  let syntax = @syntax.Syntax(sample_perl, "perl", theme="no-such-theme")
   let expected : String = "\u{1b}[1;38;2;0;128;0;48;2;248;248;248mmy\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;25;23;124;48;2;248;248;248m@\u{1b}[0m\u{1b}[38;2;25;23;124;48;2;248;248;248ma\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;102;102;102;48;2;248;248;248m=\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248m(\u{1b}[0m\u{1b}[38;2;102;102;102;48;2;248;248;248m1\u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248m,\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;102;102;102;48;2;248;248;248m2\u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248m)\u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248m;\u{1b}[0m\u{1b}[48;2;248;248;248m                                             \u{1b}[0m\n" +
     "\u{1b}[1;38;2;0;128;0;48;2;248;248;248mprint\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;186;33;33;48;2;248;248;248m\"$_\\n\"\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[1;38;2;0;128;0;48;2;248;248;248mfor\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;128;0;48;2;248;248;248mgrep\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248m{\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;164;90;119;48;2;248;248;248m/\\d/\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248m}\u{1b}[0m\u{1b}[38;2;187;187;187;48;2;248;248;248m \u{1b}[0m\u{1b}[38;2;25;23;124;48;2;248;248;248m@\u{1b}[0m\u{1b}[38;2;25;23;124;48;2;248;248;248ma\u{1b}[0m\u{1b}[38;2;0;0;0;48;2;248;248;248m;\u{1b}[0m\u{1b}[48;2;248;248;248m                          \u{1b}[0m\n" +
     "\u{1b}[48;2;248;248;248m                                                            \u{1b}[0m\n"
@@ -3235,7 +3225,7 @@ test "oracle 144: perl no-such-theme {} {'width': 60, 'color_system': 'truecolor
 
 ///|
 test "oracle 145: kotlin monokai {'line_numbers': True} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_kotlin,
     "kotlin",
     theme="monokai",
@@ -3251,7 +3241,7 @@ test "oracle 145: kotlin monokai {'line_numbers': True} {'width': 45, 'color_sys
 
 ///|
 test "oracle 146: scala default {'line_numbers': True, 'word_wrap': True, 'code_width': 30} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_scala,
     "scala",
     theme="default",
@@ -3272,7 +3262,7 @@ test "oracle 146: scala default {'line_numbers': True, 'word_wrap': True, 'code_
 
 ///|
 test "oracle 147: swift ansi_dark {'indent_guides': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_swift,
     "swift",
     theme="ansi_dark",
@@ -3286,7 +3276,7 @@ test "oracle 147: swift ansi_dark {'indent_guides': True} {'width': 50, 'color_s
 
 ///|
 test "oracle 148: elixir ansi_light {'indent_guides': True, 'line_numbers': True, 'line_range': (2, 6)} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_elixir,
     "elixir",
     theme="ansi_light",
@@ -3305,7 +3295,7 @@ test "oracle 148: elixir ansi_light {'indent_guides': True, 'line_numbers': True
 
 ///|
 test "oracle 149: nim dracula {'line_range': (3, None), 'highlight_lines': [4]} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_nim,
     "nim",
     theme="dracula",
@@ -3319,7 +3309,7 @@ test "oracle 149: nim dracula {'line_range': (3, None), 'highlight_lines': [4]} 
 
 ///|
 test "oracle 150: xml solarized-light {'line_numbers': True, 'highlight_lines': [1, 3], 'start_line': 98} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_xml,
     "xml",
     theme="solarized-light",
@@ -3338,7 +3328,7 @@ test "oracle 150: xml solarized-light {'line_numbers': True, 'highlight_lines': 
 
 ///|
 test "oracle 151: tex github-dark {'padding': (1, 2), 'background_color': '#203040'} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_tex,
     "tex",
     theme="github-dark",
@@ -3356,7 +3346,7 @@ test "oracle 151: tex github-dark {'padding': (1, 2), 'background_color': '#2030
 
 ///|
 test "oracle 152: console nord {'tab_size': 8, 'word_wrap': True} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_console,
     "console",
     theme="nord",
@@ -3376,7 +3366,7 @@ test "oracle 152: console nord {'tab_size': 8, 'word_wrap': True} {'width': 60, 
 
 ///|
 test "oracle 153: pycon emacs {'dedent': True, 'line_numbers': True, 'line_range': (None, 4)} {'width': 45, 'color_system': '256'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_pycon,
     "pycon",
     theme="emacs",
@@ -3393,12 +3383,7 @@ test "oracle 153: pycon emacs {'dedent': True, 'line_numbers': True, 'line_range
 
 ///|
 test "oracle 154: rst vim {'code_width': 20} {'width': 80, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
-    sample_rst,
-    "rst",
-    theme="vim",
-    code_width=20,
-  )
+  let syntax = @syntax.Syntax(sample_rst, "rst", theme="vim", code_width=20)
   let expected : String = "\u{1b}[1;34;40mTitle\u{1b}[0m\u{1b}[40m               \u{1b}[0m\n" +
     "\u{1b}[1;34;40m=====\u{1b}[0m\u{1b}[40m               \u{1b}[0m\n" +
     "\u{1b}[40m                    \u{1b}[0m\n" +
@@ -3416,7 +3401,7 @@ test "oracle 154: rst vim {'code_width': 20} {'width': 80, 'color_system': 'stan
 
 ///|
 test "oracle 155: erlang gruvbox-dark {'padding': 1, 'word_wrap': True, 'line_numbers': True} {'width': 50, 'color_system': None}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_erlang,
     "erlang",
     theme="gruvbox-dark",
@@ -3435,7 +3420,7 @@ test "oracle 155: erlang gruvbox-dark {'padding': 1, 'word_wrap': True, 'line_nu
 
 ///|
 test "oracle 156: clojure one-dark {} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(sample_clojure, "clojure", theme="one-dark")
+  let syntax = @syntax.Syntax(sample_clojure, "clojure", theme="one-dark")
   let expected : String = "\u{1b}[38;2;171;178;191;48;2;40;44;52m(\u{1b}[0m\u{1b}[38;2;198;120;221;48;2;40;44;52mdefn \u{1b}[0m\u{1b}[38;2;224;108;117;48;2;40;44;52mf\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m \u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m[\u{1b}[0m\u{1b}[38;2;224;108;117;48;2;40;44;52mx\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m]\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m \u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m(\u{1b}[0m\u{1b}[38;2;229;192;123;48;2;40;44;52m* \u{1b}[0m\u{1b}[38;2;224;108;117;48;2;40;44;52mx\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m \u{1b}[0m\u{1b}[38;2;209;154;102;48;2;40;44;52m2\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m)\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m)\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m \u{1b}[0m\u{1b}[38;2;127;132;142;48;2;40;44;52m; c\u{1b}[0m\u{1b}[48;2;40;44;52m                                    \u{1b}[0m\n" +
     "\u{1b}[38;2;171;178;191;48;2;40;44;52m(\u{1b}[0m\u{1b}[38;2;229;192;123;48;2;40;44;52mprintln \u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m(\u{1b}[0m\u{1b}[1;38;2;97;175;239;48;2;40;44;52mf\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m \u{1b}[0m\u{1b}[38;2;209;154;102;48;2;40;44;52m21\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m)\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m \u{1b}[0m\u{1b}[38;2;152;195;121;48;2;40;44;52m:kw\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m \u{1b}[0m\u{1b}[38;2;152;195;121;48;2;40;44;52m\"s\"\u{1b}[0m\u{1b}[38;2;171;178;191;48;2;40;44;52m)\u{1b}[0m\u{1b}[48;2;40;44;52m                                    \u{1b}[0m\n" +
     "\u{1b}[48;2;40;44;52m                                                            \u{1b}[0m\n"
@@ -3447,7 +3432,7 @@ test "oracle 156: clojure one-dark {} {'width': 60, 'color_system': 'truecolor'}
 
 ///|
 test "oracle 157: python monokai {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="monokai",
@@ -3472,7 +3457,7 @@ test "oracle 157: python monokai {'line_numbers': True} {'width': 70, 'color_sys
 
 ///|
 test "oracle 158: python default {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="default",
@@ -3497,7 +3482,7 @@ test "oracle 158: python default {'line_numbers': True} {'width': 70, 'color_sys
 
 ///|
 test "oracle 159: python ansi_dark {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="ansi_dark",
@@ -3522,7 +3507,7 @@ test "oracle 159: python ansi_dark {'line_numbers': True} {'width': 70, 'color_s
 
 ///|
 test "oracle 160: python ansi_light {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="ansi_light",
@@ -3547,7 +3532,7 @@ test "oracle 160: python ansi_light {'line_numbers': True} {'width': 70, 'color_
 
 ///|
 test "oracle 161: python dracula {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="dracula",
@@ -3572,7 +3557,7 @@ test "oracle 161: python dracula {'line_numbers': True} {'width': 70, 'color_sys
 
 ///|
 test "oracle 162: python solarized-light {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="solarized-light",
@@ -3597,7 +3582,7 @@ test "oracle 162: python solarized-light {'line_numbers': True} {'width': 70, 'c
 
 ///|
 test "oracle 163: python github-dark {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="github-dark",
@@ -3622,7 +3607,7 @@ test "oracle 163: python github-dark {'line_numbers': True} {'width': 70, 'color
 
 ///|
 test "oracle 164: python nord {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="nord",
@@ -3647,7 +3632,7 @@ test "oracle 164: python nord {'line_numbers': True} {'width': 70, 'color_system
 
 ///|
 test "oracle 165: python emacs {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="emacs",
@@ -3672,7 +3657,7 @@ test "oracle 165: python emacs {'line_numbers': True} {'width': 70, 'color_syste
 
 ///|
 test "oracle 166: python vim {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="vim",
@@ -3697,7 +3682,7 @@ test "oracle 166: python vim {'line_numbers': True} {'width': 70, 'color_system'
 
 ///|
 test "oracle 167: python gruvbox-dark {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="gruvbox-dark",
@@ -3722,7 +3707,7 @@ test "oracle 167: python gruvbox-dark {'line_numbers': True} {'width': 70, 'colo
 
 ///|
 test "oracle 168: python one-dark {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="one-dark",
@@ -3747,7 +3732,7 @@ test "oracle 168: python one-dark {'line_numbers': True} {'width': 70, 'color_sy
 
 ///|
 test "oracle 169: python no-such-theme {'line_numbers': True} {'width': 70, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="no-such-theme",
@@ -3772,7 +3757,7 @@ test "oracle 169: python no-such-theme {'line_numbers': True} {'width': 70, 'col
 
 ///|
 test "oracle 170: python monokai {'line_numbers': True} {'width': 40, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_python,
     "python",
     theme="monokai",
@@ -3802,7 +3787,7 @@ test "oracle 170: python monokai {'line_numbers': True} {'width': 40, 'color_sys
 
 ///|
 test "oracle 171: python monokai {} {'width': 60, 'color_system': 'truecolor'}" {
-  let syntax = @syntax.Syntax::new(sample_python, "python", theme="monokai")
+  let syntax = @syntax.Syntax(sample_python, "python", theme="monokai")
   syntax.stylize_range("bold red", (2, 0), (2, 3), style_before=false)
   syntax.stylize_range("on blue", (5, 4), (8, 2), style_before=true)
   syntax.stylize_range("underline", (9, 0), (9, 500), style_before=false)
@@ -3825,7 +3810,7 @@ test "oracle 171: python monokai {} {'width': 60, 'color_system': 'truecolor'}" 
 
 ///|
 test "oracle 172: rust ansi_dark {'line_numbers': True, 'word_wrap': True} {'width': 40, 'color_system': 'standard'}" {
-  let syntax = @syntax.Syntax::new(
+  let syntax = @syntax.Syntax(
     sample_rust,
     "rust",
     theme="ansi_dark",

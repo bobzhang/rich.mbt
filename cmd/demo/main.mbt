@@ -16,18 +16,15 @@ fn round1(d : Double) -> String {
 fn run() -> Unit raise {
   let test_card = @card.make_test_card()
   // render once to a string to warm caches, then time a second render
-  let console = @rich.Console::new(
-    file=@rich.StringIO::new(),
-    force_terminal=true,
-  )
+  let console = @rich.Console(file=@rich.StringIO(), force_terminal=true)
   let start = @term.monotonic()
   console.print(test_card)
   let pre_cache_taken = (@term.monotonic() - start) * 1000.0
-  console.set_file(@rich.StringIO::new())
+  console.set_file(@rich.StringIO())
   let start = @term.monotonic()
   console.print(test_card)
   let taken = (@term.monotonic() - start) * 1000.0
-  let console = @rich.Console::new()
+  let console = @rich.Console()
   console.print(test_card)
   console.print(
     "[dim]rendered in [not dim]\{round1(pre_cache_taken)}ms[/] (cold cache)",
@@ -35,7 +32,7 @@ fn run() -> Unit raise {
   console.print("[dim]rendered in [not dim]\{round1(taken)}ms[/] (warm cache)")
   console.line()
   console.print(
-    @panel.Panel::new(
+    @panel.Panel(
       "[b magenta]Hope you enjoy using Rich![/]\n\nConsider sponsoring to ensure this project is maintained.\n\n[cyan]https://github.com/sponsors/willmcgugan[/cyan]",
       border_style="green",
       title="Help ensure Rich is maintained",

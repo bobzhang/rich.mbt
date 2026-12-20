@@ -24,15 +24,15 @@ pub(all) struct Node {
 ///
 /// ```mbt check
 /// test {
-///   let node = @pretty.Node::new(open_brace="[", close_brace="]", children=[
-///     @pretty.Node::new(value_repr="1"),
-///     @pretty.Node::new(value_repr="2", last=true),
+///   let node = @pretty.Node(open_brace="[", close_brace="]", children=[
+///     @pretty.Node(value_repr="1"),
+///     @pretty.Node(value_repr="2", last=true),
 ///   ])
 ///   inspect(node, content="[1, 2]")
 ///   inspect(node.render(max_width=4), content="[\n    1,\n    2\n]")
 /// }
 /// ```
-pub fn Node::new(
+pub fn Node::Node(
   key_repr~ : String = "",
   value_repr~ : String = "",
   open_brace~ : String = "",
