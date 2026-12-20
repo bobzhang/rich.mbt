@@ -2,8 +2,8 @@
 
 ///|
 test "oracle table box ASCII" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -11,7 +11,7 @@ test "oracle table box ASCII" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_ascii, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_ascii, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -28,8 +28,8 @@ test "oracle table box ASCII" {
 
 ///|
 test "oracle table box ASCII2" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -37,7 +37,7 @@ test "oracle table box ASCII2" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_ascii2, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_ascii2, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -54,8 +54,8 @@ test "oracle table box ASCII2" {
 
 ///|
 test "oracle table box ASCII_DOUBLE_HEAD" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -63,10 +63,7 @@ test "oracle table box ASCII_DOUBLE_HEAD" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
-    box_=@rich.box_ascii_double_head,
-    show_footer=true,
-  )
+  let table = @rich.Table(box_=@rich.box_ascii_double_head, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -83,8 +80,8 @@ test "oracle table box ASCII_DOUBLE_HEAD" {
 
 ///|
 test "oracle table box SQUARE" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -92,7 +89,7 @@ test "oracle table box SQUARE" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_square, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_square, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -109,8 +106,8 @@ test "oracle table box SQUARE" {
 
 ///|
 test "oracle table box SQUARE_DOUBLE_HEAD" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -118,10 +115,7 @@ test "oracle table box SQUARE_DOUBLE_HEAD" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
-    box_=@rich.box_square_double_head,
-    show_footer=true,
-  )
+  let table = @rich.Table(box_=@rich.box_square_double_head, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -138,8 +132,8 @@ test "oracle table box SQUARE_DOUBLE_HEAD" {
 
 ///|
 test "oracle table box MINIMAL" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -147,7 +141,7 @@ test "oracle table box MINIMAL" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_minimal, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_minimal, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -164,8 +158,8 @@ test "oracle table box MINIMAL" {
 
 ///|
 test "oracle table box MINIMAL_HEAVY_HEAD" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -173,10 +167,7 @@ test "oracle table box MINIMAL_HEAVY_HEAD" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
-    box_=@rich.box_minimal_heavy_head,
-    show_footer=true,
-  )
+  let table = @rich.Table(box_=@rich.box_minimal_heavy_head, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -193,8 +184,8 @@ test "oracle table box MINIMAL_HEAVY_HEAD" {
 
 ///|
 test "oracle table box MINIMAL_DOUBLE_HEAD" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -202,10 +193,7 @@ test "oracle table box MINIMAL_DOUBLE_HEAD" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
-    box_=@rich.box_minimal_double_head,
-    show_footer=true,
-  )
+  let table = @rich.Table(box_=@rich.box_minimal_double_head, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -222,8 +210,8 @@ test "oracle table box MINIMAL_DOUBLE_HEAD" {
 
 ///|
 test "oracle table box SIMPLE" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -231,7 +219,7 @@ test "oracle table box SIMPLE" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_simple, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_simple, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -248,8 +236,8 @@ test "oracle table box SIMPLE" {
 
 ///|
 test "oracle table box SIMPLE_HEAD" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -257,7 +245,7 @@ test "oracle table box SIMPLE_HEAD" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_simple_head, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_simple_head, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -274,8 +262,8 @@ test "oracle table box SIMPLE_HEAD" {
 
 ///|
 test "oracle table box SIMPLE_HEAVY" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -283,7 +271,7 @@ test "oracle table box SIMPLE_HEAVY" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_simple_heavy, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_simple_heavy, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -300,8 +288,8 @@ test "oracle table box SIMPLE_HEAVY" {
 
 ///|
 test "oracle table box HORIZONTALS" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -309,7 +297,7 @@ test "oracle table box HORIZONTALS" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_horizontals, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_horizontals, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -326,8 +314,8 @@ test "oracle table box HORIZONTALS" {
 
 ///|
 test "oracle table box ROUNDED" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -335,7 +323,7 @@ test "oracle table box ROUNDED" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_rounded, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_rounded, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -352,8 +340,8 @@ test "oracle table box ROUNDED" {
 
 ///|
 test "oracle table box HEAVY" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -361,7 +349,7 @@ test "oracle table box HEAVY" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_heavy, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_heavy, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -378,8 +366,8 @@ test "oracle table box HEAVY" {
 
 ///|
 test "oracle table box HEAVY_EDGE" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -387,7 +375,7 @@ test "oracle table box HEAVY_EDGE" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_heavy_edge, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_heavy_edge, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -404,8 +392,8 @@ test "oracle table box HEAVY_EDGE" {
 
 ///|
 test "oracle table box HEAVY_HEAD" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -413,7 +401,7 @@ test "oracle table box HEAVY_HEAD" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_heavy_head, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_heavy_head, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -430,8 +418,8 @@ test "oracle table box HEAVY_HEAD" {
 
 ///|
 test "oracle table box DOUBLE" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -439,7 +427,7 @@ test "oracle table box DOUBLE" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_double, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_double, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -456,8 +444,8 @@ test "oracle table box DOUBLE" {
 
 ///|
 test "oracle table box DOUBLE_EDGE" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -465,7 +453,7 @@ test "oracle table box DOUBLE_EDGE" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_double_edge, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_double_edge, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -482,8 +470,8 @@ test "oracle table box DOUBLE_EDGE" {
 
 ///|
 test "oracle table box MARKDOWN" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -491,7 +479,7 @@ test "oracle table box MARKDOWN" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_markdown, show_footer=true)
+  let table = @rich.Table(box_=@rich.box_markdown, show_footer=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -508,8 +496,8 @@ test "oracle table box MARKDOWN" {
 
 ///|
 test "oracle table no box" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -517,7 +505,7 @@ test "oracle table no box" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(no_box=true)
+  let table = @rich.Table(no_box=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -540,8 +528,8 @@ test "oracle table no box" {
 
 ///|
 test "oracle table width 20 expand False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -549,7 +537,7 @@ test "oracle table width 20 expand False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     expand=false,
     title="Star Wars Movies",
     caption="Rich example table",
@@ -576,8 +564,8 @@ test "oracle table width 20 expand False" {
 
 ///|
 test "oracle table width 20 expand True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -585,7 +573,7 @@ test "oracle table width 20 expand True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     expand=true,
     title="Star Wars Movies",
     caption="Rich example table",
@@ -612,8 +600,8 @@ test "oracle table width 20 expand True" {
 
 ///|
 test "oracle table width 30 expand False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -621,7 +609,7 @@ test "oracle table width 30 expand False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     expand=false,
     title="Star Wars Movies",
     caption="Rich example table",
@@ -648,8 +636,8 @@ test "oracle table width 30 expand False" {
 
 ///|
 test "oracle table width 30 expand True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -657,7 +645,7 @@ test "oracle table width 30 expand True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     expand=true,
     title="Star Wars Movies",
     caption="Rich example table",
@@ -684,8 +672,8 @@ test "oracle table width 30 expand True" {
 
 ///|
 test "oracle table width 45 expand False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=45,
     color_system=Some("truecolor"),
@@ -693,7 +681,7 @@ test "oracle table width 45 expand False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     expand=false,
     title="Star Wars Movies",
     caption="Rich example table",
@@ -720,8 +708,8 @@ test "oracle table width 45 expand False" {
 
 ///|
 test "oracle table width 45 expand True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=45,
     color_system=Some("truecolor"),
@@ -729,7 +717,7 @@ test "oracle table width 45 expand True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     expand=true,
     title="Star Wars Movies",
     caption="Rich example table",
@@ -756,8 +744,8 @@ test "oracle table width 45 expand True" {
 
 ///|
 test "oracle table width 60 expand False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -765,7 +753,7 @@ test "oracle table width 60 expand False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     expand=false,
     title="Star Wars Movies",
     caption="Rich example table",
@@ -792,8 +780,8 @@ test "oracle table width 60 expand False" {
 
 ///|
 test "oracle table width 60 expand True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -801,7 +789,7 @@ test "oracle table width 60 expand True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     expand=true,
     title="Star Wars Movies",
     caption="Rich example table",
@@ -828,8 +816,8 @@ test "oracle table width 60 expand True" {
 
 ///|
 test "oracle table width 80 expand False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -837,7 +825,7 @@ test "oracle table width 80 expand False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     expand=false,
     title="Star Wars Movies",
     caption="Rich example table",
@@ -864,8 +852,8 @@ test "oracle table width 80 expand False" {
 
 ///|
 test "oracle table width 80 expand True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -873,7 +861,7 @@ test "oracle table width 80 expand True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     expand=true,
     title="Star Wars Movies",
     caption="Rich example table",
@@ -900,8 +888,8 @@ test "oracle table width 80 expand True" {
 
 ///|
 test "oracle table padding (0,) pad_edge True collapse False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -909,9 +897,7 @@ test "oracle table padding (0,) pad_edge True collapse False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=false, pad_edge=true, padding=[
-    0,
-  ])
+  let table = @rich.Table(collapse_padding=false, pad_edge=true, padding=[0])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -927,8 +913,8 @@ test "oracle table padding (0,) pad_edge True collapse False" {
 
 ///|
 test "oracle table padding (0,) pad_edge True collapse True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -936,7 +922,7 @@ test "oracle table padding (0,) pad_edge True collapse True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=true, pad_edge=true, padding=[0])
+  let table = @rich.Table(collapse_padding=true, pad_edge=true, padding=[0])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -952,8 +938,8 @@ test "oracle table padding (0,) pad_edge True collapse True" {
 
 ///|
 test "oracle table padding (0,) pad_edge False collapse False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -961,9 +947,7 @@ test "oracle table padding (0,) pad_edge False collapse False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=false, pad_edge=false, padding=[
-    0,
-  ])
+  let table = @rich.Table(collapse_padding=false, pad_edge=false, padding=[0])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -979,8 +963,8 @@ test "oracle table padding (0,) pad_edge False collapse False" {
 
 ///|
 test "oracle table padding (0,) pad_edge False collapse True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -988,9 +972,7 @@ test "oracle table padding (0,) pad_edge False collapse True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=true, pad_edge=false, padding=[
-    0,
-  ])
+  let table = @rich.Table(collapse_padding=true, pad_edge=false, padding=[0])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -1006,8 +988,8 @@ test "oracle table padding (0,) pad_edge False collapse True" {
 
 ///|
 test "oracle table padding (1,) pad_edge True collapse False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1015,9 +997,7 @@ test "oracle table padding (1,) pad_edge True collapse False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=false, pad_edge=true, padding=[
-    1,
-  ])
+  let table = @rich.Table(collapse_padding=false, pad_edge=true, padding=[1])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -1033,8 +1013,8 @@ test "oracle table padding (1,) pad_edge True collapse False" {
 
 ///|
 test "oracle table padding (1,) pad_edge True collapse True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1042,7 +1022,7 @@ test "oracle table padding (1,) pad_edge True collapse True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=true, pad_edge=true, padding=[1])
+  let table = @rich.Table(collapse_padding=true, pad_edge=true, padding=[1])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -1058,8 +1038,8 @@ test "oracle table padding (1,) pad_edge True collapse True" {
 
 ///|
 test "oracle table padding (1,) pad_edge False collapse False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1067,9 +1047,7 @@ test "oracle table padding (1,) pad_edge False collapse False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=false, pad_edge=false, padding=[
-    1,
-  ])
+  let table = @rich.Table(collapse_padding=false, pad_edge=false, padding=[1])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -1085,8 +1063,8 @@ test "oracle table padding (1,) pad_edge False collapse False" {
 
 ///|
 test "oracle table padding (1,) pad_edge False collapse True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1094,9 +1072,7 @@ test "oracle table padding (1,) pad_edge False collapse True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=true, pad_edge=false, padding=[
-    1,
-  ])
+  let table = @rich.Table(collapse_padding=true, pad_edge=false, padding=[1])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -1112,8 +1088,8 @@ test "oracle table padding (1,) pad_edge False collapse True" {
 
 ///|
 test "oracle table padding (0, 2) pad_edge True collapse False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1121,9 +1097,7 @@ test "oracle table padding (0, 2) pad_edge True collapse False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=false, pad_edge=true, padding=[
-    0, 2,
-  ])
+  let table = @rich.Table(collapse_padding=false, pad_edge=true, padding=[0, 2])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -1139,8 +1113,8 @@ test "oracle table padding (0, 2) pad_edge True collapse False" {
 
 ///|
 test "oracle table padding (0, 2) pad_edge True collapse True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1148,9 +1122,7 @@ test "oracle table padding (0, 2) pad_edge True collapse True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=true, pad_edge=true, padding=[
-    0, 2,
-  ])
+  let table = @rich.Table(collapse_padding=true, pad_edge=true, padding=[0, 2])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -1166,8 +1138,8 @@ test "oracle table padding (0, 2) pad_edge True collapse True" {
 
 ///|
 test "oracle table padding (0, 2) pad_edge False collapse False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1175,9 +1147,7 @@ test "oracle table padding (0, 2) pad_edge False collapse False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=false, pad_edge=false, padding=[
-    0, 2,
-  ])
+  let table = @rich.Table(collapse_padding=false, pad_edge=false, padding=[0, 2])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -1193,8 +1163,8 @@ test "oracle table padding (0, 2) pad_edge False collapse False" {
 
 ///|
 test "oracle table padding (0, 2) pad_edge False collapse True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1202,9 +1172,7 @@ test "oracle table padding (0, 2) pad_edge False collapse True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=true, pad_edge=false, padding=[
-    0, 2,
-  ])
+  let table = @rich.Table(collapse_padding=true, pad_edge=false, padding=[0, 2])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -1220,8 +1188,8 @@ test "oracle table padding (0, 2) pad_edge False collapse True" {
 
 ///|
 test "oracle table padding (1, 2, 0, 3) pad_edge True collapse False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1229,7 +1197,7 @@ test "oracle table padding (1, 2, 0, 3) pad_edge True collapse False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=false, pad_edge=true, padding=[
+  let table = @rich.Table(collapse_padding=false, pad_edge=true, padding=[
     1, 2, 0, 3,
   ])
   table.add_column(header="Released", footer="Total", justify=Left)
@@ -1247,8 +1215,8 @@ test "oracle table padding (1, 2, 0, 3) pad_edge True collapse False" {
 
 ///|
 test "oracle table padding (1, 2, 0, 3) pad_edge True collapse True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1256,7 +1224,7 @@ test "oracle table padding (1, 2, 0, 3) pad_edge True collapse True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=true, pad_edge=true, padding=[
+  let table = @rich.Table(collapse_padding=true, pad_edge=true, padding=[
     1, 2, 0, 3,
   ])
   table.add_column(header="Released", footer="Total", justify=Left)
@@ -1274,8 +1242,8 @@ test "oracle table padding (1, 2, 0, 3) pad_edge True collapse True" {
 
 ///|
 test "oracle table padding (1, 2, 0, 3) pad_edge False collapse False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1283,7 +1251,7 @@ test "oracle table padding (1, 2, 0, 3) pad_edge False collapse False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=false, pad_edge=false, padding=[
+  let table = @rich.Table(collapse_padding=false, pad_edge=false, padding=[
     1, 2, 0, 3,
   ])
   table.add_column(header="Released", footer="Total", justify=Left)
@@ -1301,8 +1269,8 @@ test "oracle table padding (1, 2, 0, 3) pad_edge False collapse False" {
 
 ///|
 test "oracle table padding (1, 2, 0, 3) pad_edge False collapse True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1310,7 +1278,7 @@ test "oracle table padding (1, 2, 0, 3) pad_edge False collapse True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(collapse_padding=true, pad_edge=false, padding=[
+  let table = @rich.Table(collapse_padding=true, pad_edge=false, padding=[
     1, 2, 0, 3,
   ])
   table.add_column(header="Released", footer="Total", justify=Left)
@@ -1328,8 +1296,8 @@ test "oracle table padding (1, 2, 0, 3) pad_edge False collapse True" {
 
 ///|
 test "oracle table flags hTrue fTrue eTrue lTrue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1337,7 +1305,7 @@ test "oracle table flags hTrue fTrue eTrue lTrue" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=true,
     show_footer=true,
     show_edge=true,
@@ -1362,8 +1330,8 @@ test "oracle table flags hTrue fTrue eTrue lTrue" {
 
 ///|
 test "oracle table flags hTrue fTrue eTrue lFalse" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1371,7 +1339,7 @@ test "oracle table flags hTrue fTrue eTrue lFalse" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=true,
     show_footer=true,
     show_edge=true,
@@ -1396,8 +1364,8 @@ test "oracle table flags hTrue fTrue eTrue lFalse" {
 
 ///|
 test "oracle table flags hTrue fTrue eFalse lTrue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1405,7 +1373,7 @@ test "oracle table flags hTrue fTrue eFalse lTrue" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=true,
     show_footer=true,
     show_edge=false,
@@ -1430,8 +1398,8 @@ test "oracle table flags hTrue fTrue eFalse lTrue" {
 
 ///|
 test "oracle table flags hTrue fTrue eFalse lFalse" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1439,7 +1407,7 @@ test "oracle table flags hTrue fTrue eFalse lFalse" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=true,
     show_footer=true,
     show_edge=false,
@@ -1464,8 +1432,8 @@ test "oracle table flags hTrue fTrue eFalse lFalse" {
 
 ///|
 test "oracle table flags hTrue fFalse eTrue lTrue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1473,7 +1441,7 @@ test "oracle table flags hTrue fFalse eTrue lTrue" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=true,
     show_footer=false,
     show_edge=true,
@@ -1498,8 +1466,8 @@ test "oracle table flags hTrue fFalse eTrue lTrue" {
 
 ///|
 test "oracle table flags hTrue fFalse eTrue lFalse" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1507,7 +1475,7 @@ test "oracle table flags hTrue fFalse eTrue lFalse" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=true,
     show_footer=false,
     show_edge=true,
@@ -1532,8 +1500,8 @@ test "oracle table flags hTrue fFalse eTrue lFalse" {
 
 ///|
 test "oracle table flags hTrue fFalse eFalse lTrue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1541,7 +1509,7 @@ test "oracle table flags hTrue fFalse eFalse lTrue" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=true,
     show_footer=false,
     show_edge=false,
@@ -1566,8 +1534,8 @@ test "oracle table flags hTrue fFalse eFalse lTrue" {
 
 ///|
 test "oracle table flags hTrue fFalse eFalse lFalse" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1575,7 +1543,7 @@ test "oracle table flags hTrue fFalse eFalse lFalse" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=true,
     show_footer=false,
     show_edge=false,
@@ -1600,8 +1568,8 @@ test "oracle table flags hTrue fFalse eFalse lFalse" {
 
 ///|
 test "oracle table flags hFalse fTrue eTrue lTrue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1609,7 +1577,7 @@ test "oracle table flags hFalse fTrue eTrue lTrue" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=false,
     show_footer=true,
     show_edge=true,
@@ -1634,8 +1602,8 @@ test "oracle table flags hFalse fTrue eTrue lTrue" {
 
 ///|
 test "oracle table flags hFalse fTrue eTrue lFalse" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1643,7 +1611,7 @@ test "oracle table flags hFalse fTrue eTrue lFalse" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=false,
     show_footer=true,
     show_edge=true,
@@ -1668,8 +1636,8 @@ test "oracle table flags hFalse fTrue eTrue lFalse" {
 
 ///|
 test "oracle table flags hFalse fTrue eFalse lTrue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1677,7 +1645,7 @@ test "oracle table flags hFalse fTrue eFalse lTrue" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=false,
     show_footer=true,
     show_edge=false,
@@ -1702,8 +1670,8 @@ test "oracle table flags hFalse fTrue eFalse lTrue" {
 
 ///|
 test "oracle table flags hFalse fTrue eFalse lFalse" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1711,7 +1679,7 @@ test "oracle table flags hFalse fTrue eFalse lFalse" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=false,
     show_footer=true,
     show_edge=false,
@@ -1736,8 +1704,8 @@ test "oracle table flags hFalse fTrue eFalse lFalse" {
 
 ///|
 test "oracle table flags hFalse fFalse eTrue lTrue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1745,7 +1713,7 @@ test "oracle table flags hFalse fFalse eTrue lTrue" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=false,
     show_footer=false,
     show_edge=true,
@@ -1770,8 +1738,8 @@ test "oracle table flags hFalse fFalse eTrue lTrue" {
 
 ///|
 test "oracle table flags hFalse fFalse eTrue lFalse" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1779,7 +1747,7 @@ test "oracle table flags hFalse fFalse eTrue lFalse" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=false,
     show_footer=false,
     show_edge=true,
@@ -1804,8 +1772,8 @@ test "oracle table flags hFalse fFalse eTrue lFalse" {
 
 ///|
 test "oracle table flags hFalse fFalse eFalse lTrue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1813,7 +1781,7 @@ test "oracle table flags hFalse fFalse eFalse lTrue" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=false,
     show_footer=false,
     show_edge=false,
@@ -1838,8 +1806,8 @@ test "oracle table flags hFalse fFalse eFalse lTrue" {
 
 ///|
 test "oracle table flags hFalse fFalse eFalse lFalse" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1847,7 +1815,7 @@ test "oracle table flags hFalse fFalse eFalse lFalse" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=false,
     show_footer=false,
     show_edge=false,
@@ -1872,8 +1840,8 @@ test "oracle table flags hFalse fFalse eFalse lFalse" {
 
 ///|
 test "oracle table leading 1" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1881,7 +1849,7 @@ test "oracle table leading 1" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_rounded, leading=1)
+  let table = @rich.Table(box_=@rich.box_rounded, leading=1)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -1901,8 +1869,8 @@ test "oracle table leading 1" {
 
 ///|
 test "oracle table leading 2" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1910,7 +1878,7 @@ test "oracle table leading 2" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_rounded, leading=2)
+  let table = @rich.Table(box_=@rich.box_rounded, leading=2)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -1930,8 +1898,8 @@ test "oracle table leading 2" {
 
 ///|
 test "oracle table row styles" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1939,7 +1907,7 @@ test "oracle table row styles" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(box_=@rich.box_simple, row_styles=[
+  let table = @rich.Table(box_=@rich.box_simple, row_styles=[
     "on blue", "dim", "bold on red",
   ])
   table.add_column(header="Released", footer="Total", justify=Left)
@@ -1964,8 +1932,8 @@ test "oracle table row styles" {
 
 ///|
 test "oracle table row style and end_section" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -1973,7 +1941,7 @@ test "oracle table row style and end_section" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2001,8 +1969,8 @@ test "oracle table row style and end_section" {
 
 ///|
 test "oracle table styles" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("truecolor"),
@@ -2010,7 +1978,7 @@ test "oracle table styles" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     style="on grey11",
     header_style="underline",
     footer_style="italic",
@@ -2055,8 +2023,8 @@ test "oracle table styles" {
 
 ///|
 test "oracle table title left caption right" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -2064,7 +2032,7 @@ test "oracle table title left caption right" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     title="A long title for the table",
     caption="caption text",
     title_justify=Left,
@@ -2084,8 +2052,8 @@ test "oracle table title left caption right" {
 
 ///|
 test "oracle table title right caption left" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -2093,7 +2061,7 @@ test "oracle table title right caption left" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     title="A long title for the table",
     caption="caption text",
     title_justify=Right,
@@ -2113,8 +2081,8 @@ test "oracle table title right caption left" {
 
 ///|
 test "oracle table title center caption full" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -2122,7 +2090,7 @@ test "oracle table title center caption full" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     title="A long title for the table",
     caption="caption text",
     title_justify=Center,
@@ -2142,8 +2110,8 @@ test "oracle table title center caption full" {
 
 ///|
 test "oracle table title Text" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -2151,7 +2119,7 @@ test "oracle table title Text" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     title=@rich.Text::new(text="Styled title", style="bold red"),
     caption=@rich.Text::new(text="right caption", justify=Right),
   )
@@ -2169,8 +2137,8 @@ test "oracle table title Text" {
 
 ///|
 test "oracle table ratios (1, 1, 1) expand True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2178,7 +2146,7 @@ test "oracle table ratios (1, 1, 1) expand True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(expand=true)
+  let table = @rich.Table(expand=true)
   table.add_column(header="Released", footer="Total", ratio=1, justify=Left)
   table.add_column(header="Title", footer="", ratio=1, justify=Center)
   table.add_column(
@@ -2200,8 +2168,8 @@ test "oracle table ratios (1, 1, 1) expand True" {
 
 ///|
 test "oracle table ratios (1, 1, 1) expand False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2209,7 +2177,7 @@ test "oracle table ratios (1, 1, 1) expand False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(expand=false)
+  let table = @rich.Table(expand=false)
   table.add_column(header="Released", footer="Total", ratio=1, justify=Left)
   table.add_column(header="Title", footer="", ratio=1, justify=Center)
   table.add_column(
@@ -2231,8 +2199,8 @@ test "oracle table ratios (1, 1, 1) expand False" {
 
 ///|
 test "oracle table ratios (1, 2, 3) expand True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2240,7 +2208,7 @@ test "oracle table ratios (1, 2, 3) expand True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(expand=true)
+  let table = @rich.Table(expand=true)
   table.add_column(header="Released", footer="Total", ratio=1, justify=Left)
   table.add_column(header="Title", footer="", ratio=2, justify=Center)
   table.add_column(
@@ -2262,8 +2230,8 @@ test "oracle table ratios (1, 2, 3) expand True" {
 
 ///|
 test "oracle table ratios (1, 2, 3) expand False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2271,7 +2239,7 @@ test "oracle table ratios (1, 2, 3) expand False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(expand=false)
+  let table = @rich.Table(expand=false)
   table.add_column(header="Released", footer="Total", ratio=1, justify=Left)
   table.add_column(header="Title", footer="", ratio=2, justify=Center)
   table.add_column(
@@ -2293,8 +2261,8 @@ test "oracle table ratios (1, 2, 3) expand False" {
 
 ///|
 test "oracle table ratios (2, None, 1) expand True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2302,7 +2270,7 @@ test "oracle table ratios (2, None, 1) expand True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(expand=true)
+  let table = @rich.Table(expand=true)
   table.add_column(header="Released", footer="Total", ratio=2, justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(
@@ -2324,8 +2292,8 @@ test "oracle table ratios (2, None, 1) expand True" {
 
 ///|
 test "oracle table ratios (2, None, 1) expand False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2333,7 +2301,7 @@ test "oracle table ratios (2, None, 1) expand False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(expand=false)
+  let table = @rich.Table(expand=false)
   table.add_column(header="Released", footer="Total", ratio=2, justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(
@@ -2355,8 +2323,8 @@ test "oracle table ratios (2, None, 1) expand False" {
 
 ///|
 test "oracle table ratios (None, 1, None) expand True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2364,7 +2332,7 @@ test "oracle table ratios (None, 1, None) expand True" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(expand=true)
+  let table = @rich.Table(expand=true)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", ratio=1, justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2381,8 +2349,8 @@ test "oracle table ratios (None, 1, None) expand True" {
 
 ///|
 test "oracle table ratios (None, 1, None) expand False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2390,7 +2358,7 @@ test "oracle table ratios (None, 1, None) expand False" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(expand=false)
+  let table = @rich.Table(expand=false)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", ratio=1, justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2407,8 +2375,8 @@ test "oracle table ratios (None, 1, None) expand False" {
 
 ///|
 test "oracle table ratio with width" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2416,7 +2384,7 @@ test "oracle table ratio with width" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(expand=true)
+  let table = @rich.Table(expand=true)
   table.add_column(
     header="Released",
     footer="Total",
@@ -2439,8 +2407,8 @@ test "oracle table ratio with width" {
 
 ///|
 test "oracle table column {'min_width': 20} width 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -2448,7 +2416,7 @@ test "oracle table column {'min_width': 20} width 40" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", min_width=20, justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2471,8 +2439,8 @@ test "oracle table column {'min_width': 20} width 40" {
 
 ///|
 test "oracle table column {'min_width': 20} width 80" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2480,7 +2448,7 @@ test "oracle table column {'min_width': 20} width 80" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", min_width=20, justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2503,8 +2471,8 @@ test "oracle table column {'min_width': 20} width 80" {
 
 ///|
 test "oracle table column {'max_width': 8} width 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -2512,7 +2480,7 @@ test "oracle table column {'max_width': 8} width 40" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", max_width=8, justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2535,8 +2503,8 @@ test "oracle table column {'max_width': 8} width 40" {
 
 ///|
 test "oracle table column {'max_width': 8} width 80" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2544,7 +2512,7 @@ test "oracle table column {'max_width': 8} width 80" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", max_width=8, justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2567,8 +2535,8 @@ test "oracle table column {'max_width': 8} width 80" {
 
 ///|
 test "oracle table column {'width': 5} width 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -2576,7 +2544,7 @@ test "oracle table column {'width': 5} width 40" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", width=5, justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2599,8 +2567,8 @@ test "oracle table column {'width': 5} width 40" {
 
 ///|
 test "oracle table column {'width': 5} width 80" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2608,7 +2576,7 @@ test "oracle table column {'width': 5} width 80" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", width=5, justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2631,8 +2599,8 @@ test "oracle table column {'width': 5} width 80" {
 
 ///|
 test "oracle table column {'width': 30} width 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -2640,7 +2608,7 @@ test "oracle table column {'width': 30} width 40" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", width=30, justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2663,8 +2631,8 @@ test "oracle table column {'width': 30} width 40" {
 
 ///|
 test "oracle table column {'width': 30} width 80" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2672,7 +2640,7 @@ test "oracle table column {'width': 30} width 80" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", width=30, justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2695,8 +2663,8 @@ test "oracle table column {'width': 30} width 80" {
 
 ///|
 test "oracle table column {'min_width': 10, 'max_width': 12} width 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -2704,7 +2672,7 @@ test "oracle table column {'min_width': 10, 'max_width': 12} width 40" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(
     header="Title",
@@ -2733,8 +2701,8 @@ test "oracle table column {'min_width': 10, 'max_width': 12} width 40" {
 
 ///|
 test "oracle table column {'min_width': 10, 'max_width': 12} width 80" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2742,7 +2710,7 @@ test "oracle table column {'min_width': 10, 'max_width': 12} width 80" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(
     header="Title",
@@ -2771,8 +2739,8 @@ test "oracle table column {'min_width': 10, 'max_width': 12} width 80" {
 
 ///|
 test "oracle table column {'no_wrap': True} width 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -2780,7 +2748,7 @@ test "oracle table column {'no_wrap': True} width 40" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center, no_wrap=true)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2803,8 +2771,8 @@ test "oracle table column {'no_wrap': True} width 40" {
 
 ///|
 test "oracle table column {'no_wrap': True} width 80" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2812,7 +2780,7 @@ test "oracle table column {'no_wrap': True} width 80" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center, no_wrap=true)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2835,8 +2803,8 @@ test "oracle table column {'no_wrap': True} width 80" {
 
 ///|
 test "oracle table column {'no_wrap': True, 'overflow': 'crop'} width 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -2844,7 +2812,7 @@ test "oracle table column {'no_wrap': True, 'overflow': 'crop'} width 40" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(
     header="Title",
@@ -2873,8 +2841,8 @@ test "oracle table column {'no_wrap': True, 'overflow': 'crop'} width 40" {
 
 ///|
 test "oracle table column {'no_wrap': True, 'overflow': 'crop'} width 80" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2882,7 +2850,7 @@ test "oracle table column {'no_wrap': True, 'overflow': 'crop'} width 80" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(
     header="Title",
@@ -2911,8 +2879,8 @@ test "oracle table column {'no_wrap': True, 'overflow': 'crop'} width 80" {
 
 ///|
 test "oracle table column {'overflow': 'fold'} width 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -2920,7 +2888,7 @@ test "oracle table column {'overflow': 'fold'} width 40" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center, overflow=Fold)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2943,8 +2911,8 @@ test "oracle table column {'overflow': 'fold'} width 40" {
 
 ///|
 test "oracle table column {'overflow': 'fold'} width 80" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -2952,7 +2920,7 @@ test "oracle table column {'overflow': 'fold'} width 80" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center, overflow=Fold)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -2975,8 +2943,8 @@ test "oracle table column {'overflow': 'fold'} width 80" {
 
 ///|
 test "oracle table column {'overflow': 'ellipsis', 'max_width': 10} width 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -2984,7 +2952,7 @@ test "oracle table column {'overflow': 'ellipsis', 'max_width': 10} width 40" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(
     header="Title",
@@ -3013,8 +2981,8 @@ test "oracle table column {'overflow': 'ellipsis', 'max_width': 10} width 40" {
 
 ///|
 test "oracle table column {'overflow': 'ellipsis', 'max_width': 10} width 80" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -3022,7 +2990,7 @@ test "oracle table column {'overflow': 'ellipsis', 'max_width': 10} width 80" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(
     header="Title",
@@ -3051,8 +3019,8 @@ test "oracle table column {'overflow': 'ellipsis', 'max_width': 10} width 80" {
 
 ///|
 test "oracle table width and min_width" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -3060,7 +3028,7 @@ test "oracle table width and min_width" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(width=50)
+  let table = @rich.Table(width=50)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -3077,8 +3045,8 @@ test "oracle table width and min_width" {
 
 ///|
 test "oracle table min_width" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -3086,7 +3054,7 @@ test "oracle table min_width" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(min_width=25)
+  let table = @rich.Table(min_width=25)
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_row(["a"])
   table.add_row(["b"])
@@ -3099,8 +3067,8 @@ test "oracle table min_width" {
 
 ///|
 test "oracle table vertical top" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3108,16 +3076,12 @@ test "oracle table vertical top" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="A", vertical=Top)
   table.add_column(header="B")
   table.add_column(header="C", vertical=Bottom)
   table.add_row(["x", "one\ntwo\nthree\nfour", "y"])
-  table.add_row([
-    @rich.Align::new("mid", Center, vertical=Middle),
-    "1\n2\n3",
-    "z",
-  ])
+  table.add_row([@rich.Align("mid", Center, vertical=Middle), "1\n2\n3", "z"])
   console.print(table)
   assert_eq(
     file.getvalue(),
@@ -3127,8 +3091,8 @@ test "oracle table vertical top" {
 
 ///|
 test "oracle table vertical middle" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3136,16 +3100,12 @@ test "oracle table vertical middle" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="A", vertical=Middle)
   table.add_column(header="B")
   table.add_column(header="C", vertical=Bottom)
   table.add_row(["x", "one\ntwo\nthree\nfour", "y"])
-  table.add_row([
-    @rich.Align::new("mid", Center, vertical=Middle),
-    "1\n2\n3",
-    "z",
-  ])
+  table.add_row([@rich.Align("mid", Center, vertical=Middle), "1\n2\n3", "z"])
   console.print(table)
   assert_eq(
     file.getvalue(),
@@ -3155,8 +3115,8 @@ test "oracle table vertical middle" {
 
 ///|
 test "oracle table vertical bottom" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3164,16 +3124,12 @@ test "oracle table vertical bottom" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="A", vertical=Bottom)
   table.add_column(header="B")
   table.add_column(header="C", vertical=Bottom)
   table.add_row(["x", "one\ntwo\nthree\nfour", "y"])
-  table.add_row([
-    @rich.Align::new("mid", Center, vertical=Middle),
-    "1\n2\n3",
-    "z",
-  ])
+  table.add_row([@rich.Align("mid", Center, vertical=Middle), "1\n2\n3", "z"])
   console.print(table)
   assert_eq(
     file.getvalue(),
@@ -3183,8 +3139,8 @@ test "oracle table vertical bottom" {
 
 ///|
 test "oracle table column justify left" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3192,7 +3148,7 @@ test "oracle table column justify left" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Text", width=24, justify=Left)
   table.add_row(["The quick brown fox jumps over the lazy dog"])
   console.print(table)
@@ -3204,8 +3160,8 @@ test "oracle table column justify left" {
 
 ///|
 test "oracle table column justify center" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3213,7 +3169,7 @@ test "oracle table column justify center" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Text", width=24, justify=Center)
   table.add_row(["The quick brown fox jumps over the lazy dog"])
   console.print(table)
@@ -3225,8 +3181,8 @@ test "oracle table column justify center" {
 
 ///|
 test "oracle table column justify right" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3234,7 +3190,7 @@ test "oracle table column justify right" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Text", width=24, justify=Right)
   table.add_row(["The quick brown fox jumps over the lazy dog"])
   console.print(table)
@@ -3246,8 +3202,8 @@ test "oracle table column justify right" {
 
 ///|
 test "oracle table column justify full" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3255,7 +3211,7 @@ test "oracle table column justify full" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Text", width=24, justify=Full)
   table.add_row(["The quick brown fox jumps over the lazy dog"])
   console.print(table)
@@ -3267,8 +3223,8 @@ test "oracle table column justify full" {
 
 ///|
 test "oracle table cjk and emoji" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -3276,7 +3232,7 @@ test "oracle table cjk and emoji" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="名前")
   table.add_column(header="Emoji :smile:")
   table.add_row(["日本語のテキスト", ":thumbs_up: ok"])
@@ -3290,8 +3246,8 @@ test "oracle table cjk and emoji" {
 
 ///|
 test "oracle table markup and highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=50,
     color_system=Some("truecolor"),
@@ -3299,7 +3255,7 @@ test "oracle table markup and highlight" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="[bold]Key")
   table.add_column(header="Value", highlight=true)
   table.add_row(["[red]alpha", "123 'str' None"])
@@ -3313,8 +3269,8 @@ test "oracle table markup and highlight" {
 
 ///|
 test "oracle table rule cell" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3322,10 +3278,10 @@ test "oracle table rule cell" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(expand=true)
+  let table = @rich.Table(expand=true)
   table.add_column(header="A")
   table.add_column(header="B")
-  table.add_row(["x", @rich.Rule::new(title="mid")])
+  table.add_row(["x", @rich.Rule(title="mid")])
   table.add_row(["y", "z"])
   console.print(table)
   assert_eq(
@@ -3336,8 +3292,8 @@ test "oracle table rule cell" {
 
 ///|
 test "oracle table extra cells and empty" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3345,7 +3301,7 @@ test "oracle table extra cells and empty" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="A")
   table.add_row(["1"])
   table.add_row(["2", "3"])
@@ -3360,8 +3316,8 @@ test "oracle table extra cells and empty" {
 
 ///|
 test "oracle table no columns rows only" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3369,7 +3325,7 @@ test "oracle table no columns rows only" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(show_header=false)
+  let table = @rich.Table(show_header=false)
   table.add_row(["a", "b"])
   table.add_row(["c"])
   console.print(table)
@@ -3381,8 +3337,8 @@ test "oracle table no columns rows only" {
 
 ///|
 test "oracle table grid" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3404,8 +3360,8 @@ test "oracle table grid" {
 
 ///|
 test "oracle table grid expand" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3423,8 +3379,8 @@ test "oracle table grid expand" {
 
 ///|
 test "oracle table print justify left" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -3432,7 +3388,7 @@ test "oracle table print justify left" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -3447,8 +3403,8 @@ test "oracle table print justify left" {
 
 ///|
 test "oracle table print justify center" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -3456,7 +3412,7 @@ test "oracle table print justify center" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -3471,8 +3427,8 @@ test "oracle table print justify center" {
 
 ///|
 test "oracle table print justify right" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -3480,7 +3436,7 @@ test "oracle table print justify right" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new()
+  let table = @rich.Table()
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_row([
@@ -3495,8 +3451,8 @@ test "oracle table print justify right" {
 
 ///|
 test "oracle table no color" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=None,
@@ -3504,7 +3460,7 @@ test "oracle table no color" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(row_styles=["on blue"])
+  let table = @rich.Table(row_styles=["on blue"])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -3521,8 +3477,8 @@ test "oracle table no color" {
 
 ///|
 test "oracle table 256 colors" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("256"),
@@ -3530,7 +3486,7 @@ test "oracle table 256 colors" {
     legacy_windows=false,
     environ={},
   )
-  let table = @rich.Table::new(border_style="#ff8800", row_styles=["on #102030"])
+  let table = @rich.Table(border_style="#ff8800", row_styles=["on #102030"])
   table.add_column(header="Released", footer="Total", justify=Left)
   table.add_column(header="Title", footer="", justify=Center)
   table.add_column(header="Box Office", footer="$4,429,254,000", justify=Right)
@@ -3547,8 +3503,8 @@ test "oracle table 256 colors" {
 
 ///|
 test "oracle print justify default overflow fold" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3569,8 +3525,8 @@ test "oracle print justify default overflow fold" {
 
 ///|
 test "oracle print justify default overflow crop" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3591,8 +3547,8 @@ test "oracle print justify default overflow crop" {
 
 ///|
 test "oracle print justify default overflow ellipsis" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3613,8 +3569,8 @@ test "oracle print justify default overflow ellipsis" {
 
 ///|
 test "oracle print justify default overflow ignore" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3635,8 +3591,8 @@ test "oracle print justify default overflow ignore" {
 
 ///|
 test "oracle print justify left overflow fold" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3657,8 +3613,8 @@ test "oracle print justify left overflow fold" {
 
 ///|
 test "oracle print justify left overflow crop" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3679,8 +3635,8 @@ test "oracle print justify left overflow crop" {
 
 ///|
 test "oracle print justify left overflow ellipsis" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3701,8 +3657,8 @@ test "oracle print justify left overflow ellipsis" {
 
 ///|
 test "oracle print justify left overflow ignore" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3723,8 +3679,8 @@ test "oracle print justify left overflow ignore" {
 
 ///|
 test "oracle print justify center overflow fold" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3745,8 +3701,8 @@ test "oracle print justify center overflow fold" {
 
 ///|
 test "oracle print justify center overflow crop" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3767,8 +3723,8 @@ test "oracle print justify center overflow crop" {
 
 ///|
 test "oracle print justify center overflow ellipsis" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3789,8 +3745,8 @@ test "oracle print justify center overflow ellipsis" {
 
 ///|
 test "oracle print justify center overflow ignore" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3811,8 +3767,8 @@ test "oracle print justify center overflow ignore" {
 
 ///|
 test "oracle print justify right overflow fold" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3833,8 +3789,8 @@ test "oracle print justify right overflow fold" {
 
 ///|
 test "oracle print justify right overflow crop" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3855,8 +3811,8 @@ test "oracle print justify right overflow crop" {
 
 ///|
 test "oracle print justify right overflow ellipsis" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3877,8 +3833,8 @@ test "oracle print justify right overflow ellipsis" {
 
 ///|
 test "oracle print justify right overflow ignore" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3899,8 +3855,8 @@ test "oracle print justify right overflow ignore" {
 
 ///|
 test "oracle print justify full overflow fold" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3921,8 +3877,8 @@ test "oracle print justify full overflow fold" {
 
 ///|
 test "oracle print justify full overflow crop" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3943,8 +3899,8 @@ test "oracle print justify full overflow crop" {
 
 ///|
 test "oracle print justify full overflow ellipsis" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3965,8 +3921,8 @@ test "oracle print justify full overflow ellipsis" {
 
 ///|
 test "oracle print justify full overflow ignore" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -3987,8 +3943,8 @@ test "oracle print justify full overflow ignore" {
 
 ///|
 test "oracle print no_wrap True overflow fold" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4009,8 +3965,8 @@ test "oracle print no_wrap True overflow fold" {
 
 ///|
 test "oracle print no_wrap True overflow crop" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4031,8 +3987,8 @@ test "oracle print no_wrap True overflow crop" {
 
 ///|
 test "oracle print no_wrap True overflow ellipsis" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4053,8 +4009,8 @@ test "oracle print no_wrap True overflow ellipsis" {
 
 ///|
 test "oracle print no_wrap False overflow fold" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4075,8 +4031,8 @@ test "oracle print no_wrap False overflow fold" {
 
 ///|
 test "oracle print no_wrap False overflow crop" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4097,8 +4053,8 @@ test "oracle print no_wrap False overflow crop" {
 
 ///|
 test "oracle print no_wrap False overflow ellipsis" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4119,8 +4075,8 @@ test "oracle print no_wrap False overflow ellipsis" {
 
 ///|
 test "oracle print crop True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4139,8 +4095,8 @@ test "oracle print crop True" {
 
 ///|
 test "oracle print crop False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4162,8 +4118,8 @@ test "oracle print crop False" {
 
 ///|
 test "oracle print soft_wrap" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4183,8 +4139,8 @@ test "oracle print soft_wrap" {
 
 ///|
 test "oracle print soft_wrap console" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4204,8 +4160,8 @@ test "oracle print soft_wrap console" {
 
 ///|
 test "oracle print soft_wrap false override" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4226,8 +4182,8 @@ test "oracle print soft_wrap false override" {
 
 ///|
 test "oracle print width 10" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=10,
     color_system=Some("truecolor"),
@@ -4246,8 +4202,8 @@ test "oracle print width 10" {
 
 ///|
 test "oracle print width 10 justify right" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=10,
     color_system=Some("truecolor"),
@@ -4267,8 +4223,8 @@ test "oracle print width 10 justify right" {
 
 ///|
 test "oracle print width 25" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -4287,8 +4243,8 @@ test "oracle print width 25" {
 
 ///|
 test "oracle print width 25 justify right" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -4308,8 +4264,8 @@ test "oracle print width 25 justify right" {
 
 ///|
 test "oracle print width 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -4328,8 +4284,8 @@ test "oracle print width 100" {
 
 ///|
 test "oracle print width 100 justify right" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -4349,8 +4305,8 @@ test "oracle print width 100 justify right" {
 
 ///|
 test "oracle print style" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4367,8 +4323,8 @@ test "oracle print style" {
 
 ///|
 test "oracle print style multiline" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4385,8 +4341,8 @@ test "oracle print style multiline" {
 
 ///|
 test "oracle print style justify" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4403,8 +4359,8 @@ test "oracle print style justify" {
 
 ///|
 test "oracle print new_line_start single" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4418,8 +4374,8 @@ test "oracle print new_line_start single" {
 
 ///|
 test "oracle print new_line_start multi" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4433,8 +4389,8 @@ test "oracle print new_line_start multi" {
 
 ///|
 test "oracle print end" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4448,8 +4404,8 @@ test "oracle print end" {
 
 ///|
 test "oracle print end custom" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4463,8 +4419,8 @@ test "oracle print end custom" {
 
 ///|
 test "oracle print sep" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4478,8 +4434,8 @@ test "oracle print sep" {
 
 ///|
 test "oracle print many justify" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4496,8 +4452,8 @@ test "oracle print many justify" {
 
 ///|
 test "oracle print emoji" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4511,8 +4467,8 @@ test "oracle print emoji" {
 
 ///|
 test "oracle print emoji off" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4526,8 +4482,8 @@ test "oracle print emoji off" {
 
 ///|
 test "oracle print markup off" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4544,8 +4500,8 @@ test "oracle print markup off" {
 
 ///|
 test "oracle print highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4562,8 +4518,8 @@ test "oracle print highlight" {
 
 ///|
 test "oracle print highlight off" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4577,8 +4533,8 @@ test "oracle print highlight off" {
 
 ///|
 test "oracle print tabs" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4592,8 +4548,8 @@ test "oracle print tabs" {
 
 ///|
 test "oracle print cjk wrap" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -4612,8 +4568,8 @@ test "oracle print cjk wrap" {
 
 ///|
 test "oracle print cjk justify" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -4627,8 +4583,8 @@ test "oracle print cjk justify" {
 
 ///|
 test "oracle print height" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4642,8 +4598,8 @@ test "oracle print height" {
 
 ///|
 test "oracle print no color" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=None,
@@ -4657,8 +4613,8 @@ test "oracle print no color" {
 
 ///|
 test "oracle print standard color" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("standard"),
@@ -4672,8 +4628,8 @@ test "oracle print standard color" {
 
 ///|
 test "oracle print 256 color" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("256"),
@@ -4690,8 +4646,8 @@ test "oracle print 256 color" {
 
 ///|
 test "oracle print link" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4710,8 +4666,8 @@ test "oracle print link" {
 
 ///|
 test "oracle print control codes" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -4725,8 +4681,8 @@ test "oracle print control codes" {
 
 ///|
 test "oracle print long word fold" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -4745,8 +4701,8 @@ test "oracle print long word fold" {
 
 ///|
 test "oracle print trailing spaces" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -4760,8 +4716,8 @@ test "oracle print trailing spaces" {
 
 ///|
 test "oracle json 0 indent 2 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -4783,8 +4739,8 @@ test "oracle json 0 indent 2 sort False ascii False" {
 
 ///|
 test "oracle json 0 indent 2 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -4806,8 +4762,8 @@ test "oracle json 0 indent 2 sort False ascii True" {
 
 ///|
 test "oracle json 0 indent 2 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -4829,8 +4785,8 @@ test "oracle json 0 indent 2 sort True ascii False" {
 
 ///|
 test "oracle json 0 indent 2 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -4852,8 +4808,8 @@ test "oracle json 0 indent 2 sort True ascii True" {
 
 ///|
 test "oracle json 0 indent 4 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -4875,8 +4831,8 @@ test "oracle json 0 indent 4 sort False ascii False" {
 
 ///|
 test "oracle json 0 indent 4 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -4898,8 +4854,8 @@ test "oracle json 0 indent 4 sort False ascii True" {
 
 ///|
 test "oracle json 0 indent 4 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -4921,8 +4877,8 @@ test "oracle json 0 indent 4 sort True ascii False" {
 
 ///|
 test "oracle json 0 indent 4 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -4944,8 +4900,8 @@ test "oracle json 0 indent 4 sort True ascii True" {
 
 ///|
 test "oracle json 0 indent None sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -4967,8 +4923,8 @@ test "oracle json 0 indent None sort False ascii False" {
 
 ///|
 test "oracle json 0 indent None sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -4990,8 +4946,8 @@ test "oracle json 0 indent None sort False ascii True" {
 
 ///|
 test "oracle json 0 indent None sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5013,8 +4969,8 @@ test "oracle json 0 indent None sort True ascii False" {
 
 ///|
 test "oracle json 0 indent None sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5036,8 +4992,8 @@ test "oracle json 0 indent None sort True ascii True" {
 
 ///|
 test "oracle json 0 indent 0 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5059,8 +5015,8 @@ test "oracle json 0 indent 0 sort False ascii False" {
 
 ///|
 test "oracle json 0 indent 0 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5082,8 +5038,8 @@ test "oracle json 0 indent 0 sort False ascii True" {
 
 ///|
 test "oracle json 0 indent 0 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5105,8 +5061,8 @@ test "oracle json 0 indent 0 sort True ascii False" {
 
 ///|
 test "oracle json 0 indent 0 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5128,8 +5084,8 @@ test "oracle json 0 indent 0 sort True ascii True" {
 
 ///|
 test "oracle json 0 no highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5149,8 +5105,8 @@ test "oracle json 0 no highlight" {
 
 ///|
 test "oracle json 1 indent 2 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5172,8 +5128,8 @@ test "oracle json 1 indent 2 sort False ascii False" {
 
 ///|
 test "oracle json 1 indent 2 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5195,8 +5151,8 @@ test "oracle json 1 indent 2 sort False ascii True" {
 
 ///|
 test "oracle json 1 indent 2 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5218,8 +5174,8 @@ test "oracle json 1 indent 2 sort True ascii False" {
 
 ///|
 test "oracle json 1 indent 2 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5241,8 +5197,8 @@ test "oracle json 1 indent 2 sort True ascii True" {
 
 ///|
 test "oracle json 1 indent 4 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5264,8 +5220,8 @@ test "oracle json 1 indent 4 sort False ascii False" {
 
 ///|
 test "oracle json 1 indent 4 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5287,8 +5243,8 @@ test "oracle json 1 indent 4 sort False ascii True" {
 
 ///|
 test "oracle json 1 indent 4 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5310,8 +5266,8 @@ test "oracle json 1 indent 4 sort True ascii False" {
 
 ///|
 test "oracle json 1 indent 4 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5333,8 +5289,8 @@ test "oracle json 1 indent 4 sort True ascii True" {
 
 ///|
 test "oracle json 1 indent None sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5356,8 +5312,8 @@ test "oracle json 1 indent None sort False ascii False" {
 
 ///|
 test "oracle json 1 indent None sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5379,8 +5335,8 @@ test "oracle json 1 indent None sort False ascii True" {
 
 ///|
 test "oracle json 1 indent None sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5402,8 +5358,8 @@ test "oracle json 1 indent None sort True ascii False" {
 
 ///|
 test "oracle json 1 indent None sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5425,8 +5381,8 @@ test "oracle json 1 indent None sort True ascii True" {
 
 ///|
 test "oracle json 1 indent 0 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5448,8 +5404,8 @@ test "oracle json 1 indent 0 sort False ascii False" {
 
 ///|
 test "oracle json 1 indent 0 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5471,8 +5427,8 @@ test "oracle json 1 indent 0 sort False ascii True" {
 
 ///|
 test "oracle json 1 indent 0 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5494,8 +5450,8 @@ test "oracle json 1 indent 0 sort True ascii False" {
 
 ///|
 test "oracle json 1 indent 0 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5517,8 +5473,8 @@ test "oracle json 1 indent 0 sort True ascii True" {
 
 ///|
 test "oracle json 1 no highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5538,8 +5494,8 @@ test "oracle json 1 no highlight" {
 
 ///|
 test "oracle json 2 indent 2 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5561,8 +5517,8 @@ test "oracle json 2 indent 2 sort False ascii False" {
 
 ///|
 test "oracle json 2 indent 2 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5584,8 +5540,8 @@ test "oracle json 2 indent 2 sort False ascii True" {
 
 ///|
 test "oracle json 2 indent 2 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5607,8 +5563,8 @@ test "oracle json 2 indent 2 sort True ascii False" {
 
 ///|
 test "oracle json 2 indent 2 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5630,8 +5586,8 @@ test "oracle json 2 indent 2 sort True ascii True" {
 
 ///|
 test "oracle json 2 indent 4 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5653,8 +5609,8 @@ test "oracle json 2 indent 4 sort False ascii False" {
 
 ///|
 test "oracle json 2 indent 4 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5676,8 +5632,8 @@ test "oracle json 2 indent 4 sort False ascii True" {
 
 ///|
 test "oracle json 2 indent 4 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5699,8 +5655,8 @@ test "oracle json 2 indent 4 sort True ascii False" {
 
 ///|
 test "oracle json 2 indent 4 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5722,8 +5678,8 @@ test "oracle json 2 indent 4 sort True ascii True" {
 
 ///|
 test "oracle json 2 indent None sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5745,8 +5701,8 @@ test "oracle json 2 indent None sort False ascii False" {
 
 ///|
 test "oracle json 2 indent None sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5768,8 +5724,8 @@ test "oracle json 2 indent None sort False ascii True" {
 
 ///|
 test "oracle json 2 indent None sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5791,8 +5747,8 @@ test "oracle json 2 indent None sort True ascii False" {
 
 ///|
 test "oracle json 2 indent None sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5814,8 +5770,8 @@ test "oracle json 2 indent None sort True ascii True" {
 
 ///|
 test "oracle json 2 indent 0 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5837,8 +5793,8 @@ test "oracle json 2 indent 0 sort False ascii False" {
 
 ///|
 test "oracle json 2 indent 0 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5860,8 +5816,8 @@ test "oracle json 2 indent 0 sort False ascii True" {
 
 ///|
 test "oracle json 2 indent 0 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5883,8 +5839,8 @@ test "oracle json 2 indent 0 sort True ascii False" {
 
 ///|
 test "oracle json 2 indent 0 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5906,8 +5862,8 @@ test "oracle json 2 indent 0 sort True ascii True" {
 
 ///|
 test "oracle json 2 no highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5927,8 +5883,8 @@ test "oracle json 2 no highlight" {
 
 ///|
 test "oracle json 3 indent 2 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5950,8 +5906,8 @@ test "oracle json 3 indent 2 sort False ascii False" {
 
 ///|
 test "oracle json 3 indent 2 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5973,8 +5929,8 @@ test "oracle json 3 indent 2 sort False ascii True" {
 
 ///|
 test "oracle json 3 indent 2 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -5996,8 +5952,8 @@ test "oracle json 3 indent 2 sort True ascii False" {
 
 ///|
 test "oracle json 3 indent 2 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6019,8 +5975,8 @@ test "oracle json 3 indent 2 sort True ascii True" {
 
 ///|
 test "oracle json 3 indent 4 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6042,8 +5998,8 @@ test "oracle json 3 indent 4 sort False ascii False" {
 
 ///|
 test "oracle json 3 indent 4 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6065,8 +6021,8 @@ test "oracle json 3 indent 4 sort False ascii True" {
 
 ///|
 test "oracle json 3 indent 4 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6088,8 +6044,8 @@ test "oracle json 3 indent 4 sort True ascii False" {
 
 ///|
 test "oracle json 3 indent 4 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6111,8 +6067,8 @@ test "oracle json 3 indent 4 sort True ascii True" {
 
 ///|
 test "oracle json 3 indent None sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6134,8 +6090,8 @@ test "oracle json 3 indent None sort False ascii False" {
 
 ///|
 test "oracle json 3 indent None sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6157,8 +6113,8 @@ test "oracle json 3 indent None sort False ascii True" {
 
 ///|
 test "oracle json 3 indent None sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6180,8 +6136,8 @@ test "oracle json 3 indent None sort True ascii False" {
 
 ///|
 test "oracle json 3 indent None sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6203,8 +6159,8 @@ test "oracle json 3 indent None sort True ascii True" {
 
 ///|
 test "oracle json 3 indent 0 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6226,8 +6182,8 @@ test "oracle json 3 indent 0 sort False ascii False" {
 
 ///|
 test "oracle json 3 indent 0 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6249,8 +6205,8 @@ test "oracle json 3 indent 0 sort False ascii True" {
 
 ///|
 test "oracle json 3 indent 0 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6272,8 +6228,8 @@ test "oracle json 3 indent 0 sort True ascii False" {
 
 ///|
 test "oracle json 3 indent 0 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6295,8 +6251,8 @@ test "oracle json 3 indent 0 sort True ascii True" {
 
 ///|
 test "oracle json 3 no highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6316,8 +6272,8 @@ test "oracle json 3 no highlight" {
 
 ///|
 test "oracle json 4 indent 2 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6339,8 +6295,8 @@ test "oracle json 4 indent 2 sort False ascii False" {
 
 ///|
 test "oracle json 4 indent 2 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6362,8 +6318,8 @@ test "oracle json 4 indent 2 sort False ascii True" {
 
 ///|
 test "oracle json 4 indent 2 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6385,8 +6341,8 @@ test "oracle json 4 indent 2 sort True ascii False" {
 
 ///|
 test "oracle json 4 indent 2 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6408,8 +6364,8 @@ test "oracle json 4 indent 2 sort True ascii True" {
 
 ///|
 test "oracle json 4 indent 4 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6431,8 +6387,8 @@ test "oracle json 4 indent 4 sort False ascii False" {
 
 ///|
 test "oracle json 4 indent 4 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6454,8 +6410,8 @@ test "oracle json 4 indent 4 sort False ascii True" {
 
 ///|
 test "oracle json 4 indent 4 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6477,8 +6433,8 @@ test "oracle json 4 indent 4 sort True ascii False" {
 
 ///|
 test "oracle json 4 indent 4 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6500,8 +6456,8 @@ test "oracle json 4 indent 4 sort True ascii True" {
 
 ///|
 test "oracle json 4 indent None sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6523,8 +6479,8 @@ test "oracle json 4 indent None sort False ascii False" {
 
 ///|
 test "oracle json 4 indent None sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6546,8 +6502,8 @@ test "oracle json 4 indent None sort False ascii True" {
 
 ///|
 test "oracle json 4 indent None sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6569,8 +6525,8 @@ test "oracle json 4 indent None sort True ascii False" {
 
 ///|
 test "oracle json 4 indent None sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6592,8 +6548,8 @@ test "oracle json 4 indent None sort True ascii True" {
 
 ///|
 test "oracle json 4 indent 0 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6615,8 +6571,8 @@ test "oracle json 4 indent 0 sort False ascii False" {
 
 ///|
 test "oracle json 4 indent 0 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6638,8 +6594,8 @@ test "oracle json 4 indent 0 sort False ascii True" {
 
 ///|
 test "oracle json 4 indent 0 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6661,8 +6617,8 @@ test "oracle json 4 indent 0 sort True ascii False" {
 
 ///|
 test "oracle json 4 indent 0 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6684,8 +6640,8 @@ test "oracle json 4 indent 0 sort True ascii True" {
 
 ///|
 test "oracle json 4 no highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6705,8 +6661,8 @@ test "oracle json 4 no highlight" {
 
 ///|
 test "oracle json 5 indent 2 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6728,8 +6684,8 @@ test "oracle json 5 indent 2 sort False ascii False" {
 
 ///|
 test "oracle json 5 indent 2 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6751,8 +6707,8 @@ test "oracle json 5 indent 2 sort False ascii True" {
 
 ///|
 test "oracle json 5 indent 2 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6774,8 +6730,8 @@ test "oracle json 5 indent 2 sort True ascii False" {
 
 ///|
 test "oracle json 5 indent 2 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6797,8 +6753,8 @@ test "oracle json 5 indent 2 sort True ascii True" {
 
 ///|
 test "oracle json 5 indent 4 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6820,8 +6776,8 @@ test "oracle json 5 indent 4 sort False ascii False" {
 
 ///|
 test "oracle json 5 indent 4 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6843,8 +6799,8 @@ test "oracle json 5 indent 4 sort False ascii True" {
 
 ///|
 test "oracle json 5 indent 4 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6866,8 +6822,8 @@ test "oracle json 5 indent 4 sort True ascii False" {
 
 ///|
 test "oracle json 5 indent 4 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6889,8 +6845,8 @@ test "oracle json 5 indent 4 sort True ascii True" {
 
 ///|
 test "oracle json 5 indent None sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6912,8 +6868,8 @@ test "oracle json 5 indent None sort False ascii False" {
 
 ///|
 test "oracle json 5 indent None sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6935,8 +6891,8 @@ test "oracle json 5 indent None sort False ascii True" {
 
 ///|
 test "oracle json 5 indent None sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6958,8 +6914,8 @@ test "oracle json 5 indent None sort True ascii False" {
 
 ///|
 test "oracle json 5 indent None sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -6981,8 +6937,8 @@ test "oracle json 5 indent None sort True ascii True" {
 
 ///|
 test "oracle json 5 indent 0 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7004,8 +6960,8 @@ test "oracle json 5 indent 0 sort False ascii False" {
 
 ///|
 test "oracle json 5 indent 0 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7027,8 +6983,8 @@ test "oracle json 5 indent 0 sort False ascii True" {
 
 ///|
 test "oracle json 5 indent 0 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7050,8 +7006,8 @@ test "oracle json 5 indent 0 sort True ascii False" {
 
 ///|
 test "oracle json 5 indent 0 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7073,8 +7029,8 @@ test "oracle json 5 indent 0 sort True ascii True" {
 
 ///|
 test "oracle json 5 no highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7094,8 +7050,8 @@ test "oracle json 5 no highlight" {
 
 ///|
 test "oracle json 6 indent 2 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7117,8 +7073,8 @@ test "oracle json 6 indent 2 sort False ascii False" {
 
 ///|
 test "oracle json 6 indent 2 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7140,8 +7096,8 @@ test "oracle json 6 indent 2 sort False ascii True" {
 
 ///|
 test "oracle json 6 indent 2 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7163,8 +7119,8 @@ test "oracle json 6 indent 2 sort True ascii False" {
 
 ///|
 test "oracle json 6 indent 2 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7186,8 +7142,8 @@ test "oracle json 6 indent 2 sort True ascii True" {
 
 ///|
 test "oracle json 6 indent 4 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7209,8 +7165,8 @@ test "oracle json 6 indent 4 sort False ascii False" {
 
 ///|
 test "oracle json 6 indent 4 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7232,8 +7188,8 @@ test "oracle json 6 indent 4 sort False ascii True" {
 
 ///|
 test "oracle json 6 indent 4 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7255,8 +7211,8 @@ test "oracle json 6 indent 4 sort True ascii False" {
 
 ///|
 test "oracle json 6 indent 4 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7278,8 +7234,8 @@ test "oracle json 6 indent 4 sort True ascii True" {
 
 ///|
 test "oracle json 6 indent None sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7301,8 +7257,8 @@ test "oracle json 6 indent None sort False ascii False" {
 
 ///|
 test "oracle json 6 indent None sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7324,8 +7280,8 @@ test "oracle json 6 indent None sort False ascii True" {
 
 ///|
 test "oracle json 6 indent None sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7347,8 +7303,8 @@ test "oracle json 6 indent None sort True ascii False" {
 
 ///|
 test "oracle json 6 indent None sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7370,8 +7326,8 @@ test "oracle json 6 indent None sort True ascii True" {
 
 ///|
 test "oracle json 6 indent 0 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7393,8 +7349,8 @@ test "oracle json 6 indent 0 sort False ascii False" {
 
 ///|
 test "oracle json 6 indent 0 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7416,8 +7372,8 @@ test "oracle json 6 indent 0 sort False ascii True" {
 
 ///|
 test "oracle json 6 indent 0 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7439,8 +7395,8 @@ test "oracle json 6 indent 0 sort True ascii False" {
 
 ///|
 test "oracle json 6 indent 0 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7462,8 +7418,8 @@ test "oracle json 6 indent 0 sort True ascii True" {
 
 ///|
 test "oracle json 6 no highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7483,8 +7439,8 @@ test "oracle json 6 no highlight" {
 
 ///|
 test "oracle json 7 indent 2 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7506,8 +7462,8 @@ test "oracle json 7 indent 2 sort False ascii False" {
 
 ///|
 test "oracle json 7 indent 2 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7529,8 +7485,8 @@ test "oracle json 7 indent 2 sort False ascii True" {
 
 ///|
 test "oracle json 7 indent 2 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7552,8 +7508,8 @@ test "oracle json 7 indent 2 sort True ascii False" {
 
 ///|
 test "oracle json 7 indent 2 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7575,8 +7531,8 @@ test "oracle json 7 indent 2 sort True ascii True" {
 
 ///|
 test "oracle json 7 indent 4 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7598,8 +7554,8 @@ test "oracle json 7 indent 4 sort False ascii False" {
 
 ///|
 test "oracle json 7 indent 4 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7621,8 +7577,8 @@ test "oracle json 7 indent 4 sort False ascii True" {
 
 ///|
 test "oracle json 7 indent 4 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7644,8 +7600,8 @@ test "oracle json 7 indent 4 sort True ascii False" {
 
 ///|
 test "oracle json 7 indent 4 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7667,8 +7623,8 @@ test "oracle json 7 indent 4 sort True ascii True" {
 
 ///|
 test "oracle json 7 indent None sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7690,8 +7646,8 @@ test "oracle json 7 indent None sort False ascii False" {
 
 ///|
 test "oracle json 7 indent None sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7713,8 +7669,8 @@ test "oracle json 7 indent None sort False ascii True" {
 
 ///|
 test "oracle json 7 indent None sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7736,8 +7692,8 @@ test "oracle json 7 indent None sort True ascii False" {
 
 ///|
 test "oracle json 7 indent None sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7759,8 +7715,8 @@ test "oracle json 7 indent None sort True ascii True" {
 
 ///|
 test "oracle json 7 indent 0 sort False ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7782,8 +7738,8 @@ test "oracle json 7 indent 0 sort False ascii False" {
 
 ///|
 test "oracle json 7 indent 0 sort False ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7805,8 +7761,8 @@ test "oracle json 7 indent 0 sort False ascii True" {
 
 ///|
 test "oracle json 7 indent 0 sort True ascii False" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7828,8 +7784,8 @@ test "oracle json 7 indent 0 sort True ascii False" {
 
 ///|
 test "oracle json 7 indent 0 sort True ascii True" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7851,8 +7807,8 @@ test "oracle json 7 indent 0 sort True ascii True" {
 
 ///|
 test "oracle json 7 no highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -7866,8 +7822,8 @@ test "oracle json 7 no highlight" {
 
 ///|
 test "oracle align left None height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -7875,14 +7831,14 @@ test "oracle align left None height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Left))
+  console.print(@rich.Align("foo\nbarbaz", Left))
   assert_eq(file.getvalue(), "foo                 \nbarbaz              \n")
 }
 
 ///|
 test "oracle align left None height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -7890,7 +7846,7 @@ test "oracle align left None height None style on blue" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Left, style="on blue"))
+  console.print(@rich.Align("foo\nbarbaz", Left, style="on blue"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[44mfoo\u{1b}[0m\u{1b}[44m   \u{1b}[0m\u{1b}[44m              \u{1b}[0m\n\u{1b}[44mbarbaz\u{1b}[0m\u{1b}[44m              \u{1b}[0m\n",
@@ -7899,8 +7855,8 @@ test "oracle align left None height None style on blue" {
 
 ///|
 test "oracle align left None height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -7908,14 +7864,14 @@ test "oracle align left None height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Left), height=7)
+  console.print(@rich.Align("foo\nbarbaz", Left), height=7)
   assert_eq(file.getvalue(), "foo                 \nbarbaz              \n")
 }
 
 ///|
 test "oracle align left None height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -7923,10 +7879,7 @@ test "oracle align left None height 7 style on blue" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Align::new("foo\nbarbaz", Left, style="on blue"),
-    height=7,
-  )
+  console.print(@rich.Align("foo\nbarbaz", Left, style="on blue"), height=7)
   assert_eq(
     file.getvalue(),
     "\u{1b}[44mfoo\u{1b}[0m\u{1b}[44m   \u{1b}[0m\u{1b}[44m              \u{1b}[0m\n\u{1b}[44mbarbaz\u{1b}[0m\u{1b}[44m              \u{1b}[0m\n",
@@ -7935,8 +7888,8 @@ test "oracle align left None height 7 style on blue" {
 
 ///|
 test "oracle align left top height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -7944,14 +7897,14 @@ test "oracle align left top height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Left, vertical=Top))
+  console.print(@rich.Align("foo\nbarbaz", Left, vertical=Top))
   assert_eq(file.getvalue(), "foo                 \nbarbaz              \n")
 }
 
 ///|
 test "oracle align left top height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -7959,9 +7912,7 @@ test "oracle align left top height None style on blue" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Align::new("foo\nbarbaz", Left, vertical=Top, style="on blue"),
-  )
+  console.print(@rich.Align("foo\nbarbaz", Left, vertical=Top, style="on blue"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[44mfoo\u{1b}[0m\u{1b}[44m   \u{1b}[0m\u{1b}[44m              \u{1b}[0m\n\u{1b}[44mbarbaz\u{1b}[0m\u{1b}[44m              \u{1b}[0m\n",
@@ -7970,8 +7921,8 @@ test "oracle align left top height None style on blue" {
 
 ///|
 test "oracle align left top height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -7979,7 +7930,7 @@ test "oracle align left top height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Left, vertical=Top), height=7)
+  console.print(@rich.Align("foo\nbarbaz", Left, vertical=Top), height=7)
   assert_eq(
     file.getvalue(),
     "foo                 \nbarbaz              \n                    \n                    \n                    \n                    \n                    \n",
@@ -7988,8 +7939,8 @@ test "oracle align left top height 7 style None" {
 
 ///|
 test "oracle align left top height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -7998,7 +7949,7 @@ test "oracle align left top height 7 style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Left, vertical=Top, style="on blue"),
+    @rich.Align("foo\nbarbaz", Left, vertical=Top, style="on blue"),
     height=7,
   )
   assert_eq(
@@ -8009,8 +7960,8 @@ test "oracle align left top height 7 style on blue" {
 
 ///|
 test "oracle align left middle height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8018,14 +7969,14 @@ test "oracle align left middle height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Left, vertical=Middle))
+  console.print(@rich.Align("foo\nbarbaz", Left, vertical=Middle))
   assert_eq(file.getvalue(), "foo                 \nbarbaz              \n")
 }
 
 ///|
 test "oracle align left middle height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8034,7 +7985,7 @@ test "oracle align left middle height None style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Left, vertical=Middle, style="on blue"),
+    @rich.Align("foo\nbarbaz", Left, vertical=Middle, style="on blue"),
   )
   assert_eq(
     file.getvalue(),
@@ -8044,8 +7995,8 @@ test "oracle align left middle height None style on blue" {
 
 ///|
 test "oracle align left middle height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8053,10 +8004,7 @@ test "oracle align left middle height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Align::new("foo\nbarbaz", Left, vertical=Middle),
-    height=7,
-  )
+  console.print(@rich.Align("foo\nbarbaz", Left, vertical=Middle), height=7)
   assert_eq(
     file.getvalue(),
     "                    \n                    \nfoo                 \nbarbaz              \n                    \n                    \n                    \n",
@@ -8065,8 +8013,8 @@ test "oracle align left middle height 7 style None" {
 
 ///|
 test "oracle align left middle height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8075,7 +8023,7 @@ test "oracle align left middle height 7 style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Left, vertical=Middle, style="on blue"),
+    @rich.Align("foo\nbarbaz", Left, vertical=Middle, style="on blue"),
     height=7,
   )
   assert_eq(
@@ -8086,8 +8034,8 @@ test "oracle align left middle height 7 style on blue" {
 
 ///|
 test "oracle align left bottom height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8095,14 +8043,14 @@ test "oracle align left bottom height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Left, vertical=Bottom))
+  console.print(@rich.Align("foo\nbarbaz", Left, vertical=Bottom))
   assert_eq(file.getvalue(), "foo                 \nbarbaz              \n")
 }
 
 ///|
 test "oracle align left bottom height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8111,7 +8059,7 @@ test "oracle align left bottom height None style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Left, vertical=Bottom, style="on blue"),
+    @rich.Align("foo\nbarbaz", Left, vertical=Bottom, style="on blue"),
   )
   assert_eq(
     file.getvalue(),
@@ -8121,8 +8069,8 @@ test "oracle align left bottom height None style on blue" {
 
 ///|
 test "oracle align left bottom height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8130,10 +8078,7 @@ test "oracle align left bottom height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Align::new("foo\nbarbaz", Left, vertical=Bottom),
-    height=7,
-  )
+  console.print(@rich.Align("foo\nbarbaz", Left, vertical=Bottom), height=7)
   assert_eq(
     file.getvalue(),
     "                    \n                    \n                    \n                    \n                    \nfoo                 \nbarbaz              \n",
@@ -8142,8 +8087,8 @@ test "oracle align left bottom height 7 style None" {
 
 ///|
 test "oracle align left bottom height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8152,7 +8097,7 @@ test "oracle align left bottom height 7 style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Left, vertical=Bottom, style="on blue"),
+    @rich.Align("foo\nbarbaz", Left, vertical=Bottom, style="on blue"),
     height=7,
   )
   assert_eq(
@@ -8163,8 +8108,8 @@ test "oracle align left bottom height 7 style on blue" {
 
 ///|
 test "oracle align center None height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8172,14 +8117,14 @@ test "oracle align center None height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Center))
+  console.print(@rich.Align("foo\nbarbaz", Center))
   assert_eq(file.getvalue(), "       foo          \n       barbaz       \n")
 }
 
 ///|
 test "oracle align center None height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8187,7 +8132,7 @@ test "oracle align center None height None style on blue" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Center, style="on blue"))
+  console.print(@rich.Align("foo\nbarbaz", Center, style="on blue"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[44m       \u{1b}[0m\u{1b}[44mfoo\u{1b}[0m\u{1b}[44m   \u{1b}[0m\u{1b}[44m       \u{1b}[0m\n\u{1b}[44m       \u{1b}[0m\u{1b}[44mbarbaz\u{1b}[0m\u{1b}[44m       \u{1b}[0m\n",
@@ -8196,8 +8141,8 @@ test "oracle align center None height None style on blue" {
 
 ///|
 test "oracle align center None height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8205,14 +8150,14 @@ test "oracle align center None height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Center), height=7)
+  console.print(@rich.Align("foo\nbarbaz", Center), height=7)
   assert_eq(file.getvalue(), "       foo          \n       barbaz       \n")
 }
 
 ///|
 test "oracle align center None height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8220,10 +8165,7 @@ test "oracle align center None height 7 style on blue" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Align::new("foo\nbarbaz", Center, style="on blue"),
-    height=7,
-  )
+  console.print(@rich.Align("foo\nbarbaz", Center, style="on blue"), height=7)
   assert_eq(
     file.getvalue(),
     "\u{1b}[44m       \u{1b}[0m\u{1b}[44mfoo\u{1b}[0m\u{1b}[44m   \u{1b}[0m\u{1b}[44m       \u{1b}[0m\n\u{1b}[44m       \u{1b}[0m\u{1b}[44mbarbaz\u{1b}[0m\u{1b}[44m       \u{1b}[0m\n",
@@ -8232,8 +8174,8 @@ test "oracle align center None height 7 style on blue" {
 
 ///|
 test "oracle align center top height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8241,14 +8183,14 @@ test "oracle align center top height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Center, vertical=Top))
+  console.print(@rich.Align("foo\nbarbaz", Center, vertical=Top))
   assert_eq(file.getvalue(), "       foo          \n       barbaz       \n")
 }
 
 ///|
 test "oracle align center top height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8257,7 +8199,7 @@ test "oracle align center top height None style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Center, vertical=Top, style="on blue"),
+    @rich.Align("foo\nbarbaz", Center, vertical=Top, style="on blue"),
   )
   assert_eq(
     file.getvalue(),
@@ -8267,8 +8209,8 @@ test "oracle align center top height None style on blue" {
 
 ///|
 test "oracle align center top height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8276,7 +8218,7 @@ test "oracle align center top height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Center, vertical=Top), height=7)
+  console.print(@rich.Align("foo\nbarbaz", Center, vertical=Top), height=7)
   assert_eq(
     file.getvalue(),
     "       foo          \n       barbaz       \n                    \n                    \n                    \n                    \n                    \n",
@@ -8285,8 +8227,8 @@ test "oracle align center top height 7 style None" {
 
 ///|
 test "oracle align center top height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8295,7 +8237,7 @@ test "oracle align center top height 7 style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Center, vertical=Top, style="on blue"),
+    @rich.Align("foo\nbarbaz", Center, vertical=Top, style="on blue"),
     height=7,
   )
   assert_eq(
@@ -8306,8 +8248,8 @@ test "oracle align center top height 7 style on blue" {
 
 ///|
 test "oracle align center middle height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8315,14 +8257,14 @@ test "oracle align center middle height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Center, vertical=Middle))
+  console.print(@rich.Align("foo\nbarbaz", Center, vertical=Middle))
   assert_eq(file.getvalue(), "       foo          \n       barbaz       \n")
 }
 
 ///|
 test "oracle align center middle height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8331,7 +8273,7 @@ test "oracle align center middle height None style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Center, vertical=Middle, style="on blue"),
+    @rich.Align("foo\nbarbaz", Center, vertical=Middle, style="on blue"),
   )
   assert_eq(
     file.getvalue(),
@@ -8341,8 +8283,8 @@ test "oracle align center middle height None style on blue" {
 
 ///|
 test "oracle align center middle height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8350,10 +8292,7 @@ test "oracle align center middle height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Align::new("foo\nbarbaz", Center, vertical=Middle),
-    height=7,
-  )
+  console.print(@rich.Align("foo\nbarbaz", Center, vertical=Middle), height=7)
   assert_eq(
     file.getvalue(),
     "                    \n                    \n       foo          \n       barbaz       \n                    \n                    \n                    \n",
@@ -8362,8 +8301,8 @@ test "oracle align center middle height 7 style None" {
 
 ///|
 test "oracle align center middle height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8372,7 +8311,7 @@ test "oracle align center middle height 7 style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Center, vertical=Middle, style="on blue"),
+    @rich.Align("foo\nbarbaz", Center, vertical=Middle, style="on blue"),
     height=7,
   )
   assert_eq(
@@ -8383,8 +8322,8 @@ test "oracle align center middle height 7 style on blue" {
 
 ///|
 test "oracle align center bottom height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8392,14 +8331,14 @@ test "oracle align center bottom height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Center, vertical=Bottom))
+  console.print(@rich.Align("foo\nbarbaz", Center, vertical=Bottom))
   assert_eq(file.getvalue(), "       foo          \n       barbaz       \n")
 }
 
 ///|
 test "oracle align center bottom height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8408,7 +8347,7 @@ test "oracle align center bottom height None style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Center, vertical=Bottom, style="on blue"),
+    @rich.Align("foo\nbarbaz", Center, vertical=Bottom, style="on blue"),
   )
   assert_eq(
     file.getvalue(),
@@ -8418,8 +8357,8 @@ test "oracle align center bottom height None style on blue" {
 
 ///|
 test "oracle align center bottom height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8427,10 +8366,7 @@ test "oracle align center bottom height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Align::new("foo\nbarbaz", Center, vertical=Bottom),
-    height=7,
-  )
+  console.print(@rich.Align("foo\nbarbaz", Center, vertical=Bottom), height=7)
   assert_eq(
     file.getvalue(),
     "                    \n                    \n                    \n                    \n                    \n       foo          \n       barbaz       \n",
@@ -8439,8 +8375,8 @@ test "oracle align center bottom height 7 style None" {
 
 ///|
 test "oracle align center bottom height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8449,7 +8385,7 @@ test "oracle align center bottom height 7 style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Center, vertical=Bottom, style="on blue"),
+    @rich.Align("foo\nbarbaz", Center, vertical=Bottom, style="on blue"),
     height=7,
   )
   assert_eq(
@@ -8460,8 +8396,8 @@ test "oracle align center bottom height 7 style on blue" {
 
 ///|
 test "oracle align right None height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8469,14 +8405,14 @@ test "oracle align right None height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Right))
+  console.print(@rich.Align("foo\nbarbaz", Right))
   assert_eq(file.getvalue(), "              foo   \n              barbaz\n")
 }
 
 ///|
 test "oracle align right None height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8484,7 +8420,7 @@ test "oracle align right None height None style on blue" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Right, style="on blue"))
+  console.print(@rich.Align("foo\nbarbaz", Right, style="on blue"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[44m              \u{1b}[0m\u{1b}[44mfoo\u{1b}[0m\u{1b}[44m   \u{1b}[0m\n\u{1b}[44m              \u{1b}[0m\u{1b}[44mbarbaz\u{1b}[0m\n",
@@ -8493,8 +8429,8 @@ test "oracle align right None height None style on blue" {
 
 ///|
 test "oracle align right None height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8502,14 +8438,14 @@ test "oracle align right None height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Right), height=7)
+  console.print(@rich.Align("foo\nbarbaz", Right), height=7)
   assert_eq(file.getvalue(), "              foo   \n              barbaz\n")
 }
 
 ///|
 test "oracle align right None height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8517,10 +8453,7 @@ test "oracle align right None height 7 style on blue" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Align::new("foo\nbarbaz", Right, style="on blue"),
-    height=7,
-  )
+  console.print(@rich.Align("foo\nbarbaz", Right, style="on blue"), height=7)
   assert_eq(
     file.getvalue(),
     "\u{1b}[44m              \u{1b}[0m\u{1b}[44mfoo\u{1b}[0m\u{1b}[44m   \u{1b}[0m\n\u{1b}[44m              \u{1b}[0m\u{1b}[44mbarbaz\u{1b}[0m\n",
@@ -8529,8 +8462,8 @@ test "oracle align right None height 7 style on blue" {
 
 ///|
 test "oracle align right top height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8538,14 +8471,14 @@ test "oracle align right top height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Right, vertical=Top))
+  console.print(@rich.Align("foo\nbarbaz", Right, vertical=Top))
   assert_eq(file.getvalue(), "              foo   \n              barbaz\n")
 }
 
 ///|
 test "oracle align right top height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8554,7 +8487,7 @@ test "oracle align right top height None style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Right, vertical=Top, style="on blue"),
+    @rich.Align("foo\nbarbaz", Right, vertical=Top, style="on blue"),
   )
   assert_eq(
     file.getvalue(),
@@ -8564,8 +8497,8 @@ test "oracle align right top height None style on blue" {
 
 ///|
 test "oracle align right top height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8573,7 +8506,7 @@ test "oracle align right top height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Right, vertical=Top), height=7)
+  console.print(@rich.Align("foo\nbarbaz", Right, vertical=Top), height=7)
   assert_eq(
     file.getvalue(),
     "              foo   \n              barbaz\n                    \n                    \n                    \n                    \n                    \n",
@@ -8582,8 +8515,8 @@ test "oracle align right top height 7 style None" {
 
 ///|
 test "oracle align right top height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8592,7 +8525,7 @@ test "oracle align right top height 7 style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Right, vertical=Top, style="on blue"),
+    @rich.Align("foo\nbarbaz", Right, vertical=Top, style="on blue"),
     height=7,
   )
   assert_eq(
@@ -8603,8 +8536,8 @@ test "oracle align right top height 7 style on blue" {
 
 ///|
 test "oracle align right middle height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8612,14 +8545,14 @@ test "oracle align right middle height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Right, vertical=Middle))
+  console.print(@rich.Align("foo\nbarbaz", Right, vertical=Middle))
   assert_eq(file.getvalue(), "              foo   \n              barbaz\n")
 }
 
 ///|
 test "oracle align right middle height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8628,7 +8561,7 @@ test "oracle align right middle height None style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Right, vertical=Middle, style="on blue"),
+    @rich.Align("foo\nbarbaz", Right, vertical=Middle, style="on blue"),
   )
   assert_eq(
     file.getvalue(),
@@ -8638,8 +8571,8 @@ test "oracle align right middle height None style on blue" {
 
 ///|
 test "oracle align right middle height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8647,10 +8580,7 @@ test "oracle align right middle height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Align::new("foo\nbarbaz", Right, vertical=Middle),
-    height=7,
-  )
+  console.print(@rich.Align("foo\nbarbaz", Right, vertical=Middle), height=7)
   assert_eq(
     file.getvalue(),
     "                    \n                    \n              foo   \n              barbaz\n                    \n                    \n                    \n",
@@ -8659,8 +8589,8 @@ test "oracle align right middle height 7 style None" {
 
 ///|
 test "oracle align right middle height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8669,7 +8599,7 @@ test "oracle align right middle height 7 style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Right, vertical=Middle, style="on blue"),
+    @rich.Align("foo\nbarbaz", Right, vertical=Middle, style="on blue"),
     height=7,
   )
   assert_eq(
@@ -8680,8 +8610,8 @@ test "oracle align right middle height 7 style on blue" {
 
 ///|
 test "oracle align right bottom height None style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8689,14 +8619,14 @@ test "oracle align right bottom height None style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Align::new("foo\nbarbaz", Right, vertical=Bottom))
+  console.print(@rich.Align("foo\nbarbaz", Right, vertical=Bottom))
   assert_eq(file.getvalue(), "              foo   \n              barbaz\n")
 }
 
 ///|
 test "oracle align right bottom height None style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8705,7 +8635,7 @@ test "oracle align right bottom height None style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Right, vertical=Bottom, style="on blue"),
+    @rich.Align("foo\nbarbaz", Right, vertical=Bottom, style="on blue"),
   )
   assert_eq(
     file.getvalue(),
@@ -8715,8 +8645,8 @@ test "oracle align right bottom height None style on blue" {
 
 ///|
 test "oracle align right bottom height 7 style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8724,10 +8654,7 @@ test "oracle align right bottom height 7 style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Align::new("foo\nbarbaz", Right, vertical=Bottom),
-    height=7,
-  )
+  console.print(@rich.Align("foo\nbarbaz", Right, vertical=Bottom), height=7)
   assert_eq(
     file.getvalue(),
     "                    \n                    \n                    \n                    \n                    \n              foo   \n              barbaz\n",
@@ -8736,8 +8663,8 @@ test "oracle align right bottom height 7 style None" {
 
 ///|
 test "oracle align right bottom height 7 style on blue" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8746,7 +8673,7 @@ test "oracle align right bottom height 7 style on blue" {
     environ={},
   )
   console.print(
-    @rich.Align::new("foo\nbarbaz", Right, vertical=Bottom, style="on blue"),
+    @rich.Align("foo\nbarbaz", Right, vertical=Bottom, style="on blue"),
     height=7,
   )
   assert_eq(
@@ -8757,8 +8684,8 @@ test "oracle align right bottom height 7 style on blue" {
 
 ///|
 test "oracle align width height" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -8767,7 +8694,7 @@ test "oracle align width height" {
     environ={},
   )
   console.print(
-    @rich.Align::new(
+    @rich.Align(
       "hello",
       Center,
       width=10,
@@ -8784,8 +8711,8 @@ test "oracle align width height" {
 
 ///|
 test "oracle align no pad" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -8794,15 +8721,15 @@ test "oracle align no pad" {
     environ={},
   )
   console.print(
-    @rich.Align::new("hello", Center, pad=false, vertical=Bottom, height=3),
+    @rich.Align("hello", Center, pad=false, vertical=Bottom, height=3),
   )
   assert_eq(file.getvalue(), "\n\n            hello\n")
 }
 
 ///|
 test "oracle align table" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -8812,10 +8739,10 @@ test "oracle align table" {
   )
   console.print(
     {
-      let table = @rich.Table::new()
+      let table = @rich.Table()
       table.add_column(header="Released", footer="Total", justify=Left)
       table.add_row(["x"])
-      @rich.Align::new(table, Right)
+      @rich.Align(table, Right)
     },
   )
   assert_eq(
@@ -8826,8 +8753,8 @@ test "oracle align table" {
 
 ///|
 test "oracle padding (0,) expand True style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8835,14 +8762,14 @@ test "oracle padding (0,) expand True style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Padding::new("Hello\nWorld!", pad=[0], expand=true))
+  console.print(@rich.Padding("Hello\nWorld!", pad=[0], expand=true))
   assert_eq(file.getvalue(), "Hello               \nWorld!              \n")
 }
 
 ///|
 test "oracle padding (0,) expand True style on magenta" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8851,12 +8778,7 @@ test "oracle padding (0,) expand True style on magenta" {
     environ={},
   )
   console.print(
-    @rich.Padding::new(
-      "Hello\nWorld!",
-      pad=[0],
-      expand=true,
-      style="on magenta",
-    ),
+    @rich.Padding("Hello\nWorld!", pad=[0], expand=true, style="on magenta"),
   )
   assert_eq(
     file.getvalue(),
@@ -8866,8 +8788,8 @@ test "oracle padding (0,) expand True style on magenta" {
 
 ///|
 test "oracle padding (0,) expand False style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8875,14 +8797,14 @@ test "oracle padding (0,) expand False style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Padding::new("Hello\nWorld!", pad=[0], expand=false))
+  console.print(@rich.Padding("Hello\nWorld!", pad=[0], expand=false))
   assert_eq(file.getvalue(), "Hello \nWorld!\n")
 }
 
 ///|
 test "oracle padding (0,) expand False style on magenta" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8891,12 +8813,7 @@ test "oracle padding (0,) expand False style on magenta" {
     environ={},
   )
   console.print(
-    @rich.Padding::new(
-      "Hello\nWorld!",
-      pad=[0],
-      expand=false,
-      style="on magenta",
-    ),
+    @rich.Padding("Hello\nWorld!", pad=[0], expand=false, style="on magenta"),
   )
   assert_eq(
     file.getvalue(),
@@ -8906,8 +8823,8 @@ test "oracle padding (0,) expand False style on magenta" {
 
 ///|
 test "oracle padding (1,) expand True style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8915,7 +8832,7 @@ test "oracle padding (1,) expand True style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Padding::new("Hello\nWorld!", pad=[1], expand=true))
+  console.print(@rich.Padding("Hello\nWorld!", pad=[1], expand=true))
   assert_eq(
     file.getvalue(),
     "                    \n Hello              \n World!             \n                    \n",
@@ -8924,8 +8841,8 @@ test "oracle padding (1,) expand True style None" {
 
 ///|
 test "oracle padding (1,) expand True style on magenta" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8934,12 +8851,7 @@ test "oracle padding (1,) expand True style on magenta" {
     environ={},
   )
   console.print(
-    @rich.Padding::new(
-      "Hello\nWorld!",
-      pad=[1],
-      expand=true,
-      style="on magenta",
-    ),
+    @rich.Padding("Hello\nWorld!", pad=[1], expand=true, style="on magenta"),
   )
   assert_eq(
     file.getvalue(),
@@ -8949,8 +8861,8 @@ test "oracle padding (1,) expand True style on magenta" {
 
 ///|
 test "oracle padding (1,) expand False style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8958,14 +8870,14 @@ test "oracle padding (1,) expand False style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Padding::new("Hello\nWorld!", pad=[1], expand=false))
+  console.print(@rich.Padding("Hello\nWorld!", pad=[1], expand=false))
   assert_eq(file.getvalue(), "        \n Hello  \n World! \n        \n")
 }
 
 ///|
 test "oracle padding (1,) expand False style on magenta" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8974,12 +8886,7 @@ test "oracle padding (1,) expand False style on magenta" {
     environ={},
   )
   console.print(
-    @rich.Padding::new(
-      "Hello\nWorld!",
-      pad=[1],
-      expand=false,
-      style="on magenta",
-    ),
+    @rich.Padding("Hello\nWorld!", pad=[1], expand=false, style="on magenta"),
   )
   assert_eq(
     file.getvalue(),
@@ -8989,8 +8896,8 @@ test "oracle padding (1,) expand False style on magenta" {
 
 ///|
 test "oracle padding (1, 2) expand True style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -8998,7 +8905,7 @@ test "oracle padding (1, 2) expand True style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Padding::new("Hello\nWorld!", pad=[1, 2], expand=true))
+  console.print(@rich.Padding("Hello\nWorld!", pad=[1, 2], expand=true))
   assert_eq(
     file.getvalue(),
     "                    \n  Hello             \n  World!            \n                    \n",
@@ -9007,8 +8914,8 @@ test "oracle padding (1, 2) expand True style None" {
 
 ///|
 test "oracle padding (1, 2) expand True style on magenta" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9017,12 +8924,7 @@ test "oracle padding (1, 2) expand True style on magenta" {
     environ={},
   )
   console.print(
-    @rich.Padding::new(
-      "Hello\nWorld!",
-      pad=[1, 2],
-      expand=true,
-      style="on magenta",
-    ),
+    @rich.Padding("Hello\nWorld!", pad=[1, 2], expand=true, style="on magenta"),
   )
   assert_eq(
     file.getvalue(),
@@ -9032,8 +8934,8 @@ test "oracle padding (1, 2) expand True style on magenta" {
 
 ///|
 test "oracle padding (1, 2) expand False style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9041,14 +8943,14 @@ test "oracle padding (1, 2) expand False style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Padding::new("Hello\nWorld!", pad=[1, 2], expand=false))
+  console.print(@rich.Padding("Hello\nWorld!", pad=[1, 2], expand=false))
   assert_eq(file.getvalue(), "          \n  Hello   \n  World!  \n          \n")
 }
 
 ///|
 test "oracle padding (1, 2) expand False style on magenta" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9057,12 +8959,7 @@ test "oracle padding (1, 2) expand False style on magenta" {
     environ={},
   )
   console.print(
-    @rich.Padding::new(
-      "Hello\nWorld!",
-      pad=[1, 2],
-      expand=false,
-      style="on magenta",
-    ),
+    @rich.Padding("Hello\nWorld!", pad=[1, 2], expand=false, style="on magenta"),
   )
   assert_eq(
     file.getvalue(),
@@ -9072,8 +8969,8 @@ test "oracle padding (1, 2) expand False style on magenta" {
 
 ///|
 test "oracle padding (0, 3, 1, 5) expand True style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9081,9 +8978,7 @@ test "oracle padding (0, 3, 1, 5) expand True style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Padding::new("Hello\nWorld!", pad=[0, 3, 1, 5], expand=true),
-  )
+  console.print(@rich.Padding("Hello\nWorld!", pad=[0, 3, 1, 5], expand=true))
   assert_eq(
     file.getvalue(),
     "     Hello          \n     World!         \n                    \n",
@@ -9092,8 +8987,8 @@ test "oracle padding (0, 3, 1, 5) expand True style None" {
 
 ///|
 test "oracle padding (0, 3, 1, 5) expand True style on magenta" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9102,7 +8997,7 @@ test "oracle padding (0, 3, 1, 5) expand True style on magenta" {
     environ={},
   )
   console.print(
-    @rich.Padding::new(
+    @rich.Padding(
       "Hello\nWorld!",
       pad=[0, 3, 1, 5],
       expand=true,
@@ -9117,8 +9012,8 @@ test "oracle padding (0, 3, 1, 5) expand True style on magenta" {
 
 ///|
 test "oracle padding (0, 3, 1, 5) expand False style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9126,16 +9021,14 @@ test "oracle padding (0, 3, 1, 5) expand False style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Padding::new("Hello\nWorld!", pad=[0, 3, 1, 5], expand=false),
-  )
+  console.print(@rich.Padding("Hello\nWorld!", pad=[0, 3, 1, 5], expand=false))
   assert_eq(file.getvalue(), "     Hello    \n     World!   \n              \n")
 }
 
 ///|
 test "oracle padding (0, 3, 1, 5) expand False style on magenta" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9144,7 +9037,7 @@ test "oracle padding (0, 3, 1, 5) expand False style on magenta" {
     environ={},
   )
   console.print(
-    @rich.Padding::new(
+    @rich.Padding(
       "Hello\nWorld!",
       pad=[0, 3, 1, 5],
       expand=false,
@@ -9159,8 +9052,8 @@ test "oracle padding (0, 3, 1, 5) expand False style on magenta" {
 
 ///|
 test "oracle padding (2, 0) expand True style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9168,7 +9061,7 @@ test "oracle padding (2, 0) expand True style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Padding::new("Hello\nWorld!", pad=[2, 0], expand=true))
+  console.print(@rich.Padding("Hello\nWorld!", pad=[2, 0], expand=true))
   assert_eq(
     file.getvalue(),
     "                    \n                    \nHello               \nWorld!              \n                    \n                    \n",
@@ -9177,8 +9070,8 @@ test "oracle padding (2, 0) expand True style None" {
 
 ///|
 test "oracle padding (2, 0) expand True style on magenta" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9187,12 +9080,7 @@ test "oracle padding (2, 0) expand True style on magenta" {
     environ={},
   )
   console.print(
-    @rich.Padding::new(
-      "Hello\nWorld!",
-      pad=[2, 0],
-      expand=true,
-      style="on magenta",
-    ),
+    @rich.Padding("Hello\nWorld!", pad=[2, 0], expand=true, style="on magenta"),
   )
   assert_eq(
     file.getvalue(),
@@ -9202,8 +9090,8 @@ test "oracle padding (2, 0) expand True style on magenta" {
 
 ///|
 test "oracle padding (2, 0) expand False style None" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9211,14 +9099,14 @@ test "oracle padding (2, 0) expand False style None" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Padding::new("Hello\nWorld!", pad=[2, 0], expand=false))
+  console.print(@rich.Padding("Hello\nWorld!", pad=[2, 0], expand=false))
   assert_eq(file.getvalue(), "      \n      \nHello \nWorld!\n      \n      \n")
 }
 
 ///|
 test "oracle padding (2, 0) expand False style on magenta" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9227,12 +9115,7 @@ test "oracle padding (2, 0) expand False style on magenta" {
     environ={},
   )
   console.print(
-    @rich.Padding::new(
-      "Hello\nWorld!",
-      pad=[2, 0],
-      expand=false,
-      style="on magenta",
-    ),
+    @rich.Padding("Hello\nWorld!", pad=[2, 0], expand=false, style="on magenta"),
   )
   assert_eq(
     file.getvalue(),
@@ -9242,8 +9125,8 @@ test "oracle padding (2, 0) expand False style on magenta" {
 
 ///|
 test "oracle padding height" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=10,
     color_system=Some("truecolor"),
@@ -9251,7 +9134,7 @@ test "oracle padding height" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Padding::new("x", pad=[1, 1]), height=5)
+  console.print(@rich.Padding("x", pad=[1, 1]), height=5)
   assert_eq(
     file.getvalue(),
     "          \n x        \n          \n          \n          \n",
@@ -9260,8 +9143,8 @@ test "oracle padding height" {
 
 ///|
 test "oracle rule '' left ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9269,7 +9152,7 @@ test "oracle rule '' left ─" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="", align=Left, characters="─"))
+  console.print(@rich.Rule(title="", align=Left, characters="─"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m─────────────────────────\u{1b}[0m\n",
@@ -9278,8 +9161,8 @@ test "oracle rule '' left ─" {
 
 ///|
 test "oracle rule '' left =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9287,14 +9170,14 @@ test "oracle rule '' left =-" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="", align=Left, characters="=-"))
+  console.print(@rich.Rule(title="", align=Left, characters="=-"))
   assert_eq(file.getvalue(), "\u{1b}[92m=-=-=-=-=-=-=-=-=-=-=-=-=\u{1b}[0m\n")
 }
 
 ///|
 test "oracle rule '' left 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9302,7 +9185,7 @@ test "oracle rule '' left 🎉" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="", align=Left, characters="🎉"))
+  console.print(@rich.Rule(title="", align=Left, characters="🎉"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉 \u{1b}[0m\n",
@@ -9311,8 +9194,8 @@ test "oracle rule '' left 🎉" {
 
 ///|
 test "oracle rule '' center ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9320,7 +9203,7 @@ test "oracle rule '' center ─" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="", align=Center, characters="─"))
+  console.print(@rich.Rule(title="", align=Center, characters="─"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m─────────────────────────\u{1b}[0m\n",
@@ -9329,8 +9212,8 @@ test "oracle rule '' center ─" {
 
 ///|
 test "oracle rule '' center =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9338,14 +9221,14 @@ test "oracle rule '' center =-" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="", align=Center, characters="=-"))
+  console.print(@rich.Rule(title="", align=Center, characters="=-"))
   assert_eq(file.getvalue(), "\u{1b}[92m=-=-=-=-=-=-=-=-=-=-=-=-=\u{1b}[0m\n")
 }
 
 ///|
 test "oracle rule '' center 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9353,7 +9236,7 @@ test "oracle rule '' center 🎉" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="", align=Center, characters="🎉"))
+  console.print(@rich.Rule(title="", align=Center, characters="🎉"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉 \u{1b}[0m\n",
@@ -9362,8 +9245,8 @@ test "oracle rule '' center 🎉" {
 
 ///|
 test "oracle rule '' right ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9371,7 +9254,7 @@ test "oracle rule '' right ─" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="", align=Right, characters="─"))
+  console.print(@rich.Rule(title="", align=Right, characters="─"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m─────────────────────────\u{1b}[0m\n",
@@ -9380,8 +9263,8 @@ test "oracle rule '' right ─" {
 
 ///|
 test "oracle rule '' right =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9389,14 +9272,14 @@ test "oracle rule '' right =-" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="", align=Right, characters="=-"))
+  console.print(@rich.Rule(title="", align=Right, characters="=-"))
   assert_eq(file.getvalue(), "\u{1b}[92m=-=-=-=-=-=-=-=-=-=-=-=-=\u{1b}[0m\n")
 }
 
 ///|
 test "oracle rule '' right 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9404,7 +9287,7 @@ test "oracle rule '' right 🎉" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="", align=Right, characters="🎉"))
+  console.print(@rich.Rule(title="", align=Right, characters="🎉"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉 \u{1b}[0m\n",
@@ -9413,8 +9296,8 @@ test "oracle rule '' right 🎉" {
 
 ///|
 test "oracle rule 'Title' left ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9422,7 +9305,7 @@ test "oracle rule 'Title' left ─" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="Title", align=Left, characters="─"))
+  console.print(@rich.Rule(title="Title", align=Left, characters="─"))
   assert_eq(
     file.getvalue(),
     "Title \u{1b}[92m───────────────────\u{1b}[0m\n",
@@ -9431,8 +9314,8 @@ test "oracle rule 'Title' left ─" {
 
 ///|
 test "oracle rule 'Title' left =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9440,14 +9323,14 @@ test "oracle rule 'Title' left =-" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="Title", align=Left, characters="=-"))
+  console.print(@rich.Rule(title="Title", align=Left, characters="=-"))
   assert_eq(file.getvalue(), "Title \u{1b}[92m=-=-=-=-=-=-=-=-=-=\u{1b}[0m\n")
 }
 
 ///|
 test "oracle rule 'Title' left 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9455,7 +9338,7 @@ test "oracle rule 'Title' left 🎉" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="Title", align=Left, characters="🎉"))
+  console.print(@rich.Rule(title="Title", align=Left, characters="🎉"))
   assert_eq(
     file.getvalue(),
     "Title \u{1b}[92m🎉🎉🎉🎉🎉🎉🎉🎉🎉 \u{1b}[0m\n",
@@ -9464,8 +9347,8 @@ test "oracle rule 'Title' left 🎉" {
 
 ///|
 test "oracle rule 'Title' center ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9473,7 +9356,7 @@ test "oracle rule 'Title' center ─" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="Title", align=Center, characters="─"))
+  console.print(@rich.Rule(title="Title", align=Center, characters="─"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m───────── \u{1b}[0mTitle\u{1b}[92m ─────────\u{1b}[0m\n",
@@ -9482,8 +9365,8 @@ test "oracle rule 'Title' center ─" {
 
 ///|
 test "oracle rule 'Title' center =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9491,7 +9374,7 @@ test "oracle rule 'Title' center =-" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="Title", align=Center, characters="=-"))
+  console.print(@rich.Rule(title="Title", align=Center, characters="=-"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m=-=-=-=-= \u{1b}[0mTitle\u{1b}[92m =-=-=-=-=\u{1b}[0m\n",
@@ -9500,8 +9383,8 @@ test "oracle rule 'Title' center =-" {
 
 ///|
 test "oracle rule 'Title' center 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9509,7 +9392,7 @@ test "oracle rule 'Title' center 🎉" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="Title", align=Center, characters="🎉"))
+  console.print(@rich.Rule(title="Title", align=Center, characters="🎉"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m🎉🎉🎉🎉  \u{1b}[0mTitle\u{1b}[92m 🎉🎉🎉🎉 \u{1b}[0m\n",
@@ -9518,8 +9401,8 @@ test "oracle rule 'Title' center 🎉" {
 
 ///|
 test "oracle rule 'Title' right ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9527,7 +9410,7 @@ test "oracle rule 'Title' right ─" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="Title", align=Right, characters="─"))
+  console.print(@rich.Rule(title="Title", align=Right, characters="─"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m───────────────────\u{1b}[0m Title\n",
@@ -9536,8 +9419,8 @@ test "oracle rule 'Title' right ─" {
 
 ///|
 test "oracle rule 'Title' right =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9545,14 +9428,14 @@ test "oracle rule 'Title' right =-" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="Title", align=Right, characters="=-"))
+  console.print(@rich.Rule(title="Title", align=Right, characters="=-"))
   assert_eq(file.getvalue(), "\u{1b}[92m=-=-=-=-=-=-=-=-=-=-=-=-=\u{1b}[0m\n")
 }
 
 ///|
 test "oracle rule 'Title' right 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9560,7 +9443,7 @@ test "oracle rule 'Title' right 🎉" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="Title", align=Right, characters="🎉"))
+  console.print(@rich.Rule(title="Title", align=Right, characters="🎉"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉 \u{1b}[0m\n",
@@ -9569,8 +9452,8 @@ test "oracle rule 'Title' right 🎉" {
 
 ///|
 test "oracle rule '[b]Bold[/b] title' left ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9579,7 +9462,7 @@ test "oracle rule '[b]Bold[/b] title' left ─" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(title="[b]Bold[/b] title", align=Left, characters="─"),
+    @rich.Rule(title="[b]Bold[/b] title", align=Left, characters="─"),
   )
   assert_eq(
     file.getvalue(),
@@ -9589,8 +9472,8 @@ test "oracle rule '[b]Bold[/b] title' left ─" {
 
 ///|
 test "oracle rule '[b]Bold[/b] title' left =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9599,7 +9482,7 @@ test "oracle rule '[b]Bold[/b] title' left =-" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(title="[b]Bold[/b] title", align=Left, characters="=-"),
+    @rich.Rule(title="[b]Bold[/b] title", align=Left, characters="=-"),
   )
   assert_eq(
     file.getvalue(),
@@ -9609,8 +9492,8 @@ test "oracle rule '[b]Bold[/b] title' left =-" {
 
 ///|
 test "oracle rule '[b]Bold[/b] title' left 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9619,7 +9502,7 @@ test "oracle rule '[b]Bold[/b] title' left 🎉" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(title="[b]Bold[/b] title", align=Left, characters="🎉"),
+    @rich.Rule(title="[b]Bold[/b] title", align=Left, characters="🎉"),
   )
   assert_eq(
     file.getvalue(),
@@ -9629,8 +9512,8 @@ test "oracle rule '[b]Bold[/b] title' left 🎉" {
 
 ///|
 test "oracle rule '[b]Bold[/b] title' center ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9639,7 +9522,7 @@ test "oracle rule '[b]Bold[/b] title' center ─" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(title="[b]Bold[/b] title", align=Center, characters="─"),
+    @rich.Rule(title="[b]Bold[/b] title", align=Center, characters="─"),
   )
   assert_eq(
     file.getvalue(),
@@ -9649,8 +9532,8 @@ test "oracle rule '[b]Bold[/b] title' center ─" {
 
 ///|
 test "oracle rule '[b]Bold[/b] title' center =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9659,7 +9542,7 @@ test "oracle rule '[b]Bold[/b] title' center =-" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(title="[b]Bold[/b] title", align=Center, characters="=-"),
+    @rich.Rule(title="[b]Bold[/b] title", align=Center, characters="=-"),
   )
   assert_eq(
     file.getvalue(),
@@ -9669,8 +9552,8 @@ test "oracle rule '[b]Bold[/b] title' center =-" {
 
 ///|
 test "oracle rule '[b]Bold[/b] title' center 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9679,7 +9562,7 @@ test "oracle rule '[b]Bold[/b] title' center 🎉" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(title="[b]Bold[/b] title", align=Center, characters="🎉"),
+    @rich.Rule(title="[b]Bold[/b] title", align=Center, characters="🎉"),
   )
   assert_eq(
     file.getvalue(),
@@ -9689,8 +9572,8 @@ test "oracle rule '[b]Bold[/b] title' center 🎉" {
 
 ///|
 test "oracle rule '[b]Bold[/b] title' right ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9699,7 +9582,7 @@ test "oracle rule '[b]Bold[/b] title' right ─" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(title="[b]Bold[/b] title", align=Right, characters="─"),
+    @rich.Rule(title="[b]Bold[/b] title", align=Right, characters="─"),
   )
   assert_eq(
     file.getvalue(),
@@ -9709,8 +9592,8 @@ test "oracle rule '[b]Bold[/b] title' right ─" {
 
 ///|
 test "oracle rule '[b]Bold[/b] title' right =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9719,15 +9602,15 @@ test "oracle rule '[b]Bold[/b] title' right =-" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(title="[b]Bold[/b] title", align=Right, characters="=-"),
+    @rich.Rule(title="[b]Bold[/b] title", align=Right, characters="=-"),
   )
   assert_eq(file.getvalue(), "\u{1b}[92m=-=-=-=-=-=-=-=-=-=-=-=-=\u{1b}[0m\n")
 }
 
 ///|
 test "oracle rule '[b]Bold[/b] title' right 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9736,7 +9619,7 @@ test "oracle rule '[b]Bold[/b] title' right 🎉" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(title="[b]Bold[/b] title", align=Right, characters="🎉"),
+    @rich.Rule(title="[b]Bold[/b] title", align=Right, characters="🎉"),
   )
   assert_eq(
     file.getvalue(),
@@ -9746,8 +9629,8 @@ test "oracle rule '[b]Bold[/b] title' right 🎉" {
 
 ///|
 test "oracle rule 'A very long title that will not fit' left ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9756,7 +9639,7 @@ test "oracle rule 'A very long title that will not fit' left ─" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(
+    @rich.Rule(
       title="A very long title that will not fit",
       align=Left,
       characters="─",
@@ -9770,8 +9653,8 @@ test "oracle rule 'A very long title that will not fit' left ─" {
 
 ///|
 test "oracle rule 'A very long title that will not fit' left =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9780,7 +9663,7 @@ test "oracle rule 'A very long title that will not fit' left =-" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(
+    @rich.Rule(
       title="A very long title that will not fit",
       align=Left,
       characters="=-",
@@ -9791,8 +9674,8 @@ test "oracle rule 'A very long title that will not fit' left =-" {
 
 ///|
 test "oracle rule 'A very long title that will not fit' left 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9801,7 +9684,7 @@ test "oracle rule 'A very long title that will not fit' left 🎉" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(
+    @rich.Rule(
       title="A very long title that will not fit",
       align=Left,
       characters="🎉",
@@ -9812,8 +9695,8 @@ test "oracle rule 'A very long title that will not fit' left 🎉" {
 
 ///|
 test "oracle rule 'A very long title that will not fit' center ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9822,7 +9705,7 @@ test "oracle rule 'A very long title that will not fit' center ─" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(
+    @rich.Rule(
       title="A very long title that will not fit",
       align=Center,
       characters="─",
@@ -9836,8 +9719,8 @@ test "oracle rule 'A very long title that will not fit' center ─" {
 
 ///|
 test "oracle rule 'A very long title that will not fit' center =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9846,7 +9729,7 @@ test "oracle rule 'A very long title that will not fit' center =-" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(
+    @rich.Rule(
       title="A very long title that will not fit",
       align=Center,
       characters="=-",
@@ -9860,8 +9743,8 @@ test "oracle rule 'A very long title that will not fit' center =-" {
 
 ///|
 test "oracle rule 'A very long title that will not fit' center 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9870,7 +9753,7 @@ test "oracle rule 'A very long title that will not fit' center 🎉" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(
+    @rich.Rule(
       title="A very long title that will not fit",
       align=Center,
       characters="🎉",
@@ -9884,8 +9767,8 @@ test "oracle rule 'A very long title that will not fit' center 🎉" {
 
 ///|
 test "oracle rule 'A very long title that will not fit' right ─" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9894,7 +9777,7 @@ test "oracle rule 'A very long title that will not fit' right ─" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(
+    @rich.Rule(
       title="A very long title that will not fit",
       align=Right,
       characters="─",
@@ -9908,8 +9791,8 @@ test "oracle rule 'A very long title that will not fit' right ─" {
 
 ///|
 test "oracle rule 'A very long title that will not fit' right =-" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9918,7 +9801,7 @@ test "oracle rule 'A very long title that will not fit' right =-" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(
+    @rich.Rule(
       title="A very long title that will not fit",
       align=Right,
       characters="=-",
@@ -9929,8 +9812,8 @@ test "oracle rule 'A very long title that will not fit' right =-" {
 
 ///|
 test "oracle rule 'A very long title that will not fit' right 🎉" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=25,
     color_system=Some("truecolor"),
@@ -9939,7 +9822,7 @@ test "oracle rule 'A very long title that will not fit' right 🎉" {
     environ={},
   )
   console.print(
-    @rich.Rule::new(
+    @rich.Rule(
       title="A very long title that will not fit",
       align=Right,
       characters="🎉",
@@ -9950,8 +9833,8 @@ test "oracle rule 'A very long title that will not fit' right 🎉" {
 
 ///|
 test "oracle rule style" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     color_system=Some("truecolor"),
@@ -9959,7 +9842,7 @@ test "oracle rule style" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="x", style="bold red", end=""))
+  console.print(@rich.Rule(title="x", style="bold red", end=""))
   assert_eq(
     file.getvalue(),
     "\u{1b}[1;31m──────── \u{1b}[0mx\u{1b}[1;31m ─────────\u{1b}[0m",
@@ -9968,8 +9851,8 @@ test "oracle rule style" {
 
 ///|
 test "oracle rule odd width" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=11,
     color_system=Some("truecolor"),
@@ -9977,7 +9860,7 @@ test "oracle rule odd width" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="ab"))
+  console.print(@rich.Rule(title="ab"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m─── \u{1b}[0mab\u{1b}[92m ────\u{1b}[0m\n",
@@ -9986,8 +9869,8 @@ test "oracle rule odd width" {
 
 ///|
 test "oracle rule cjk title" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=15,
     color_system=Some("truecolor"),
@@ -9995,7 +9878,7 @@ test "oracle rule cjk title" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Rule::new(title="中文标题"))
+  console.print(@rich.Rule(title="中文标题"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[92m── \u{1b}[0m中文标题\u{1b}[92m ───\u{1b}[0m\n",
@@ -10004,8 +9887,8 @@ test "oracle rule cjk title" {
 
 ///|
 test "oracle misc group" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10013,9 +9896,7 @@ test "oracle misc group" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Group::new(["one", "[b]two[/b]", @rich.Rule::new(title="r")]),
-  )
+  console.print(@rich.Group(["one", "[b]two[/b]", @rich.Rule(title="r")]))
   assert_eq(
     file.getvalue(),
     "one\n\u{1b}[1mtwo\u{1b}[0m\n\u{1b}[92m───────────── \u{1b}[0mr\u{1b}[92m ──────────────\u{1b}[0m\n",
@@ -10024,8 +9905,8 @@ test "oracle misc group" {
 
 ///|
 test "oracle misc constrain" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10034,7 +9915,7 @@ test "oracle misc constrain" {
     environ={},
   )
   console.print(
-    @rich.Constrain::new(
+    @rich.Constrain(
       "The quick brown fox jumps over the lazy dog",
       width=Some(12),
     ),
@@ -10047,8 +9928,8 @@ test "oracle misc constrain" {
 
 ///|
 test "oracle misc constrain none" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10056,14 +9937,14 @@ test "oracle misc constrain none" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Constrain::new("The quick brown fox", width=None))
+  console.print(@rich.Constrain("The quick brown fox", width=None))
   assert_eq(file.getvalue(), "The quick brown fox\n")
 }
 
 ///|
 test "oracle misc styled" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10071,9 +9952,7 @@ test "oracle misc styled" {
     legacy_windows=false,
     environ={},
   )
-  console.print(
-    @rich.Styled::new("styled [b]text[/b]\nsecond", "italic on blue"),
-  )
+  console.print(@rich.Styled("styled [b]text[/b]\nsecond", "italic on blue"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[3;44mstyled \u{1b}[0m\u{1b}[1;3;44mtext\u{1b}[0m\n\u{1b}[3;44msecond\u{1b}[0m\n",
@@ -10082,8 +9961,8 @@ test "oracle misc styled" {
 
 ///|
 test "oracle misc styled justify" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10091,7 +9970,7 @@ test "oracle misc styled justify" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Styled::new("x", "red"), justify=Right)
+  console.print(@rich.Styled("x", "red"), justify=Right)
   assert_eq(
     file.getvalue(),
     "                             \u{1b}[31mx\u{1b}[0m\n",
@@ -10100,8 +9979,8 @@ test "oracle misc styled justify" {
 
 ///|
 test "oracle misc vertical center" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10109,7 +9988,7 @@ test "oracle misc vertical center" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.VerticalCenter::new("foo\nbar", style="on red"), height=6)
+  console.print(@rich.VerticalCenter("foo\nbar", style="on red"), height=6)
   assert_eq(
     file.getvalue(),
     "\u{1b}[41m   \u{1b}[0m\n\u{1b}[41m   \u{1b}[0m\nfoo\nbar\n\u{1b}[41m   \u{1b}[0m\n\u{1b}[41m   \u{1b}[0m\n",
@@ -10118,8 +9997,8 @@ test "oracle misc vertical center" {
 
 ///|
 test "oracle misc screen" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10128,7 +10007,7 @@ test "oracle misc screen" {
     environ={},
     height=5,
   )
-  console.print(@rich.Screen::new(["hello", "[red]world"], style="on blue"))
+  console.print(@rich.Screen(["hello", "[red]world"], style="on blue"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[44mhello\u{1b}[0m\u{1b}[44m                         \u{1b}[0m\n\u{1b}[31;44mworld\u{1b}[0m\u{1b}[44m                         \u{1b}[0m\n\u{1b}[44m                              \u{1b}[0m\n\u{1b}[44m                              \u{1b}[0m\n\u{1b}[44m                              \u{1b}[0m",
@@ -10137,8 +10016,8 @@ test "oracle misc screen" {
 
 ///|
 test "oracle misc screen application mode" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10147,7 +10026,7 @@ test "oracle misc screen application mode" {
     environ={},
     height=5,
   )
-  console.print(@rich.Screen::new(["a\nb"], application_mode=true))
+  console.print(@rich.Screen(["a\nb"], application_mode=true))
   assert_eq(
     file.getvalue(),
     "a                             \n\rb                             \n\r                              \n\r                              \n\r                              ",
@@ -10156,8 +10035,8 @@ test "oracle misc screen application mode" {
 
 ///|
 test "oracle misc padding in align" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10166,8 +10045,8 @@ test "oracle misc padding in align" {
     environ={},
   )
   console.print(
-    @rich.Align::new(
-      @rich.Padding::new("pad", pad=[1, 2], style="on green", expand=false),
+    @rich.Align(
+      @rich.Padding("pad", pad=[1, 2], style="on green", expand=false),
       Center,
     ),
   )
@@ -10179,8 +10058,8 @@ test "oracle misc padding in align" {
 
 ///|
 test "oracle misc align in padding" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10188,14 +10067,14 @@ test "oracle misc align in padding" {
     legacy_windows=false,
     environ={},
   )
-  console.print(@rich.Padding::new(@rich.Align::new("x", Right), pad=[0, 4]))
+  console.print(@rich.Padding(@rich.Align("x", Right), pad=[0, 4]))
   assert_eq(file.getvalue(), "                         x    \n")
 }
 
 ///|
 test "oracle nested tables" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=50,
     color_system=Some("truecolor"),
@@ -10204,18 +10083,15 @@ test "oracle nested tables" {
     environ={},
   )
   let inner = {
-    let table = @rich.Table::new(box_=@rich.box_rounded)
+    let table = @rich.Table(box_=@rich.box_rounded)
     table.add_column(header="x")
     table.add_column(header="y")
     table.add_row(["1", "2"])
     table
   }
-  let outer = @rich.Table::new(headers=["Outer", "Nested"], expand=true)
+  let outer = @rich.Table(headers=["Outer", "Nested"], expand=true)
   outer.add_row(["left", inner])
-  outer.add_row([
-    @rich.Padding::new("padded", pad=[1]),
-    @rich.Align::new("right", Right),
-  ])
+  outer.add_row([@rich.Padding("padded", pad=[1]), @rich.Align("right", Right)])
   console.print(outer)
   assert_eq(
     file.getvalue(),
@@ -10225,8 +10101,8 @@ test "oracle nested tables" {
 
 ///|
 test "oracle console out" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10243,8 +10119,8 @@ test "oracle console out" {
 
 ///|
 test "oracle console out style highlight" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10261,8 +10137,8 @@ test "oracle console out style highlight" {
 
 ///|
 test "oracle console line" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10278,8 +10154,8 @@ test "oracle console line" {
 
 ///|
 test "oracle console rule styled" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10296,8 +10172,8 @@ test "oracle console rule styled" {
 
 ///|
 test "oracle console tab size" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10312,8 +10188,8 @@ test "oracle console tab size" {
 
 ///|
 test "oracle console console markup off" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10331,8 +10207,8 @@ test "oracle console console markup off" {
 
 ///|
 test "oracle console console emoji off" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10347,8 +10223,8 @@ test "oracle console console emoji off" {
 
 ///|
 test "oracle console console highlight off" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10363,8 +10239,8 @@ test "oracle console console highlight off" {
 
 ///|
 test "oracle console console style many" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10374,7 +10250,7 @@ test "oracle console console style many" {
     style="on blue",
   )
   console.print_many(["a", "b"])
-  console.print(@rich.Rule::new(title="r"))
+  console.print(@rich.Rule(title="r"))
   assert_eq(
     file.getvalue(),
     "\u{1b}[44ma b\u{1b}[0m\n\u{1b}[92;44m───────────── \u{1b}[0m\u{1b}[44mr\u{1b}[0m\u{1b}[92;44m ──────────────\u{1b}[0m\n",
@@ -10383,8 +10259,8 @@ test "oracle console console style many" {
 
 ///|
 test "oracle console text object options" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10406,8 +10282,8 @@ test "oracle console text object options" {
 
 ///|
 test "oracle console text wrap full" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10429,8 +10305,8 @@ test "oracle console text wrap full" {
 
 ///|
 test "oracle console print text and table" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10438,10 +10314,7 @@ test "oracle console print text and table" {
     legacy_windows=false,
     environ={},
   )
-  console.print_many(
-    ["before", @rich.Table::new(headers=["x"]), "after"],
-    sep="+",
-  )
+  console.print_many(["before", @rich.Table(headers=["x"]), "after"], sep="+")
   assert_eq(
     file.getvalue(),
     "before\n┏━━━┓\n┃\u{1b}[1m \u{1b}[0m\u{1b}[1mx\u{1b}[0m\u{1b}[1m \u{1b}[0m┃\n┡━━━┩\n└───┘\nafter\n",
@@ -10450,8 +10323,8 @@ test "oracle console print text and table" {
 
 ///|
 test "oracle console print width justify full" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10472,8 +10345,8 @@ test "oracle console print width justify full" {
 
 ///|
 test "oracle console table soft wrap" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10482,7 +10355,7 @@ test "oracle console table soft wrap" {
     environ={},
   )
   console.print(
-    @rich.Table::new(headers=["a very long header indeed"]),
+    @rich.Table(headers=["a very long header indeed"]),
     soft_wrap=true,
   )
   assert_eq(
@@ -10493,8 +10366,8 @@ test "oracle console table soft wrap" {
 
 ///|
 test "oracle console control in print" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10510,8 +10383,8 @@ test "oracle console control in print" {
 
 ///|
 test "oracle console bell and title" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10527,8 +10400,8 @@ test "oracle console bell and title" {
 
 ///|
 test "oracle console emoji renderable" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -10545,8 +10418,8 @@ test "oracle console emoji renderable" {
 
 ///|
 test "oracle export_text styles 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10565,8 +10438,8 @@ test "oracle export_text styles 40" {
 
 ///|
 test "oracle export_text styles styles 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10587,8 +10460,8 @@ test "oracle export_text styles styles 40" {
 
 ///|
 test "oracle export_html styles 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10609,8 +10482,8 @@ test "oracle export_html styles 40" {
 
 ///|
 test "oracle export_html inline styles 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10631,8 +10504,8 @@ test "oracle export_html inline styles 40" {
 
 ///|
 test "oracle export_svg styles 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10653,8 +10526,8 @@ test "oracle export_svg styles 40" {
 
 ///|
 test "oracle export_text styles 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -10673,8 +10546,8 @@ test "oracle export_text styles 100" {
 
 ///|
 test "oracle export_text styles styles 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -10695,8 +10568,8 @@ test "oracle export_text styles styles 100" {
 
 ///|
 test "oracle export_html styles 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -10717,8 +10590,8 @@ test "oracle export_html styles 100" {
 
 ///|
 test "oracle export_html inline styles 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -10739,8 +10612,8 @@ test "oracle export_html inline styles 100" {
 
 ///|
 test "oracle export_svg styles 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -10761,8 +10634,8 @@ test "oracle export_svg styles 100" {
 
 ///|
 test "oracle export_html monokai styles" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -10783,8 +10656,8 @@ test "oracle export_html monokai styles" {
 
 ///|
 test "oracle export_html inline default styles" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -10808,8 +10681,8 @@ test "oracle export_html inline default styles" {
 
 ///|
 test "oracle export_svg monokai styles" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -10833,8 +10706,8 @@ test "oracle export_svg monokai styles" {
 
 ///|
 test "oracle export_svg no title styles" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -10855,8 +10728,8 @@ test "oracle export_svg no title styles" {
 
 ///|
 test "oracle export_svg default theme styles" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -10880,8 +10753,8 @@ test "oracle export_svg default theme styles" {
 
 ///|
 test "oracle export_text colors 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10900,8 +10773,8 @@ test "oracle export_text colors 40" {
 
 ///|
 test "oracle export_text styles colors 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10922,8 +10795,8 @@ test "oracle export_text styles colors 40" {
 
 ///|
 test "oracle export_html colors 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10944,8 +10817,8 @@ test "oracle export_html colors 40" {
 
 ///|
 test "oracle export_html inline colors 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10966,8 +10839,8 @@ test "oracle export_html inline colors 40" {
 
 ///|
 test "oracle export_svg colors 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -10988,8 +10861,8 @@ test "oracle export_svg colors 40" {
 
 ///|
 test "oracle export_text colors 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11008,8 +10881,8 @@ test "oracle export_text colors 100" {
 
 ///|
 test "oracle export_text styles colors 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11030,8 +10903,8 @@ test "oracle export_text styles colors 100" {
 
 ///|
 test "oracle export_html colors 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11052,8 +10925,8 @@ test "oracle export_html colors 100" {
 
 ///|
 test "oracle export_html inline colors 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11074,8 +10947,8 @@ test "oracle export_html inline colors 100" {
 
 ///|
 test "oracle export_svg colors 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11096,8 +10969,8 @@ test "oracle export_svg colors 100" {
 
 ///|
 test "oracle export_html monokai colors" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11118,8 +10991,8 @@ test "oracle export_html monokai colors" {
 
 ///|
 test "oracle export_html inline default colors" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11143,8 +11016,8 @@ test "oracle export_html inline default colors" {
 
 ///|
 test "oracle export_svg monokai colors" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11168,8 +11041,8 @@ test "oracle export_svg monokai colors" {
 
 ///|
 test "oracle export_svg no title colors" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11190,8 +11063,8 @@ test "oracle export_svg no title colors" {
 
 ///|
 test "oracle export_svg default theme colors" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -11215,8 +11088,8 @@ test "oracle export_svg default theme colors" {
 
 ///|
 test "oracle export_text escaping 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11235,8 +11108,8 @@ test "oracle export_text escaping 40" {
 
 ///|
 test "oracle export_text styles escaping 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11258,8 +11131,8 @@ test "oracle export_text styles escaping 40" {
 
 ///|
 test "oracle export_html escaping 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11280,8 +11153,8 @@ test "oracle export_html escaping 40" {
 
 ///|
 test "oracle export_html inline escaping 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11302,8 +11175,8 @@ test "oracle export_html inline escaping 40" {
 
 ///|
 test "oracle export_svg escaping 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11324,8 +11197,8 @@ test "oracle export_svg escaping 40" {
 
 ///|
 test "oracle export_text escaping 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11344,8 +11217,8 @@ test "oracle export_text escaping 100" {
 
 ///|
 test "oracle export_text styles escaping 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11367,8 +11240,8 @@ test "oracle export_text styles escaping 100" {
 
 ///|
 test "oracle export_html escaping 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11389,8 +11262,8 @@ test "oracle export_html escaping 100" {
 
 ///|
 test "oracle export_html inline escaping 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11411,8 +11284,8 @@ test "oracle export_html inline escaping 100" {
 
 ///|
 test "oracle export_svg escaping 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11433,8 +11306,8 @@ test "oracle export_svg escaping 100" {
 
 ///|
 test "oracle export_html monokai escaping" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11455,8 +11328,8 @@ test "oracle export_html monokai escaping" {
 
 ///|
 test "oracle export_html inline default escaping" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11480,8 +11353,8 @@ test "oracle export_html inline default escaping" {
 
 ///|
 test "oracle export_svg monokai escaping" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11505,8 +11378,8 @@ test "oracle export_svg monokai escaping" {
 
 ///|
 test "oracle export_svg no title escaping" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11527,8 +11400,8 @@ test "oracle export_svg no title escaping" {
 
 ///|
 test "oracle export_svg default theme escaping" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -11552,8 +11425,8 @@ test "oracle export_svg default theme escaping" {
 
 ///|
 test "oracle export_text wide 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11571,8 +11444,8 @@ test "oracle export_text wide 40" {
 
 ///|
 test "oracle export_text styles wide 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11592,8 +11465,8 @@ test "oracle export_text styles wide 40" {
 
 ///|
 test "oracle export_html wide 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11613,8 +11486,8 @@ test "oracle export_html wide 40" {
 
 ///|
 test "oracle export_html inline wide 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11634,8 +11507,8 @@ test "oracle export_html inline wide 40" {
 
 ///|
 test "oracle export_svg wide 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11655,8 +11528,8 @@ test "oracle export_svg wide 40" {
 
 ///|
 test "oracle export_text wide 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11674,8 +11547,8 @@ test "oracle export_text wide 100" {
 
 ///|
 test "oracle export_text styles wide 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11695,8 +11568,8 @@ test "oracle export_text styles wide 100" {
 
 ///|
 test "oracle export_html wide 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11716,8 +11589,8 @@ test "oracle export_html wide 100" {
 
 ///|
 test "oracle export_html inline wide 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11737,8 +11610,8 @@ test "oracle export_html inline wide 100" {
 
 ///|
 test "oracle export_svg wide 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -11758,8 +11631,8 @@ test "oracle export_svg wide 100" {
 
 ///|
 test "oracle export_html monokai wide" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11779,8 +11652,8 @@ test "oracle export_html monokai wide" {
 
 ///|
 test "oracle export_html inline default wide" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11803,8 +11676,8 @@ test "oracle export_html inline default wide" {
 
 ///|
 test "oracle export_svg monokai wide" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11827,8 +11700,8 @@ test "oracle export_svg monokai wide" {
 
 ///|
 test "oracle export_svg no title wide" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -11848,8 +11721,8 @@ test "oracle export_svg no title wide" {
 
 ///|
 test "oracle export_svg default theme wide" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -11872,8 +11745,8 @@ test "oracle export_svg default theme wide" {
 
 ///|
 test "oracle export_text multiline 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11898,8 +11771,8 @@ test "oracle export_text multiline 40" {
 
 ///|
 test "oracle export_text styles multiline 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11924,8 +11797,8 @@ test "oracle export_text styles multiline 40" {
 
 ///|
 test "oracle export_html multiline 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11950,8 +11823,8 @@ test "oracle export_html multiline 40" {
 
 ///|
 test "oracle export_html inline multiline 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -11976,8 +11849,8 @@ test "oracle export_html inline multiline 40" {
 
 ///|
 test "oracle export_svg multiline 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -12002,8 +11875,8 @@ test "oracle export_svg multiline 40" {
 
 ///|
 test "oracle export_text multiline 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -12028,8 +11901,8 @@ test "oracle export_text multiline 100" {
 
 ///|
 test "oracle export_text styles multiline 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -12054,8 +11927,8 @@ test "oracle export_text styles multiline 100" {
 
 ///|
 test "oracle export_html multiline 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -12080,8 +11953,8 @@ test "oracle export_html multiline 100" {
 
 ///|
 test "oracle export_html inline multiline 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -12106,8 +11979,8 @@ test "oracle export_html inline multiline 100" {
 
 ///|
 test "oracle export_svg multiline 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -12132,8 +12005,8 @@ test "oracle export_svg multiline 100" {
 
 ///|
 test "oracle export_html monokai multiline" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -12158,8 +12031,8 @@ test "oracle export_html monokai multiline" {
 
 ///|
 test "oracle export_html inline default multiline" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -12187,8 +12060,8 @@ test "oracle export_html inline default multiline" {
 
 ///|
 test "oracle export_svg monokai multiline" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -12216,8 +12089,8 @@ test "oracle export_svg monokai multiline" {
 
 ///|
 test "oracle export_svg no title multiline" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -12242,8 +12115,8 @@ test "oracle export_svg no title multiline" {
 
 ///|
 test "oracle export_svg default theme multiline" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -12271,8 +12144,8 @@ test "oracle export_svg default theme multiline" {
 
 ///|
 test "oracle export_text table 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -12282,7 +12155,7 @@ test "oracle export_text table 40" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12313,8 +12186,8 @@ test "oracle export_text table 40" {
 
 ///|
 test "oracle export_text styles table 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -12324,7 +12197,7 @@ test "oracle export_text styles table 40" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12355,8 +12228,8 @@ test "oracle export_text styles table 40" {
 
 ///|
 test "oracle export_html table 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -12366,7 +12239,7 @@ test "oracle export_html table 40" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12397,8 +12270,8 @@ test "oracle export_html table 40" {
 
 ///|
 test "oracle export_html inline table 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -12408,7 +12281,7 @@ test "oracle export_html inline table 40" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12439,8 +12312,8 @@ test "oracle export_html inline table 40" {
 
 ///|
 test "oracle export_svg table 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -12450,7 +12323,7 @@ test "oracle export_svg table 40" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12481,8 +12354,8 @@ test "oracle export_svg table 40" {
 
 ///|
 test "oracle export_text table 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -12492,7 +12365,7 @@ test "oracle export_text table 100" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12523,8 +12396,8 @@ test "oracle export_text table 100" {
 
 ///|
 test "oracle export_text styles table 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -12534,7 +12407,7 @@ test "oracle export_text styles table 100" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12565,8 +12438,8 @@ test "oracle export_text styles table 100" {
 
 ///|
 test "oracle export_html table 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -12576,7 +12449,7 @@ test "oracle export_html table 100" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12607,8 +12480,8 @@ test "oracle export_html table 100" {
 
 ///|
 test "oracle export_html inline table 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -12618,7 +12491,7 @@ test "oracle export_html inline table 100" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12649,8 +12522,8 @@ test "oracle export_html inline table 100" {
 
 ///|
 test "oracle export_svg table 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -12660,7 +12533,7 @@ test "oracle export_svg table 100" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12691,8 +12564,8 @@ test "oracle export_svg table 100" {
 
 ///|
 test "oracle export_html monokai table" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -12702,7 +12575,7 @@ test "oracle export_html monokai table" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12733,8 +12606,8 @@ test "oracle export_html monokai table" {
 
 ///|
 test "oracle export_html inline default table" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -12744,7 +12617,7 @@ test "oracle export_html inline default table" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12778,8 +12651,8 @@ test "oracle export_html inline default table" {
 
 ///|
 test "oracle export_svg monokai table" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -12789,7 +12662,7 @@ test "oracle export_svg monokai table" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12823,8 +12696,8 @@ test "oracle export_svg monokai table" {
 
 ///|
 test "oracle export_svg no title table" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -12834,7 +12707,7 @@ test "oracle export_svg no title table" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12865,8 +12738,8 @@ test "oracle export_svg no title table" {
 
 ///|
 test "oracle export_svg default theme table" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -12876,7 +12749,7 @@ test "oracle export_svg default theme table" {
     record=true,
   )
   {
-    let table = @rich.Table::new(border_style="magenta", title="Movies", row_styles=[
+    let table = @rich.Table(border_style="magenta", title="Movies", row_styles=[
       "", "on grey23",
     ])
     table.add_column(
@@ -12910,8 +12783,8 @@ test "oracle export_svg default theme table" {
 
 ///|
 test "oracle export_text rule 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -12931,8 +12804,8 @@ test "oracle export_text rule 40" {
 
 ///|
 test "oracle export_text styles rule 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -12952,8 +12825,8 @@ test "oracle export_text styles rule 40" {
 
 ///|
 test "oracle export_html rule 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -12973,8 +12846,8 @@ test "oracle export_html rule 40" {
 
 ///|
 test "oracle export_html inline rule 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -12994,8 +12867,8 @@ test "oracle export_html inline rule 40" {
 
 ///|
 test "oracle export_svg rule 40" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -13015,8 +12888,8 @@ test "oracle export_svg rule 40" {
 
 ///|
 test "oracle export_text rule 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -13036,8 +12909,8 @@ test "oracle export_text rule 100" {
 
 ///|
 test "oracle export_text styles rule 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -13057,8 +12930,8 @@ test "oracle export_text styles rule 100" {
 
 ///|
 test "oracle export_html rule 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -13078,8 +12951,8 @@ test "oracle export_html rule 100" {
 
 ///|
 test "oracle export_html inline rule 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -13099,8 +12972,8 @@ test "oracle export_html inline rule 100" {
 
 ///|
 test "oracle export_svg rule 100" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -13120,8 +12993,8 @@ test "oracle export_svg rule 100" {
 
 ///|
 test "oracle export_html monokai rule" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -13141,8 +13014,8 @@ test "oracle export_html monokai rule" {
 
 ///|
 test "oracle export_html inline default rule" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -13165,8 +13038,8 @@ test "oracle export_html inline default rule" {
 
 ///|
 test "oracle export_svg monokai rule" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -13189,8 +13062,8 @@ test "oracle export_svg monokai rule" {
 
 ///|
 test "oracle export_svg no title rule" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("truecolor"),
@@ -13210,8 +13083,8 @@ test "oracle export_svg no title rule" {
 
 ///|
 test "oracle export_svg default theme rule" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),

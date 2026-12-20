@@ -42,15 +42,12 @@ fn render_help(
   file : @rich.StringIO,
   environ : Map[String, String]?,
 ) -> Unit raise {
-  let highlighter = @rich.RegexHighlighter::new([
+  let highlighter = @rich.RegexHighlighter([
     "(?P<switch>\\-\\w)", "(?P<option>\\-\\-[\\w\\-]+)",
   ])
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
-    theme=@rich.Theme::new(styles={
-      "option": "bold cyan",
-      "switch": "bold green",
-    }),
+    theme=@rich.Theme(styles={ "option": "bold cyan", "switch": "bold green" }),
     highlighter~,
     legacy_windows=false,
     environ?,
@@ -62,7 +59,7 @@ fn render_help(
   console.print(
     "Usage: [b]rich[/b] [b][OPTIONS][/] [b cyan]<PATH,TEXT,URL, or '-'>\n",
   )
-  let options_table = @rich.Table::new(
+  let options_table = @rich.Table(
     highlight=true,
     no_box=true,
     show_header=false,
@@ -90,7 +87,7 @@ fn render_help(
     options_table.add_row([opt1, opt2, highlighted(highlighter, help)])
   }
   console.print(
-    @panel.Panel::new(
+    @panel.Panel(
       options_table,
       border_style="dim",
       title="Options",

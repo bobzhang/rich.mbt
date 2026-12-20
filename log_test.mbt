@@ -7,7 +7,7 @@
 
 ///|
 test "test_justify" {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     width=20,
     log_path=false,
     log_time=false,

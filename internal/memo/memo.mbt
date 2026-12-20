@@ -11,7 +11,7 @@ struct Memo[K, V] {
 
 ///|
 /// Create an empty memo table holding at most `capacity` entries.
-pub fn[K : Hash + Eq, V] Memo::new(capacity : Int32) -> Memo[K, V] {
+pub fn[K : Hash + Eq, V] Memo::Memo(capacity : Int32) -> Memo[K, V] {
   { map: Map([]), capacity, }
 }
 

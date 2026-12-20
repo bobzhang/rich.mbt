@@ -3,8 +3,8 @@
 
 ///|
 fn term_console() -> (@rich.Console, @rich.StringIO) raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -24,7 +24,7 @@ test "oracle: case insensitive choice returns the original choice" {
     choices=["apple", "Orange"],
     default="apple",
     case_sensitive=false,
-    stream=@prompt.InputStream::new("x\n ORANGE \n"),
+    stream=@prompt.InputStream("x\n ORANGE \n"),
   )
   assert_eq(r, "Orange")
   assert_eq(
@@ -40,7 +40,7 @@ test "oracle: int prompt with default and emoji" {
     ":rocket: number",
     console~,
     default=5,
-    stream=@prompt.InputStream::new("1.5\n+1_0\n"),
+    stream=@prompt.InputStream("1.5\n+1_0\n"),
   )
   assert_eq(r, 10)
   assert_eq(
@@ -51,7 +51,7 @@ test "oracle: int prompt with default and emoji" {
   let r = @prompt.IntPrompt::ask(
     "n",
     console~,
-    stream=@prompt.InputStream::new("0x10\n010\n"),
+    stream=@prompt.InputStream("0x10\n010\n"),
   )
   assert_eq(r, 10)
   assert_eq(
@@ -68,7 +68,7 @@ test "oracle: float prompt" {
     "temp",
     console~,
     default=1.0,
-    stream=@prompt.InputStream::new("abc\n"),
+    stream=@prompt.InputStream("abc\n"),
   )
   assert_eq(r, 1.0)
   assert_eq(
@@ -80,7 +80,7 @@ test "oracle: float prompt" {
     "temp",
     console~,
     default=1.0,
-    stream=@prompt.InputStream::new("abc\n 2.5e1\n"),
+    stream=@prompt.InputStream("abc\n 2.5e1\n"),
   )
   assert_eq(r, 25.0)
   assert_eq(
@@ -97,7 +97,7 @@ test "oracle: confirm with a Text prompt and hidden choices" {
     console~,
     default=false,
     show_choices=false,
-    stream=@prompt.InputStream::new(""),
+    stream=@prompt.InputStream(""),
   )
   assert_eq(r, false)
   assert_eq(
@@ -109,7 +109,7 @@ test "oracle: confirm with a Text prompt and hidden choices" {
     "ok",
     console~,
     choices=["oui", "non"],
-    stream=@prompt.InputStream::new(" NON \n"),
+    stream=@prompt.InputStream(" NON \n"),
   )
   assert_eq(r, false)
   assert_eq(file.getvalue(), "ok \u{1b}[1;35m[oui/non]\u{1b}[0m: ")
@@ -124,7 +124,7 @@ test "oracle: show_default=false, int choices, empty line" {
     default="x",
     show_default=false,
     choices=["a", "b"],
-    stream=@prompt.InputStream::new("c\na\n"),
+    stream=@prompt.InputStream("c\na\n"),
   )
   assert_eq(r, "a")
   assert_eq(
@@ -136,7 +136,7 @@ test "oracle: show_default=false, int choices, empty line" {
     "n",
     console~,
     choices=["1", "2"],
-    stream=@prompt.InputStream::new("3\n2\n"),
+    stream=@prompt.InputStream("3\n2\n"),
   )
   assert_eq(r, 2)
   assert_eq(
@@ -145,11 +145,7 @@ test "oracle: show_default=false, int choices, empty line" {
   )
   // a stream line "\n" is not the empty string: no default -> ""
   let (console, file) = term_console()
-  let r = @prompt.Prompt::ask(
-    "n",
-    console~,
-    stream=@prompt.InputStream::new("\n"),
-  )
+  let r = @prompt.Prompt::ask("n", console~, stream=@prompt.InputStream("\n"))
   assert_eq(r, "")
   assert_eq(file.getvalue(), "n: ")
 }
@@ -182,7 +178,7 @@ test "injectable input function and custom process_response" {
 
 ///|
 test "InputStream readline" {
-  let s = @prompt.InputStream::new("a\nbc\n\nd")
+  let s = @prompt.InputStream("a\nbc\n\nd")
   assert_eq(s.readline(), "a\n")
   assert_eq(s.readline(), "bc\n")
   assert_eq(s.readline(), "\n")

@@ -6,8 +6,8 @@ fn render_to_string(
   obj : &@rich.Renderable,
   width~ : Int32 = 60,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width~,
     color_system=Some("truecolor"),
@@ -26,7 +26,7 @@ test "color rich" {
   assert_eq(
     as_text,
     @rich.Text::new(text="<color 'red' (standard)⬤ >", spans=[
-      @rich.Span::new(23, 24, @rich.Style::new(color=red)),
+      @rich.Span(23, 24, @rich.Style::new(color=red)),
     ]),
   )
   inspect(as_text.markup(), content="<color 'red' (standard)[red]⬤[/red] >")
@@ -56,7 +56,7 @@ test "palette rich_cast" {
 
 ///|
 test "palette renderable (oracle)" {
-  let palette = @color.Palette::new([(255, 0, 0), (0, 128, 255)])
+  let palette = @color.Palette([(255, 0, 0), (0, 128, 255)])
   assert_eq(
     render_to_string(palette),
     "\u{1b}[3m                  Palette                   \u{1b}[0m\n┏━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┓\n┃\u{1b}[1m \u{1b}[0m\u{1b}[1mindex\u{1b}[0m\u{1b}[1m \u{1b}[0m┃\u{1b}[1m \u{1b}[0m\u{1b}[1mRGB          \u{1b}[0m\u{1b}[1m \u{1b}[0m┃\u{1b}[1m \u{1b}[0m\u{1b}[1mColor           \u{1b}[0m\u{1b}[1m \u{1b}[0m┃\n┡━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━┩\n│ \u{1b}[1;36m0\u{1b}[0m     │ \u{1b}[1m(\u{1b}[0m\u{1b}[1;36m255\u{1b}[0m, \u{1b}[1;36m0\u{1b}[0m, \u{1b}[1;36m0\u{1b}[0m\u{1b}[1m)\u{1b}[0m   │ \u{1b}[48;2;255;0;0m                \u{1b}[0m │\n│ \u{1b}[1;36m1\u{1b}[0m     │ \u{1b}[1m(\u{1b}[0m\u{1b}[1;36m0\u{1b}[0m, \u{1b}[1;36m128\u{1b}[0m, \u{1b}[1;36m255\u{1b}[0m\u{1b}[1m)\u{1b}[0m │ \u{1b}[48;2;0;128;255m                \u{1b}[0m │\n└───────┴───────────────┴──────────────────┘\n\u{1b}[2;3m                                    2 colors\u{1b}[0m\n",

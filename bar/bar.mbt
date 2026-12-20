@@ -47,7 +47,7 @@ pub(all) struct Bar {
 
 ///|
 /// Create a bar. `color` and `bgcolor` default to `"default"`.
-pub fn Bar::new(
+pub fn Bar::Bar(
   size : Double,
   begin : Double,
   end : Double,
@@ -97,7 +97,7 @@ pub impl @rich.Renderable for Bar with fn rich_console(self, _console, options) 
   )
   if self.begin >= self.end {
     return [
-      Seg(@rich.Segment::new(" ".repeat(width), style=self.style)),
+      Seg(@rich.Segment(" ".repeat(width), style=self.style)),
       Seg(@rich.Segment::line()),
     ]
   }
@@ -127,7 +127,7 @@ pub impl @rich.Renderable for Bar with fn rich_console(self, _console, options) 
     body[prefix.length():].to_owned()
   }
   [
-    Seg(@rich.Segment::new(prefix + body_rest + suffix, style=self.style)),
+    Seg(@rich.Segment(prefix + body_rest + suffix, style=self.style)),
     Seg(@rich.Segment::line()),
   ]
 }
@@ -135,7 +135,7 @@ pub impl @rich.Renderable for Bar with fn rich_console(self, _console, options) 
 ///|
 pub impl @rich.Renderable for Bar with fn rich_measure(self, _console, options) {
   match self.width {
-    Some(w) => Some(@rich.Measurement::new(w, w))
-    None => Some(@rich.Measurement::new(4, options.max_width))
+    Some(w) => Some(@rich.Measurement(w, w))
+    None => Some(@rich.Measurement(4, options.max_width))
   }
 }

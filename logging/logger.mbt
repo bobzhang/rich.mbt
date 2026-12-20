@@ -14,7 +14,7 @@ pub(all) struct Logger {
 
 ///|
 /// Create a logger. `get_time` defaults to the wall clock.
-pub fn Logger::new(
+pub fn Logger::Logger(
   name~ : String = "root",
   level~ : Int32 = NOTSET,
   handlers~ : Array[RichHandler] = [],
@@ -86,7 +86,7 @@ pub fn Logger::log(
     return
   }
   let (pathname, lineno) = parse_source_loc(loc)
-  let record = LogRecord::new(
+  let record = LogRecord(
     name=self.name,
     level,
     msg,

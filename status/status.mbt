@@ -3,7 +3,7 @@
 ///|
 /// Displays a status indicator with a 'spinner' animation.
 ///
-/// Upstream `console.status(...)` is `Status::new(..., console=console)`.
+/// Upstream `console.status(...)` is `Status(..., console=console)`.
 pub(all) struct Status {
   /// The status renderable (str or Text typically).
   mut status : &@rich.Renderable
@@ -24,7 +24,7 @@ pub(all) struct Status {
 /// * `spinner_style`: style of the spinner.
 /// * `speed`: speed factor for the spinner animation.
 /// * `refresh_per_second`: number of refreshes per second.
-pub fn Status::new(
+pub fn Status::Status(
   status : &@rich.Renderable,
   console? : @rich.Console,
   spinner~ : String = "dots",
@@ -33,13 +33,13 @@ pub fn Status::new(
   refresh_per_second~ : Double = 12.5,
 ) -> Status raise @rich.RichError {
   let spinner_style = spinner_style.into_style_type()
-  let spinner = @spinner.Spinner::new(
+  let spinner = @spinner.Spinner(
     spinner,
     text=status,
     style=spinner_style,
     speed~,
   )
-  let live = @live.Live::new(
+  let live = @live.Live(
     renderable=spinner,
     console?,
     refresh_per_second~,
@@ -87,7 +87,7 @@ pub fn Status::update(
     self.speed = s
   }
   if spinner is Some(name) {
-    self.spinner = @spinner.Spinner::new(
+    self.spinner = @spinner.Spinner(
       name,
       text=self.status,
       style=self.spinner_style,

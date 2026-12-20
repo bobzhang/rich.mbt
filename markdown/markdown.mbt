@@ -45,7 +45,7 @@ pub struct Markdown {
 ///   replaces `Markdown.elements["fence"]` / `["code_block"]`. A renderer
 ///   receives the code (right stripped), the lexer name from the info string
 ///   (`""` when there is none) and `code_theme`.
-pub fn Markdown::new(
+pub fn Markdown::Markdown(
   markup : String,
   code_theme~ : String = "monokai",
   justify? : @rich.JustifyMethod,
@@ -90,7 +90,7 @@ priv struct Context {
 }
 
 ///|
-fn Context::new(
+fn Context::Context(
   console : @rich.Console,
   options : @rich.ConsoleOptions,
   style : @rich.Style,
@@ -98,13 +98,13 @@ fn Context::new(
   inline_code_theme : String,
 ) -> Context raise {
   let syntax = match inline_code_lexer {
-    Some(lexer) => Some(@syntax.Syntax::new("", lexer, theme=inline_code_theme))
+    Some(lexer) => Some(@syntax.Syntax("", lexer, theme=inline_code_theme))
     None => None
   }
   {
     console,
     options,
-    style_stack: @rich.StyleStack::new(style),
+    style_stack: @rich.StyleStack(style),
     stack: [],
     syntax,
     depth: 0,
@@ -183,7 +183,7 @@ pub impl @rich.Renderable for Markdown with fn rich_console(
 ) {
   let style = console.get_style(self.style, default=Def("none"))
   let options = options.update(height=None)
-  let context = Context::new(
+  let context = Context(
     console,
     options,
     style,

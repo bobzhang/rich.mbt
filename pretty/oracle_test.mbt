@@ -989,7 +989,7 @@ test "oracle wide_chars" {
 
 ///|
 test "oracle option justify center" {
-  let pretty = @pretty.Pretty::new([1, 2, 3], justify=Center)
+  let pretty = @pretty.Pretty([1, 2, 3], justify=Center)
   assert_eq(
     render_renderable(pretty, width=30),
     "          \u{1b}[1m[\u{1b}[0m\u{1b}[1;36m1\u{1b}[0m, \u{1b}[1;36m2\u{1b}[0m, \u{1b}[1;36m3\u{1b}[0m\u{1b}[1m]\u{1b}[0m           \n",
@@ -998,11 +998,7 @@ test "oracle option justify center" {
 
 ///|
 test "oracle option justify right" {
-  let pretty = @pretty.Pretty::new(
-    { "a": [1, 2] },
-    justify=Right,
-    expand_all=true,
-  )
+  let pretty = @pretty.Pretty({ "a": [1, 2] }, justify=Right, expand_all=true)
   assert_eq(
     render_renderable(pretty, width=30),
     "                             \u{1b}[1m{\u{1b}[0m\n                        \u{1b}[32m'a'\u{1b}[0m: \u{1b}[1m[\u{1b}[0m\n                            \u{1b}[1;36m1\u{1b}[0m,\n                             \u{1b}[1;36m2\u{1b}[0m\n                             \u{1b}[1m]\u{1b}[0m\n                             \u{1b}[1m}\u{1b}[0m\n",
@@ -1011,7 +1007,7 @@ test "oracle option justify right" {
 
 ///|
 test "oracle option margin" {
-  let pretty = @pretty.Pretty::new(["alpha", "beta", "gamma"], margin=20)
+  let pretty = @pretty.Pretty(["alpha", "beta", "gamma"], margin=20)
   assert_eq(
     render_renderable(pretty, width=40),
     "\u{1b}[1m[\u{1b}[0m\n    \u{1b}[32m'alpha'\u{1b}[0m,\n    \u{1b}[32m'beta'\u{1b}[0m,\n    \u{1b}[32m'gamma'\u{1b}[0m\n\u{1b}[1m]\u{1b}[0m\n",
@@ -1020,7 +1016,7 @@ test "oracle option margin" {
 
 ///|
 test "oracle option overflow ellipsis" {
-  let pretty = @pretty.Pretty::new(["x".repeat(40)], overflow=Ellipsis)
+  let pretty = @pretty.Pretty(["x".repeat(40)], overflow=Ellipsis)
   assert_eq(
     render_renderable(pretty, width=20),
     "\u{1b}[1m[\u{1b}[0m\n    \u{1b}[32m'xxxxxxxxxxxxxx…\u{1b}[0m\n\u{1b}[1m]\u{1b}[0m\n",
@@ -1029,7 +1025,7 @@ test "oracle option overflow ellipsis" {
 
 ///|
 test "oracle option no_wrap crop" {
-  let pretty = @pretty.Pretty::new(
+  let pretty = @pretty.Pretty(
     ["x".repeat(40)],
     no_wrap=Some(true),
     overflow=Crop,
@@ -1042,11 +1038,7 @@ test "oracle option no_wrap crop" {
 
 ///|
 test "oracle option indent_size 2" {
-  let pretty = @pretty.Pretty::new(
-    nested_value(),
-    indent_size=2,
-    indent_guides=true,
-  )
+  let pretty = @pretty.Pretty(nested_value(), indent_size=2, indent_guides=true)
   assert_eq(
     render_renderable(pretty, width=12),
     "\u{1b}[1m{\u{1b}[0m\n\u{1b}[2;32m│ \u{1b}[0m\u{1b}[32m'a'\u{1b}[0m: \u{1b}[1m{\u{1b}[0m\n\u{1b}[2;32m│ │ \u{1b}[0m\u{1b}[32m'b'\u{1b}[0m: \u{1b}[1m[\u{1b}[0m\n\u{1b}[2;32m│ │ │ \u{1b}[0m\u{1b}[1;36m1\u{1b}[0m,\n\u{1b}[2;32m│ │ │ \u{1b}[0m\u{1b}[1;36m2\u{1b}[0m\n\u{1b}[2;32m│ │ \u{1b}[0m\u{1b}[1m]\u{1b}[0m\n\u{1b}[2;32m│ \u{1b}[0m\u{1b}[1m}\u{1b}[0m\n\u{1b}[1m}\u{1b}[0m\n",
@@ -1055,7 +1047,7 @@ test "oracle option indent_size 2" {
 
 ///|
 test "oracle option insert_line" {
-  let pretty = @pretty.Pretty::new([1, 2], insert_line=true)
+  let pretty = @pretty.Pretty([1, 2], insert_line=true)
   assert_eq(
     render_renderable(pretty, width=4),
     "\n\u{1b}[1m[\u{1b}[0m\n    \n\u{1b}[1;36m1\u{1b}[0m,\n    \n\u{1b}[1;36m2\u{1b}[0m\n\u{1b}[1m]\u{1b}[0m\n",
@@ -1064,7 +1056,7 @@ test "oracle option insert_line" {
 
 ///|
 test "oracle option max_length string" {
-  let pretty = @pretty.Pretty::new(
+  let pretty = @pretty.Pretty(
     ["Hello".repeat(20), "x"],
     max_string=8,
     max_length=1,

@@ -7,8 +7,8 @@ fn term_console(
   width : Int32,
   color_system~ : String? = Some("truecolor"),
 ) -> (@rich.Console, @rich.StringIO) raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width~,
     color_system~,
@@ -50,15 +50,15 @@ fn fake_traceback() -> &@rich.Renderable {
 ///|
 test "exception" {
   let (console, file) = term_console(140, color_system=None)
-  let handler_with_tracebacks = @logging.RichHandler::new(
+  let handler_with_tracebacks = @logging.RichHandler(
     console~,
     enable_link_path=false,
     rich_tracebacks=true,
   )
   handler_with_tracebacks.set_formatter(
-    Some(@logging.Formatter::new(fmt="FORMATTER %(message)s %(asctime)s")),
+    Some(@logging.Formatter(fmt="FORMATTER %(message)s %(asctime)s")),
   )
-  let log = @logging.Logger::new(name="rich", handlers=[handler_with_tracebacks])
+  let log = @logging.Logger(name="rich", handlers=[handler_with_tracebacks])
   log.error("foo")
   log.exception(
     "message",
@@ -77,13 +77,13 @@ test "exception" {
 ///|
 test "exception_with_extra_lines" {
   let (console, file) = term_console(140, color_system=None)
-  let handler_extra_lines = @logging.RichHandler::new(
+  let handler_extra_lines = @logging.RichHandler(
     console~,
     enable_link_path=false,
     markup=true,
     rich_tracebacks=true,
   )
-  let log = @logging.Logger::new(name="rich", handlers=[handler_extra_lines])
+  let log = @logging.Logger(name="rich", handlers=[handler_extra_lines])
   log.exception("message", traceback=fake_traceback())
   let render = file.getvalue()
   assert_true(render.contains("ZeroDivisionError"))
@@ -94,8 +94,8 @@ test "exception_with_extra_lines" {
 ///|
 test "exception without rich tracebacks uses the formatted text" {
   let (console, file) = term_console(140, color_system=None)
-  let handler = @logging.RichHandler::new(console~, enable_link_path=false)
-  let log = @logging.Logger::new(name="rich", handlers=[handler])
+  let handler = @logging.RichHandler(console~, enable_link_path=false)
+  let log = @logging.Logger(name="rich", handlers=[handler])
   log.exception(
     "message",
     exc_text="Traceback (most recent call last):\nZeroDivisionError: division by zero",
@@ -109,29 +109,29 @@ test "exception without rich tracebacks uses the formatted text" {
 ///|
 test "markup_and_highlight" {
   let (console, file) = term_console(140)
-  let handler = @logging.RichHandler::new(console~)
+  let handler = @logging.RichHandler(console~)
   // Check defaults are as expected
   assert_false(handler.markup)
   handler.set_formatter(
-    Some(@logging.Formatter::new(fmt="FORMATTER %(message)s %(asctime)s")),
+    Some(@logging.Formatter(fmt="FORMATTER %(message)s %(asctime)s")),
   )
-  let log = @logging.Logger::new(name="rich", handlers=[handler])
+  let log = @logging.Logger(name="rich", handlers=[handler])
   let log_message = "foo 3.141 127.0.0.1 [red]alert[/red]"
   log.error(log_message)
   let render_fancy = file.getvalue()
   assert_true(render_fancy.contains("FORMATTER"))
   assert_false(render_fancy.contains(log_message))
   assert_true(render_fancy.contains("red"))
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   handler.console.set_file(file)
   log.error(log_message, markup=true)
   let render_markup = file.getvalue()
   assert_true(render_markup.contains("FORMATTER"))
   assert_false(render_markup.contains(log_message))
   assert_false(render_markup.contains("red"))
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   handler.console.set_file(file)
-  log.error(log_message, highlighter=@rich.NullHighlighter::new())
+  log.error(log_message, highlighter=@rich.NullHighlighter())
   let render_plain = file.getvalue()
   assert_true(render_plain.contains("FORMATTER"))
   assert_true(render_plain.contains(log_message))
@@ -140,13 +140,13 @@ test "markup_and_highlight" {
 ///|
 test "logger levels and source location" {
   let (console, file) = term_console(80, color_system=None)
-  let handler = @logging.RichHandler::new(
+  let handler = @logging.RichHandler(
     level=@logging.INFO,
     console~,
     show_time=false,
     enable_link_path=false,
   )
-  let log = @logging.Logger::new(name="app", handlers=[handler])
+  let log = @logging.Logger(name="app", handlers=[handler])
   log.debug("hidden by the handler")
   log.info("shown")
   log.level = @logging.ERROR
@@ -163,7 +163,7 @@ test "logger levels and source location" {
 
 ///|
 test "formatter" {
-  let record = @logging.LogRecord::new(
+  let record = @logging.LogRecord(
     name="db",
     @logging.WARNING,
     "disk full",
@@ -174,7 +174,7 @@ test "formatter" {
     exc_text="Traceback\nOSError",
     extra={ "user": "bob" },
   )
-  let f = @logging.Formatter::new(
+  let f = @logging.Formatter(
     fmt="%(levelname)-8s|%(name)s|%(filename)s:%(lineno)03d|%(module)s.%(funcName)s|%(user)s|%(msecs)d|%(created).1f|%(message)r",
     datefmt="%Y",
   )

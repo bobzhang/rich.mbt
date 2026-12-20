@@ -22,7 +22,7 @@ impl @rich.Renderable for LayoutPretty with fn rich_console(
     no_wrap=@rich.pick_bool([Some(false), options.no_wrap]),
     style="pretty",
   )
-  let highlighter : &@rich.Highlighter = @rich.ReprHighlighter::new()
+  let highlighter : &@rich.Highlighter = @rich.ReprHighlighter()
   highlighter.highlight(pretty_text)
   [Child(pretty_text)]
 }
@@ -38,7 +38,7 @@ impl @rich.Renderable for LayoutPretty with fn rich_measure(
   for line in pretty_str.split("\n") {
     text_width = @cmp.maximum(text_width, @cells.cell_len(line.to_owned()))
   }
-  Some(@rich.Measurement::new(text_width, text_width))
+  Some(@rich.Measurement(text_width, text_width))
 }
 
 ///|
@@ -61,10 +61,10 @@ impl @rich.Renderable for Placeholder with fn rich_console(
     Some(name) if name != "" => "\{@rich.py_repr(name)} (\{width} x \{height})"
     _ => "(\{width} x \{height})"
   }
-  let highlighter : &@rich.Highlighter = @rich.ReprHighlighter::new()
+  let highlighter : &@rich.Highlighter = @rich.ReprHighlighter()
   [
     Child(
-      @panel.Panel::new(
+      @panel.Panel(
         @rich.Align::center(LayoutPretty::{ layout, }, vertical=Middle),
         style=self.style,
         title=highlighter.apply(title),

@@ -4,8 +4,8 @@
 ///|
 test "oracle status render" {
   let t = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let c = @rich.Console::new(
+  let file = @rich.StringIO()
+  let c = @rich.Console(
     file~,
     width=40,
     color_system=Some("truecolor"),
@@ -14,7 +14,7 @@ test "oracle status render" {
     get_time=() => t.val,
     environ={},
   )
-  let status = @status.Status::new("[bold]Working", console=c, spinner="arc")
+  let status = @status.Status("[bold]Working", console=c, spinner="arc")
   for i in 0..<4 {
     c.print(status)
     t.val += 0.1

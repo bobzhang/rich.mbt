@@ -17,8 +17,8 @@ fn segment_ops(
 ) -> (String, String, String) raise {
   let segments = segs.map(s => {
     match s.1 {
-      Some(style) => @rich.Segment::new(s.0, style=@rich.Style::parse(style))
-      None => @rich.Segment::new(s.0)
+      Some(style) => @rich.Segment(s.0, style=@rich.Style::parse(style))
+      None => @rich.Segment(s.0)
     }
   })
   let divided = @rich.Segment::divide(segments, cuts)

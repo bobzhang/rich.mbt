@@ -208,7 +208,7 @@ fn write_error(
       let text = @rich.Text::new(text=message)
       text.stylize("bold red")
       let detail = @rich.Text::new(text=error)
-      @rich.Highlighter::highlight(@rich.ReprHighlighter::new(), detail) catch {
+      @rich.Highlighter::highlight(@rich.ReprHighlighter(), detail) catch {
         _ => ()
       }
       text.append_text(@rich.Text::new(text=": ")).append_text(detail)
@@ -225,7 +225,7 @@ fn make_error_console(
   file : @rich.StringIO,
   environ : Map[String, String]?,
 ) -> @rich.Console {
-  @rich.Console::new(stderr=true, file~, legacy_windows=false, environ?) catch {
+  @rich.Console(stderr=true, file~, legacy_windows=false, environ?) catch {
     _ => abort("console")
   }
 }
@@ -240,7 +240,7 @@ pub fn error_text(
   environ? : Map[String, String],
   isatty~ : Bool = false,
 ) -> String {
-  let file = @rich.StringIO::new(isatty~)
+  let file = @rich.StringIO(isatty~)
   write_error(make_error_console(file, environ), message, error)
   file.getvalue()
 }
@@ -257,8 +257,8 @@ pub fn execute(
   stdout_isatty~ : Bool = false,
   stderr_isatty~ : Bool = false,
 ) -> Output {
-  let out = @rich.StringIO::new(isatty=stdout_isatty)
-  let err = @rich.StringIO::new(isatty=stderr_isatty)
+  let out = @rich.StringIO(isatty=stdout_isatty)
+  let err = @rich.StringIO(isatty=stderr_isatty)
   fn output(code : Int32, exports : Array[Export], pager : String?) {
     {
       stdout: out.getvalue(),
@@ -427,7 +427,7 @@ impl @rich.Renderable for ForceWidth with fn rich_measure(
   _console,
   _options,
 ) {
-  Some(@rich.Measurement::new(self.width, self.width))
+  Some(@rich.Measurement(self.width, self.width))
 }
 
 ///|
@@ -491,8 +491,8 @@ fn code_block(
   theme : String,
 ) -> &@rich.Renderable raise {
   let lexer_name = if lexer_name == "" { "default" } else { lexer_name }
-  let syntax = @syntax.Syntax::new(code, lexer_name, theme~, word_wrap=true)
-  @rich.Padding::new(syntax, pad=[0, 4])
+  let syntax = @syntax.Syntax(code, lexer_name, theme~, word_wrap=true)
+  @rich.Padding(syntax, pad=[0, 4])
 }
 
 ///|
@@ -504,7 +504,7 @@ fn make_markdown(
   theme : String,
   hyperlinks : Bool,
 ) -> @markdown.Markdown {
-  @markdown.Markdown::new(markup, code_theme=theme, hyperlinks~, code_renderers={
+  @markdown.Markdown(markup, code_theme=theme, hyperlinks~, code_renderers={
     "code_block": code_block,
   })
 }
@@ -523,7 +523,7 @@ fn Context::main(
     }
     return 0
   }
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file=self.out,
     emoji=opts.emoji,
     record=opts.export_html != "" || opts.export_svg != "",
@@ -598,7 +598,7 @@ fn Context::main(
           Right => Right
           _ => Center
         }
-        renderable = @rich.Rule::new(
+        renderable = @rich.Rule(
           title=resource,
           style=rule_style,
           characters=if opts.rule_char == "" { "─" } else { opts.rule_char },
@@ -610,7 +610,7 @@ fn Context::main(
     }
     Json => {
       let (data, _) = self.read_resource(resource, opts.lexer, input)
-      renderable = @rich.JSON::new(data) catch {
+      renderable = @rich.JSON(data) catch {
         e => self.on_error("unable to read json", error=json_error(e, data))
       }
     }
@@ -659,7 +659,7 @@ fn Context::main(
     }
   }
   if print_padding.length() > 0 {
-    renderable = @rich.Padding::new(renderable, pad=print_padding, expand~) catch {
+    renderable = @rich.Padding(renderable, pad=print_padding, expand~) catch {
       e => self.on_error("unable to pad", error=Show::to_string(e))
     }
   }
@@ -686,7 +686,7 @@ fn Context::main(
     } else {
       None
     }
-    renderable = @panel.Panel::new(
+    renderable = @panel.Panel(
       renderable,
       box_~,
       expand~,
@@ -699,7 +699,7 @@ fn Context::main(
     let text_style = @rich.Style::parse(opts.style) catch {
       e => self.on_error("unable to parse style", error=Show::to_string(e))
     }
-    renderable = @rich.Styled::new(renderable, text_style)
+    renderable = @rich.Styled(renderable, text_style)
   }
   if opts.width > 0 && !opts.pager {
     renderable = ForceWidth::{ renderable, width: opts.width, }
@@ -721,7 +721,7 @@ fn Context::main(
       _ => None
     }
     if align is Some(align) {
-      renderable = @rich.Align::new(renderable, align)
+      renderable = @rich.Align(renderable, align)
     }
     let width = if opts.width < 0 { console.width() } else { opts.width }
     let render_options = console.options().update(width=width - 1)
@@ -787,7 +787,7 @@ fn Context::make_syntax(
 ) -> &@rich.Renderable raise Exit {
   let opts = self.options
   let line_range = self.line_range(count_lines(code))
-  @syntax.Syntax::new(
+  @syntax.Syntax(
     code,
     lexer.unwrap_or(""),
     theme=opts.theme,

@@ -20,12 +20,7 @@ test "py_format specs" {
 
 ///|
 test "export_html code_format with format spec" {
-  let console = @rich.Console::new(
-    record=true,
-    width=100,
-    file=@rich.NullFile::new(),
-    environ={},
-  )
+  let console = @rich.Console(record=true, width=100, file=@rich.NullFile(), environ={})
   console.print("foo")
   assert_eq(
     console.export_html(code_format="[{code:>6}]{foreground}"),

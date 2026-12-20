@@ -43,7 +43,7 @@ pub(all) struct RichHandler {
 ///   `log_time_formatter` formats the time (seconds since the epoch)
 ///   instead (upstream accepts a callable as `log_time_format`).
 /// * `keywords`: words to highlight instead of `default_keywords`.
-pub fn RichHandler::new(
+pub fn RichHandler::RichHandler(
   level~ : Int32 = NOTSET,
   console? : @rich.Console,
   show_time~ : Bool = true,
@@ -65,13 +65,13 @@ pub fn RichHandler::new(
   }
   let highlighter : &@rich.Highlighter = match highlighter {
     Some(h) => h
-    None => @rich.ReprHighlighter::new()
+    None => @rich.ReprHighlighter()
   }
   {
     level,
     console,
     highlighter,
-    log_render: @rich.LogRender::new(
+    log_render: @rich.LogRender(
       show_time~,
       show_level~,
       show_path~,
@@ -117,14 +117,14 @@ pub fn RichHandler::get_level_text(
 
 ///|
 /// Format the record with the handler's formatter, or with
-/// `Formatter::new()` when it has none (upstream `Handler.format`).
+/// `Formatter()` when it has none (upstream `Handler.format`).
 pub fn RichHandler::format(
   self : RichHandler,
   record : LogRecord,
 ) -> String raise @rich.RichError {
   match self.formatter {
     Some(f) => f.format(record)
-    None => Formatter::new().format(record)
+    None => Formatter().format(record)
   }
 }
 

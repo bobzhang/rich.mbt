@@ -26,7 +26,7 @@ pub fn FloatPrompt::ask(&@rich.IntoText, console? : @rich.Console, password? : B
 pub fn FloatPrompt::new(&@rich.IntoText, console? : @rich.Console, password? : Bool, choices? : Array[String], case_sensitive? : Bool, show_default? : Bool, show_choices? : Bool, get_input? : (@rich.Console, @rich.Text, Bool, InputStream?) -> String raise) -> PromptBase[Double] raise
 
 type InputStream
-pub fn InputStream::new(String) -> Self
+pub fn InputStream::InputStream(String) -> Self
 pub fn InputStream::readline(Self) -> String
 
 pub(all) struct IntPrompt {
@@ -57,11 +57,11 @@ pub(all) struct PromptBase[T] {
   mut pre_prompt_fn : ((PromptBase[T]) -> Unit raise)?
   mut get_input : (@rich.Console, @rich.Text, Bool, InputStream?) -> String raise
 }
+pub fn[T] PromptBase::PromptBase(&@rich.IntoText, console? : @rich.Console, password? : Bool, choices? : Array[String], case_sensitive? : Bool, show_default? : Bool, show_choices? : Bool, response_type~ : (String) -> T?, to_str~ : (T) -> String, validate_error_message? : String, illegal_choice_message? : String, prompt_suffix? : String, render_default? : (Self[T], T) -> @rich.Text, process_response? : (Self[T], String) -> T raise InvalidResponse, pre_prompt? : (Self[T]) -> Unit raise, get_input? : (@rich.Console, @rich.Text, Bool, InputStream?) -> String raise) -> Self[T] raise
 pub fn[T] PromptBase::call(Self[T], default? : T, stream? : InputStream) -> T raise
 pub fn[T] PromptBase::check_choice(Self[T], String) -> Bool
 pub fn[T] PromptBase::convert_response(Self[T], String) -> T raise InvalidResponse
 pub fn[T] PromptBase::make_prompt(Self[T], default? : T) -> @rich.Text
-pub fn[T] PromptBase::new(&@rich.IntoText, console? : @rich.Console, password? : Bool, choices? : Array[String], case_sensitive? : Bool, show_default? : Bool, show_choices? : Bool, response_type~ : (String) -> T?, to_str~ : (T) -> String, validate_error_message? : String, illegal_choice_message? : String, prompt_suffix? : String, render_default? : (Self[T], T) -> @rich.Text, process_response? : (Self[T], String) -> T raise InvalidResponse, pre_prompt? : (Self[T]) -> Unit raise, get_input? : (@rich.Console, @rich.Text, Bool, InputStream?) -> String raise) -> Self[T] raise
 pub fn[T] PromptBase::on_validate_error(Self[T], String, InvalidResponse) -> Unit raise
 pub fn[T] PromptBase::pre_prompt(Self[T]) -> Unit raise
 pub fn[T] PromptBase::process_response(Self[T], String) -> T raise InvalidResponse

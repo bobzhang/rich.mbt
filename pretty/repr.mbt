@@ -61,7 +61,7 @@ pub fn[T : PrettyRepr + Eq] kwarg_default(
 ///
 /// ```mbt check
 /// test {
-///   let ctx = @pretty.PrettyContext::new()
+///   let ctx = @pretty.PrettyContext()
 ///   let node = ctx.rich_repr("Point", [
 ///     @pretty.arg(1),
 ///     @pretty.arg(2),
@@ -82,14 +82,14 @@ pub fn PrettyContext::rich_repr(
     if args.length() > 0 {
       if self.reached_max_depth() {
         if angular {
-          Node::new(value_repr="<\{class_name}...>")
+          Node(value_repr="<\{class_name}...>")
         } else {
-          Node::new(value_repr="\{class_name}(...)")
+          Node(value_repr="\{class_name}(...)")
         }
       } else {
         let children = []
         let node = if angular {
-          Node::new(
+          Node(
             open_brace="<\{class_name} ",
             close_brace=">",
             children~,
@@ -97,7 +97,7 @@ pub fn PrettyContext::rich_repr(
             separator=" ",
           )
         } else {
-          Node::new(
+          Node(
             open_brace="\{class_name}(",
             close_brace=")",
             children~,
@@ -125,7 +125,7 @@ pub fn PrettyContext::rich_repr(
         node
       }
     } else {
-      Node::new(
+      Node(
         value_repr=if angular { "<\{class_name}>" } else { "\{class_name}()" },
         children=[],
         last=self.root,
@@ -145,7 +145,7 @@ pub fn PrettyContext::dataclass(
 ) -> Node {
   self.guard_opt(id, () => {
     if self.reached_max_depth() {
-      Node::new(value_repr="\{class_name}(...)")
+      Node(value_repr="\{class_name}(...)")
     } else {
       let children = []
       for i, field in fields {
@@ -156,7 +156,7 @@ pub fn PrettyContext::dataclass(
         child_node.key_separator = "="
         children.push(child_node)
       }
-      Node::new(
+      Node(
         open_brace="\{class_name}(",
         close_brace=")",
         children~,
@@ -178,7 +178,7 @@ pub fn PrettyContext::namedtuple(
 ) -> Node {
   let node = self.guard_opt(id, () => {
     if self.reached_max_depth() {
-      Node::new(value_repr="\{class_name}(...)")
+      Node(value_repr="\{class_name}(...)")
     } else {
       let children = []
       for i, field in fields {
@@ -189,7 +189,7 @@ pub fn PrettyContext::namedtuple(
         child_node.key_separator = "="
         children.push(child_node)
       }
-      Node::new(
+      Node(
         open_brace="\{class_name}(",
         close_brace=")",
         children~,

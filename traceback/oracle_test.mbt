@@ -166,8 +166,8 @@ fn oracle_console(
   width~ : Int32,
   color_system~ : String?,
 ) -> (@rich.Console, @rich.StringIO) raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width~,
     color_system~,
@@ -186,7 +186,7 @@ test "oracle 0: zero_division {} {} {'width': 100, 'color_system': 'truecolor'}"
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -250,7 +250,7 @@ test "oracle 1: no_message {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -284,7 +284,7 @@ test "oracle 2: nested {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:38 in nested                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -363,7 +363,7 @@ test "oracle 3: caused {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:45 in caused                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -442,7 +442,7 @@ test "oracle 4: recursion {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -746,7 +746,7 @@ test "oracle 5: syntax_error {} {} {'width': 100, 'color_system': 'truecolor'}" 
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -784,7 +784,7 @@ test "oracle 6: file_syntax_error {} {} {'width': 100, 'color_system': 'truecolo
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -822,7 +822,7 @@ test "oracle 7: string_code {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -857,7 +857,7 @@ test "oracle 8: not_a_file {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -893,7 +893,7 @@ test "oracle 9: with_notes {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -929,7 +929,7 @@ test "oracle 10: group {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -993,7 +993,7 @@ test "oracle 11: multiline {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -1037,7 +1037,7 @@ test "oracle 12: long_line {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -1071,7 +1071,7 @@ test "oracle 13: asian {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -1105,7 +1105,7 @@ test "oracle 14: key_error {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -1139,7 +1139,7 @@ test "oracle 15: via_helpers {} {} {'width': 100, 'color_system': 'truecolor'}" 
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -1192,7 +1192,7 @@ test "oracle 16: dunder_locals {} {} {'width': 100, 'color_system': 'truecolor'}
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -1236,7 +1236,7 @@ test "oracle 17: tabs {} {} {'width': 100, 'color_system': 'truecolor'}" {
     width=100,
     color_system=Some("truecolor"),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                                                  \u{1b}[31m│\u{1b}[0m\n" +
@@ -1269,11 +1269,7 @@ test "oracle 18: zero_division {'show_locals': True} {'show_locals': True} {'wid
     color_system=Some("truecolor"),
   )
   console.print(
-    @traceback.Traceback::new(
-      trace,
-      source_reader=read_source,
-      show_locals=true,
-    ),
+    @traceback.Traceback(trace, source_reader=read_source, show_locals=true),
   )
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
@@ -1355,7 +1351,7 @@ test "oracle 19: zero_division {'show_locals': True} {'show_locals': True, 'code
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=140, color_system=Some("256"))
   console.print(
-    @traceback.Traceback::new(
+    @traceback.Traceback(
       trace,
       source_reader=read_source,
       show_locals=true,
@@ -1428,7 +1424,7 @@ test "oracle 20: dunder_locals {'show_locals': True, 'locals_hide_dunder': False
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=100, color_system=Some("standard"))
   console.print(
-    @traceback.Traceback::new(
+    @traceback.Traceback(
       trace,
       source_reader=read_source,
       show_locals=true,
@@ -1501,7 +1497,7 @@ test "oracle 21: dunder_locals {'show_locals': True, 'locals_hide_sunder': True}
     color_system=Some("truecolor"),
   )
   console.print(
-    @traceback.Traceback::new(
+    @traceback.Traceback(
       trace,
       source_reader=read_source,
       show_locals=true,
@@ -1563,7 +1559,7 @@ test "oracle 22: recursion {} {'max_frames': 6} {'width': 100, 'color_system': '
     color_system=Some("truecolor"),
   )
   console.print(
-    @traceback.Traceback::new(trace, source_reader=read_source, max_frames=6),
+    @traceback.Traceback(trace, source_reader=read_source, max_frames=6),
   )
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                                     \u{1b}[31m│\u{1b}[0m\n" +
@@ -1638,7 +1634,7 @@ test "oracle 23: recursion {} {'max_frames': 0} {'width': 80, 'color_system': No
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=80, color_system=None)
   console.print(
-    @traceback.Traceback::new(trace, source_reader=read_source, max_frames=0),
+    @traceback.Traceback(trace, source_reader=read_source, max_frames=0),
   )
   let expected : String = "╭───────────────────── Traceback (most recent call last) ──────────────────────╮\n" +
     "│ /project/app.py:8 in capture                                                 │\n" +
@@ -1944,7 +1940,7 @@ test "oracle 24: nested {} {'theme': 'monokai'} {'width': 100, 'color_system': '
     color_system=Some("truecolor"),
   )
   console.print(
-    @traceback.Traceback::new(trace, source_reader=read_source, theme="monokai"),
+    @traceback.Traceback(trace, source_reader=read_source, theme="monokai"),
   )
   let expected : String = "\u{1b}[31;48;2;39;40;34m╭─\u{1b}[0m\u{1b}[31;48;2;39;40;34m──────────────────────────────\u{1b}[0m\u{1b}[31;48;2;39;40;34m \u{1b}[0m\u{1b}[1;31;48;2;39;40;34mTraceback \u{1b}[0m\u{1b}[1;2;31;48;2;39;40;34m(most recent call last)\u{1b}[0m\u{1b}[31;48;2;39;40;34m \u{1b}[0m\u{1b}[31;48;2;39;40;34m───────────────────────────────\u{1b}[0m\u{1b}[31;48;2;39;40;34m─╮\u{1b}[0m\n" +
     "\u{1b}[31;48;2;39;40;34m│\u{1b}[0m\u{1b}[48;2;39;40;34m \u{1b}[0m\u{1b}[2;48;2;39;40;34m/project/\u{1b}[0m\u{1b}[1;48;2;39;40;34mapp.py\u{1b}[0m\u{1b}[48;2;39;40;34m:\u{1b}[0m\u{1b}[48;2;39;40;34m38\u{1b}[0m\u{1b}[48;2;39;40;34m in \u{1b}[0m\u{1b}[48;2;39;40;34mnested\u{1b}[0m\u{1b}[48;2;39;40;34m                                                                    \u{1b}[0m\u{1b}[48;2;39;40;34m \u{1b}[0m\u{1b}[31;48;2;39;40;34m│\u{1b}[0m\n" +
@@ -2022,7 +2018,7 @@ test "oracle 25: caused {} {'theme': 'ansi_light', 'extra_lines': 1} {'width': 8
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=80, color_system=Some("256"))
   console.print(
-    @traceback.Traceback::new(
+    @traceback.Traceback(
       trace,
       source_reader=read_source,
       theme="ansi_light",
@@ -2081,7 +2077,7 @@ test "oracle 26: long_line {} {'word_wrap': True, 'code_width': 40} {'width': 70
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=70, color_system=Some("truecolor"))
   console.print(
-    @traceback.Traceback::new(
+    @traceback.Traceback(
       trace,
       source_reader=read_source,
       word_wrap=true,
@@ -2121,7 +2117,7 @@ test "oracle 27: long_line {} {'code_width': None, 'width': None} {'width': 70, 
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=70, color_system=Some("standard"))
   console.print(
-    @traceback.Traceback::new(
+    @traceback.Traceback(
       trace,
       source_reader=read_source,
       code_width=None,
@@ -2162,7 +2158,7 @@ test "oracle 28: via_helpers {} {'suppress': ['/project/lib']} {'width': 100, 'c
     color_system=Some("truecolor"),
   )
   console.print(
-    @traceback.Traceback::new(trace, source_reader=read_source, suppress=[
+    @traceback.Traceback(trace, source_reader=read_source, suppress=[
       "/project/lib",
     ]),
   )
@@ -2201,7 +2197,7 @@ test "oracle 29: multiline {} {'extra_lines': 0, 'indent_guides': False} {'width
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=60, color_system=Some("truecolor"))
   console.print(
-    @traceback.Traceback::new(
+    @traceback.Traceback(
       trace,
       source_reader=read_source,
       extra_lines=0,
@@ -2231,7 +2227,7 @@ test "oracle 30: group {} {'theme': 'dracula'} {'width': 90, 'color_system': 'tr
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=90, color_system=Some("truecolor"))
   console.print(
-    @traceback.Traceback::new(trace, source_reader=read_source, theme="dracula"),
+    @traceback.Traceback(trace, source_reader=read_source, theme="dracula"),
   )
   let expected : String = "\u{1b}[31;48;2;40;42;54m╭─\u{1b}[0m\u{1b}[31;48;2;40;42;54m─────────────────────────\u{1b}[0m\u{1b}[31;48;2;40;42;54m \u{1b}[0m\u{1b}[1;31;48;2;40;42;54mTraceback \u{1b}[0m\u{1b}[1;2;31;48;2;40;42;54m(most recent call last)\u{1b}[0m\u{1b}[31;48;2;40;42;54m \u{1b}[0m\u{1b}[31;48;2;40;42;54m──────────────────────────\u{1b}[0m\u{1b}[31;48;2;40;42;54m─╮\u{1b}[0m\n" +
     "\u{1b}[31;48;2;40;42;54m│\u{1b}[0m\u{1b}[48;2;40;42;54m \u{1b}[0m\u{1b}[2;48;2;40;42;54m/project/\u{1b}[0m\u{1b}[1;48;2;40;42;54mapp.py\u{1b}[0m\u{1b}[48;2;40;42;54m:\u{1b}[0m\u{1b}[48;2;40;42;54m8\u{1b}[0m\u{1b}[48;2;40;42;54m in \u{1b}[0m\u{1b}[48;2;40;42;54mcapture\u{1b}[0m\u{1b}[48;2;40;42;54m                                                          \u{1b}[0m\u{1b}[48;2;40;42;54m \u{1b}[0m\u{1b}[31;48;2;40;42;54m│\u{1b}[0m\n" +
@@ -2294,7 +2290,7 @@ test "oracle 31: syntax_error {} {'width': 50} {'width': 100, 'color_system': 's
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=100, color_system=Some("standard"))
   console.print(
-    @traceback.Traceback::new(trace, source_reader=read_source, width=Some(50)),
+    @traceback.Traceback(trace, source_reader=read_source, width=Some(50)),
   )
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m─────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m──────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                   \u{1b}[31m│\u{1b}[0m\n" +
@@ -2331,7 +2327,7 @@ test "oracle 32: file_syntax_error {} {'theme': 'monokai'} {'width': 80, 'color_
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=80, color_system=Some("truecolor"))
   console.print(
-    @traceback.Traceback::new(trace, source_reader=read_source, theme="monokai"),
+    @traceback.Traceback(trace, source_reader=read_source, theme="monokai"),
   )
   let expected : String = "\u{1b}[31;48;2;39;40;34m╭─\u{1b}[0m\u{1b}[31;48;2;39;40;34m────────────────────\u{1b}[0m\u{1b}[31;48;2;39;40;34m \u{1b}[0m\u{1b}[1;31;48;2;39;40;34mTraceback \u{1b}[0m\u{1b}[1;2;31;48;2;39;40;34m(most recent call last)\u{1b}[0m\u{1b}[31;48;2;39;40;34m \u{1b}[0m\u{1b}[31;48;2;39;40;34m─────────────────────\u{1b}[0m\u{1b}[31;48;2;39;40;34m─╮\u{1b}[0m\n" +
     "\u{1b}[31;48;2;39;40;34m│\u{1b}[0m\u{1b}[48;2;39;40;34m \u{1b}[0m\u{1b}[2;48;2;39;40;34m/project/\u{1b}[0m\u{1b}[1;48;2;39;40;34mapp.py\u{1b}[0m\u{1b}[48;2;39;40;34m:\u{1b}[0m\u{1b}[48;2;39;40;34m8\u{1b}[0m\u{1b}[48;2;39;40;34m in \u{1b}[0m\u{1b}[48;2;39;40;34mcapture\u{1b}[0m\u{1b}[48;2;39;40;34m                                                \u{1b}[0m\u{1b}[48;2;39;40;34m \u{1b}[0m\u{1b}[31;48;2;39;40;34m│\u{1b}[0m\n" +
@@ -2368,7 +2364,7 @@ test "oracle 33: asian {} {'word_wrap': True} {'width': 60, 'color_system': 'tru
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=60, color_system=Some("truecolor"))
   console.print(
-    @traceback.Traceback::new(trace, source_reader=read_source, word_wrap=true),
+    @traceback.Traceback(trace, source_reader=read_source, word_wrap=true),
   )
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m──────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m───────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                             \u{1b}[31m│\u{1b}[0m\n" +
@@ -2401,11 +2397,7 @@ test "oracle 34: tabs {} {'theme': 'github-dark'} {'width': 100, 'color_system':
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=100, color_system=Some("256"))
   console.print(
-    @traceback.Traceback::new(
-      trace,
-      source_reader=read_source,
-      theme="github-dark",
-    ),
+    @traceback.Traceback(trace, source_reader=read_source, theme="github-dark"),
   )
   let expected : String = "\u{1b}[31;48;5;16m╭─\u{1b}[0m\u{1b}[31;48;5;16m──────────────────────────────\u{1b}[0m\u{1b}[31;48;5;16m \u{1b}[0m\u{1b}[1;31;48;5;16mTraceback \u{1b}[0m\u{1b}[1;2;31;48;5;16m(most recent call last)\u{1b}[0m\u{1b}[31;48;5;16m \u{1b}[0m\u{1b}[31;48;5;16m───────────────────────────────\u{1b}[0m\u{1b}[31;48;5;16m─╮\u{1b}[0m\n" +
     "\u{1b}[31;48;5;16m│\u{1b}[0m\u{1b}[48;5;16m \u{1b}[0m\u{1b}[2;48;5;16m/project/\u{1b}[0m\u{1b}[1;48;5;16mapp.py\u{1b}[0m\u{1b}[48;5;16m:\u{1b}[0m\u{1b}[48;5;16m8\u{1b}[0m\u{1b}[48;5;16m in \u{1b}[0m\u{1b}[48;5;16mcapture\u{1b}[0m\u{1b}[48;5;16m                                                                    \u{1b}[0m\u{1b}[48;5;16m \u{1b}[0m\u{1b}[31;48;5;16m│\u{1b}[0m\n" +
@@ -2435,7 +2427,7 @@ test "oracle 35: zero_division {} {} {'width': 40, 'color_system': 'truecolor'}"
   let data : String = "{\"stacks\": [{\"exc_type\": \"ZeroDivisionError\", \"exc_value\": \"division by zero\", \"syntax_error\": null, \"is_cause\": false, \"frames\": [{\"filename\": \"/project/app.py\", \"lineno\": 8, \"name\": \"capture\", \"line\": \"\", \"locals\": null, \"last_instruction\": [[10, 8], [10, 29]]}, {\"filename\": \"/project/app.py\", \"lineno\": 29, \"name\": \"zero_division\", \"line\": \"\", \"locals\": null, \"last_instruction\": [[29, 4], [29, 12]]}, {\"filename\": \"/project/app.py\", \"lineno\": 25, \"name\": \"level1\", \"line\": \"\", \"locals\": null, \"last_instruction\": [[25, 11], [25, 21]]}, {\"filename\": \"/project/app.py\", \"lineno\": 19, \"name\": \"level2\", \"line\": \"\", \"locals\": null, \"last_instruction\": [[19, 11], [19, 27]]}, {\"filename\": \"/project/app.py\", \"lineno\": 14, \"name\": \"divide\", \"line\": \"\", \"locals\": null, \"last_instruction\": [[14, 11], [14, 16]]}], \"notes\": [], \"is_group\": false, \"exceptions\": []}]}"
   let trace = @traceback.Trace::from_json(@json.parse(data))
   let (console, file) = oracle_console(width=40, color_system=Some("truecolor"))
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[1;31mTraceback \u{1b}[0m\u{1b}[1;2;31m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m─\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture         \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                      \u{1b}[31m│\u{1b}[0m\n" +
@@ -2495,15 +2487,15 @@ test "oracle 35: zero_division {} {} {'width': 40, 'color_system': 'truecolor'}"
 test "traceback_console_theme_applies (full output)" {
   let data : String = "{\"stacks\": [{\"exc_type\": \"ZeroDivisionError\", \"exc_value\": \"division by zero\", \"syntax_error\": null, \"is_cause\": false, \"frames\": [{\"filename\": \"/project/app.py\", \"lineno\": 8, \"name\": \"capture\", \"line\": \"\", \"locals\": null, \"last_instruction\": [[10, 8], [10, 29]]}, {\"filename\": \"/project/app.py\", \"lineno\": 29, \"name\": \"zero_division\", \"line\": \"\", \"locals\": null, \"last_instruction\": [[29, 4], [29, 12]]}, {\"filename\": \"/project/app.py\", \"lineno\": 25, \"name\": \"level1\", \"line\": \"\", \"locals\": null, \"last_instruction\": [[25, 11], [25, 21]]}, {\"filename\": \"/project/app.py\", \"lineno\": 19, \"name\": \"level2\", \"line\": \"\", \"locals\": null, \"last_instruction\": [[19, 11], [19, 27]]}, {\"filename\": \"/project/app.py\", \"lineno\": 14, \"name\": \"divide\", \"line\": \"\", \"locals\": null, \"last_instruction\": [[14, 11], [14, 16]]}], \"notes\": [], \"is_group\": false, \"exceptions\": []}]}"
   let trace = @traceback.Trace::from_json(@json.parse(data))
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     force_terminal=true,
     environ={ "COLORTERM": "truecolor" },
-    theme=@rich.Theme::new(styles={ "traceback.title": "rgb(123,234,123)" }),
+    theme=@rich.Theme(styles={ "traceback.title": "rgb(123,234,123)" }),
   )
-  console.print(@traceback.Traceback::new(trace, source_reader=read_source))
+  console.print(@traceback.Traceback(trace, source_reader=read_source))
   let expected : String = "\u{1b}[31m╭─\u{1b}[0m\u{1b}[31m────────────────────\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[38;2;123;234;123mTraceback \u{1b}[0m\u{1b}[2;38;2;123;234;123m(most recent call last)\u{1b}[0m\u{1b}[31m \u{1b}[0m\u{1b}[31m─────────────────────\u{1b}[0m\u{1b}[31m─╮\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m \u{1b}[2m/project/\u{1b}[0m\u{1b}[1mapp.py\u{1b}[0m:8 in capture                                                 \u{1b}[31m│\u{1b}[0m\n" +
     "\u{1b}[31m│\u{1b}[0m                                                                              \u{1b}[31m│\u{1b}[0m\n" +

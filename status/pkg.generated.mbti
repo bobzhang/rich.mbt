@@ -18,9 +18,9 @@ pub(all) struct Status {
   mut speed : Double
   // private fields
 }
+pub fn Status::Status(&@rich.Renderable, console? : @rich.Console, spinner? : String, spinner_style? : &@rich.IntoStyle, speed? : Double, refresh_per_second? : Double) -> Self raise @rich.RichError
 pub fn Status::console(Self) -> @rich.Console
 pub fn Status::live(Self) -> @live.Live
-pub fn Status::new(&@rich.Renderable, console? : @rich.Console, spinner? : String, spinner_style? : &@rich.IntoStyle, speed? : Double, refresh_per_second? : Double) -> Self raise @rich.RichError
 pub fn Status::renderable(Self) -> @spinner.Spinner
 pub fn Status::run(Self, () -> Unit raise) -> Unit raise
 pub fn Status::start(Self) -> Unit raise

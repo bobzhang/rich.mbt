@@ -121,7 +121,7 @@ test "bool" {
 test "color_property" {
   assert_eq(
     @rich.Style::new(color=color("red")).color(),
-    Some(@color.Color::new("red", Standard, number=1)),
+    Some(@color.Color("red", Standard, number=1)),
   )
 }
 
@@ -129,7 +129,7 @@ test "color_property" {
 test "bgcolor_property" {
   assert_eq(
     @rich.Style::new(bgcolor=color("black")).bgcolor(),
-    Some(@color.Color::new("black", Standard, number=0)),
+    Some(@color.Color("black", Standard, number=0)),
   )
 }
 
@@ -271,7 +271,7 @@ test "iadd" {
 
 ///|
 test "style_stack" {
-  let stack = @rich.StyleStack::new(@rich.Style::new(color=color("red")))
+  let stack = @rich.StyleStack(@rich.Style::new(color=color("red")))
   inspect(
     stack.repr(),
     content="<stylestack [Style(color=Color('red', ColorType.STANDARD, number=1))]>",

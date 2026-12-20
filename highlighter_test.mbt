@@ -16,9 +16,9 @@ fn highlight_spans(
 ) -> Array[(Int32, Int32, String)] raise {
   let text = @rich.Text::new(text=s)
   let highlighter : &@rich.Highlighter = match kind {
-    Repr => (@rich.ReprHighlighter::new() : &@rich.Highlighter)
-    JSON => (@rich.JSONHighlighter::new() : &@rich.Highlighter)
-    ISO8601 => (@rich.ISO8601Highlighter::new() : &@rich.Highlighter)
+    Repr => (@rich.ReprHighlighter() : &@rich.Highlighter)
+    JSON => (@rich.JSONHighlighter() : &@rich.Highlighter)
+    ISO8601 => (@rich.ISO8601Highlighter() : &@rich.Highlighter)
   }
   highlighter.highlight(text)
   text.spans().map(span => (span.start, span.end, Show::to_string(span.style)))
@@ -26,7 +26,7 @@ fn highlight_spans(
 
 ///|
 test "null highlighter" {
-  let highlighter : &@rich.Highlighter = @rich.NullHighlighter::new()
+  let highlighter : &@rich.Highlighter = @rich.NullHighlighter()
   let text = highlighter.apply("foo 1")
   inspect(text.plain(), content="foo 1")
   inspect(text.spans().length(), content="0")
@@ -35,7 +35,7 @@ test "null highlighter" {
 ///|
 test "apply copies text" {
   let original = @rich.Text::new(text="1 2")
-  let highlighter : &@rich.Highlighter = @rich.ReprHighlighter::new()
+  let highlighter : &@rich.Highlighter = @rich.ReprHighlighter()
   let highlighted = highlighter.apply(original)
   inspect(original.spans().length(), content="0")
   inspect(highlighted.spans().length(), content="2")

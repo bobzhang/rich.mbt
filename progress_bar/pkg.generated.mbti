@@ -22,8 +22,8 @@ pub(all) struct ProgressBar {
   mut pulse_style : @rich.StyleType
   mut animation_time : Double?
 }
+pub fn ProgressBar::ProgressBar(total? : Double?, completed? : Double, width? : Int32, pulse? : Bool, style? : &@rich.IntoStyle, complete_style? : &@rich.IntoStyle, finished_style? : &@rich.IntoStyle, pulse_style? : &@rich.IntoStyle, animation_time? : Double) -> Self
 pub fn ProgressBar::get_pulse_segments(Self, @rich.Style, @rich.Style, String?, Bool, ascii? : Bool) -> Array[@rich.Segment]
-pub fn ProgressBar::new(total? : Double?, completed? : Double, width? : Int32, pulse? : Bool, style? : &@rich.IntoStyle, complete_style? : &@rich.IntoStyle, finished_style? : &@rich.IntoStyle, pulse_style? : &@rich.IntoStyle, animation_time? : Double) -> Self
 pub fn ProgressBar::percentage_completed(Self) -> Double?
 pub fn ProgressBar::repr(Self) -> String
 pub fn ProgressBar::update(Self, Double, total? : Double) -> Unit

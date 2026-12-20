@@ -2,7 +2,7 @@
 
 ///|
 test "test_repr" {
-  let padding = @rich.Padding::new("foo", pad=[1, 2])
+  let padding = @rich.Padding("foo", pad=[1, 2])
   assert_eq(padding.repr(), "Padding(..., (1,2,1,2))")
 }
 
@@ -30,9 +30,9 @@ test "test_unpack" {
 
 ///|
 test "test_expand_false" {
-  let console = @rich.Console::new(width=100, color_system=None)
+  let console = @rich.Console(width=100, color_system=None)
   console.begin_capture()
-  console.print(@rich.Padding::new("foo", pad=[1], expand=false))
+  console.print(@rich.Padding("foo", pad=[1], expand=false))
   assert_eq(console.end_capture(), "     \n foo \n     \n")
 }
 
@@ -56,13 +56,13 @@ test "test_rich_console" {
     height: None,
   }
   let expected_outputs = [
-    @rich.Segment::new(renderable, style~),
-    @rich.Segment::new(" ".repeat(20 - renderable.length()), style~),
-    @rich.Segment::new("\n"),
+    @rich.Segment(renderable, style~),
+    @rich.Segment(" ".repeat(20 - renderable.length()), style~),
+    @rich.Segment("\n"),
   ]
   let items = @rich.Renderable::rich_console(
-    @rich.Padding::new(renderable, style~),
-    @rich.Console::new(),
+    @rich.Padding(renderable, style~),
+    @rich.Console(),
     options,
   )
   for i, expected in expected_outputs {

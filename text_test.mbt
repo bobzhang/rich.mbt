@@ -13,10 +13,10 @@ fn test_console(
   color_system~ : String? = None,
   force_terminal? : Bool,
 ) -> @rich.Console raise {
-  @rich.Console::new(
+  @rich.Console(
     width~,
     record~,
-    file=file.unwrap_or(@rich.StringIO::new()),
+    file=file.unwrap_or(@rich.StringIO()),
     markup~,
     emoji~,
     color_system~,
@@ -28,7 +28,7 @@ fn test_console(
 
 ///|
 fn span(start : Int32, end : Int32, style : &@rich.IntoStyle) -> @rich.Span {
-  @rich.Span::new(start, end, style)
+  @rich.Span(start, end, style)
 }
 
 ///|
@@ -354,15 +354,15 @@ test "console_width" {
   let t = text("Hello World!\nfoobarbaz")
   assert_eq(
     @rich.Renderable::rich_measure(t, console, options),
-    Some(@rich.Measurement::new(9, 12)),
+    Some(@rich.Measurement(9, 12)),
   )
   assert_eq(
     @rich.Renderable::rich_measure(text(" ".repeat(4)), console, options),
-    Some(@rich.Measurement::new(4, 4)),
+    Some(@rich.Measurement(4, 4)),
   )
   assert_eq(
     @rich.Renderable::rich_measure(text(" \n  \n   "), console, options),
-    Some(@rich.Measurement::new(3, 3)),
+    Some(@rich.Measurement(3, 3)),
   )
 }
 
@@ -424,9 +424,9 @@ test "append_text" {
 
 ///|
 test "end" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let console = test_console(width=20, file~)
-  let t = @rich.Group::new([
+  let t = @rich.Group([
     @rich.Text::from_markup("foo", end=" "),
     @rich.Text::from_markup("bar"),
   ])
@@ -676,7 +676,7 @@ test "wrap_leading_and_trailing_whitespace" {
 ///|
 test "no_wrap_no_crop" {
   let t = text("Hello World!".repeat(3))
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let console = test_console(width=20, file~)
   console.print(t, no_wrap=true)
   console.print(t, no_wrap=true, crop=false, overflow=Ignore)
@@ -748,7 +748,7 @@ test "print_sep_end" {
   ]
   for case in cases {
     let (print_text, result) = case
-    let file = @rich.StringIO::new()
+    let file = @rich.StringIO()
     let console = test_console(record=true, file~)
     console.print_many(print_text, sep="", end="X")
     assert_eq(file.getvalue(), result)
@@ -826,7 +826,7 @@ test "tabs_to_spaces_spans" {
 
 ///|
 test "markup_switch" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let console = test_console(file~, markup=false)
   console.print("[bold]foo[/bold]")
   assert_eq(file.getvalue(), "[bold]foo[/bold]\n")
@@ -834,7 +834,7 @@ test "markup_switch" {
 
 ///|
 test "emoji" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let console = test_console(file~)
   console.print(":+1:")
   assert_eq(file.getvalue(), "👍\n")
@@ -842,7 +842,7 @@ test "emoji" {
 
 ///|
 test "emoji_switch" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let console = test_console(file~, emoji=false)
   console.print(":+1:")
   assert_eq(file.getvalue(), ":+1:\n")

@@ -46,13 +46,13 @@ test "tables, ordered list start and fence info" {
 
 ///|
 test "unbalanced </kbd> raises (upstream: IndexError)" {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     width=40,
-    file=@rich.StringIO::new(),
+    file=@rich.StringIO(),
     force_terminal=true,
     environ={},
   )
-  try console.print(@markdown.Markdown::new("a </kbd> b")) catch {
+  try console.print(@markdown.Markdown("a </kbd> b")) catch {
     @rich.StyleStackError(_) => ()
     e => fail("unexpected error \{e}")
   } noraise {
@@ -62,8 +62,8 @@ test "unbalanced </kbd> raises (upstream: IndexError)" {
 
 ///|
 test "hyperlinks off renders link URLs" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width=40,
     file~,
     color_system=None,
@@ -71,7 +71,7 @@ test "hyperlinks off renders link URLs" {
     environ={},
   )
   console.print(
-    @markdown.Markdown::new(
+    @markdown.Markdown(
       "See [docs](http://x.org) ![pic](a/b/c.png)",
       hyperlinks=false,
     ),

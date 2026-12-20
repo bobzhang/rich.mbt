@@ -2,7 +2,7 @@
 
 ///|
 fn seg(text : String, style? : @rich.Style) -> @rich.Segment {
-  @rich.Segment::new(text, style?)
+  @rich.Segment(text, style?)
 }
 
 ///|
@@ -19,7 +19,7 @@ fn lines_repr(lines : Array[Array[@rich.Segment]]) -> String {
 test "repr" {
   inspect(seg("foo").repr(), content="Segment('foo')")
   inspect(
-    @rich.Segment::new("foo", control=[CodeInt(Home, 0)]).repr(),
+    @rich.Segment("foo", control=[CodeInt(Home, 0)]).repr(),
     content="Segment('foo', None, [(<ControlType.HOME: 3>, 0)])",
   )
 }
@@ -133,10 +133,10 @@ test "simplify" {
 ///|
 test "filter_control" {
   let control_code : @rich.ControlCode = CodeInt(Home, 0)
-  let segments = [seg("foo"), @rich.Segment::new("bar", control=[control_code])]
+  let segments = [seg("foo"), @rich.Segment("bar", control=[control_code])]
   assert_eq(@rich.Segment::filter_control(segments), [seg("foo")])
   assert_eq(@rich.Segment::filter_control(segments, is_control=true), [
-    @rich.Segment::new("bar", control=[control_code]),
+    @rich.Segment("bar", control=[control_code]),
   ])
 }
 
@@ -180,9 +180,9 @@ test "remove_color" {
 test "is_control" {
   let bold = @rich.Style::new(bold=true)
   assert_false(seg("foo", style=bold).is_control())
-  assert_true(@rich.Segment::new("foo", style=bold, control=[]).is_control())
+  assert_true(@rich.Segment("foo", style=bold, control=[]).is_control())
   assert_true(
-    @rich.Segment::new("foo", style=bold, control=[CodeInt(Home, 0)]).is_control(),
+    @rich.Segment("foo", style=bold, control=[CodeInt(Home, 0)]).is_control(),
   )
 }
 
@@ -204,15 +204,15 @@ fn render_items(items : Array[@rich.RenderItem]) -> Array[@rich.Segment] {
 
 ///|
 test "segments_renderable" {
-  let console = @rich.Console::new()
-  let segments = @rich.Segments::new([seg("foo")])
+  let console = @rich.Console()
+  let segments = @rich.Segments([seg("foo")])
   assert_eq(
     render_items(
       @rich.Renderable::rich_console(segments, console, console.options()),
     ),
     [seg("foo")],
   )
-  let segments = @rich.Segments::new([seg("foo")], new_lines=true)
+  let segments = @rich.Segments([seg("foo")], new_lines=true)
   assert_eq(
     render_items(
       @rich.Renderable::rich_console(segments, console, console.options()),
@@ -256,8 +256,8 @@ test "divide_complex" {
     "[on orange4]                        \n" +
     "          [on green]XX[on orange4]          \n"
   let text = @rich.Text::from_markup(map)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     color_system=Some("truecolor"),
     width=30,
     force_terminal=true,
@@ -398,16 +398,16 @@ test "split_cells_single" {
 
 ///|
 test "segment_lines_renderable" {
-  let console = @rich.Console::new()
+  let console = @rich.Console()
   let lines = [[seg("hello"), seg(" "), seg("world")], [seg("foo")]]
-  let segment_lines = @rich.SegmentLines::new(lines)
+  let segment_lines = @rich.SegmentLines(lines)
   assert_eq(
     render_items(
       @rich.Renderable::rich_console(segment_lines, console, console.options()),
     ),
     [seg("hello"), seg(" "), seg("world"), seg("foo")],
   )
-  let segment_lines = @rich.SegmentLines::new(lines, new_lines=true)
+  let segment_lines = @rich.SegmentLines(lines, new_lines=true)
   assert_eq(
     render_items(
       @rich.Renderable::rich_console(segment_lines, console, console.options()),

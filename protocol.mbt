@@ -344,7 +344,10 @@ pub(all) struct Measurement {
 }
 
 ///|
-pub fn Measurement::new(minimum : Int32, maximum : Int32) -> Measurement {
+pub fn Measurement::Measurement(
+  minimum : Int32,
+  maximum : Int32,
+) -> Measurement {
   { minimum, maximum, }
 }
 

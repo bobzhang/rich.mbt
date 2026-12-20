@@ -139,7 +139,7 @@ fn Context::notebook_cells(
     let renderable : &@rich.Renderable = match json_get(cell, "cell_type") {
       Some(JString("code")) => {
         let line_range = self.line_range(count_lines(source))
-        let syntax = @syntax.Syntax::new(
+        let syntax = @syntax.Syntax(
           source,
           lexer,
           theme=opts.theme,
@@ -148,7 +148,7 @@ fn Context::notebook_cells(
           word_wrap=!opts.no_wrap,
           line_range?,
         )
-        (@panel.Panel::new(syntax, border_style="dim") : &@rich.Renderable)
+        (@panel.Panel(syntax, border_style="dim") : &@rich.Renderable)
       }
       Some(JString("markdown")) =>
         (make_markdown(source, opts.theme, opts.hyperlinks) : &@rich.Renderable)
@@ -195,7 +195,7 @@ fn Context::notebook_cells(
       cells.push(renderable)
     }
   }
-  @rich.Group::new(cells)
+  @rich.Group(cells)
 }
 
 ///|

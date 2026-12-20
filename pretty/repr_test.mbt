@@ -12,7 +12,7 @@ struct ReprFoo {
 }
 
 ///|
-fn ReprFoo::new(foo : String, bar? : Int32, egg~ : Int32 = 1) -> ReprFoo {
+fn ReprFoo::ReprFoo(foo : String, bar? : Int32, egg~ : Int32 = 1) -> ReprFoo {
   { foo, bar, egg, }
 }
 
@@ -54,9 +54,9 @@ impl @pretty.PrettyRepr for ReprBar with fn pretty_node(self, ctx) {
 
 ///|
 test "rich_repr" {
-  assert_eq(ReprFoo::new("hello").repr(), "Foo('hello', 'hello', egg=1)")
+  assert_eq(ReprFoo("hello").repr(), "Foo('hello', 'hello', egg=1)")
   assert_eq(
-    ReprFoo::new("hello", bar=3).repr(),
+    ReprFoo("hello", bar=3).repr(),
     "Foo('hello', 'hello', bar=3, egg=1)",
   )
 }
@@ -69,11 +69,11 @@ test "rich_repr_positional_only" {
 ///|
 test "rich_angular" {
   assert_eq(
-    ReprBar::{ foo: ReprFoo::new("hello"), }.repr(),
+    ReprBar::{ foo: ReprFoo("hello"), }.repr(),
     "<Bar 'hello' 'hello' egg=1>",
   )
   assert_eq(
-    ReprBar::{ foo: ReprFoo::new("hello", bar=3), }.repr(),
+    ReprBar::{ foo: ReprFoo("hello", bar=3), }.repr(),
     "<Bar 'hello' 'hello' bar=3 egg=1>",
   )
 }
@@ -92,7 +92,7 @@ test "rich_repr_auto" {
     @pretty.arg("penguin"),
     @pretty.arg(["fish"]),
     @pretty.kwarg_default("fly", true, true),
-    @pretty.kwarg("another", @pretty.Leaf::new("<StupidClass>")),
+    @pretty.kwarg("another", @pretty.Leaf("<StupidClass>")),
   ])
   assert_eq(bird, "Bird('penguin', ['fish'], another=<StupidClass>)")
 }
@@ -115,8 +115,8 @@ test "rich_repr_auto_angular" {
 
 ///|
 fn capture_print(value : &@rich.Renderable) -> String raise {
-  let console = @rich.Console::new(
-    file=@rich.StringIO::new(),
+  let console = @rich.Console(
+    file=@rich.StringIO(),
     width=80,
     color_system=None,
     environ={},
@@ -127,7 +127,7 @@ fn capture_print(value : &@rich.Renderable) -> String raise {
 ///|
 test "rich_pretty" {
   assert_eq(
-    capture_print(@pretty.Pretty::new(ReprFoo::new("hello", bar=3))),
+    capture_print(@pretty.Pretty(ReprFoo("hello", bar=3))),
     "Foo('hello', 'hello', bar=3, egg=1)\n",
   )
 }
@@ -135,9 +135,7 @@ test "rich_pretty" {
 ///|
 test "rich_pretty_angular" {
   assert_eq(
-    capture_print(
-      @pretty.Pretty::new(ReprBar::{ foo: ReprFoo::new("hello", bar=3), }),
-    ),
+    capture_print(@pretty.Pretty(ReprBar::{ foo: ReprFoo("hello", bar=3), })),
     "<Bar 'hello' 'hello' bar=3 egg=1>\n",
   )
 }
@@ -150,7 +148,7 @@ test "repr __main__ demo" {
     @pretty.kwarg("bar", { "shopping": ["eggs", "ham", "pineapple"] }),
     @pretty.kwarg("buy", "hand sanitizer"),
   ]
-  let ctx = @pretty.PrettyContext::new()
+  let ctx = @pretty.PrettyContext()
   let node = ctx.rich_repr("Foo", args)
   assert_eq(
     node.render(max_width=80),

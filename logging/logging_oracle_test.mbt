@@ -3,10 +3,10 @@
 ///|
 test "oracle basic" {
   let (console, file) = term_console(80)
-  let handler = @logging.RichHandler::new(console~, enable_link_path=false)
-  handler.set_formatter(Some(@logging.Formatter::new(datefmt="[DATE]")))
+  let handler = @logging.RichHandler(console~, enable_link_path=false)
+  handler.set_formatter(Some(@logging.Formatter(datefmt="[DATE]")))
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Server starting...",
@@ -17,7 +17,7 @@ test "oracle basic" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Listening on http://127.0.0.1:8080",
@@ -28,7 +28,7 @@ test "oracle basic" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "GET /index.html 200 1298",
@@ -39,7 +39,7 @@ test "oracle basic" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       30,
       "GET /favicon.ico 404 242",
@@ -50,7 +50,7 @@ test "oracle basic" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       10,
       "JSONRPC request\n--> {'version': '1.1', 'params': [['apple', 'orange'], 1.123]}\n<-- {'result': True, 'error': None}",
@@ -61,7 +61,7 @@ test "oracle basic" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       40,
       "Unable to find 'pomelo' in database!",
@@ -72,7 +72,7 @@ test "oracle basic" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       50,
       "Out of memory!",
@@ -83,7 +83,7 @@ test "oracle basic" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       25,
       "custom level 25",
@@ -94,7 +94,7 @@ test "oracle basic" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "[bold]EXITING...[/bold]",
@@ -114,10 +114,10 @@ test "oracle basic" {
 ///|
 test "oracle link_path" {
   let (console, file) = term_console(80)
-  let handler = @logging.RichHandler::new(console~)
-  handler.set_formatter(Some(@logging.Formatter::new(datefmt="[%Y]")))
+  let handler = @logging.RichHandler(console~)
+  handler.set_formatter(Some(@logging.Formatter(datefmt="[%Y]")))
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Server starting...",
@@ -128,7 +128,7 @@ test "oracle link_path" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Listening on http://127.0.0.1:8080",
@@ -139,7 +139,7 @@ test "oracle link_path" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "GET /index.html 200 1298",
@@ -158,9 +158,9 @@ test "oracle link_path" {
 ///|
 test "oracle time_format_year" {
   let (console, file) = term_console(80)
-  let handler = @logging.RichHandler::new(console~, log_time_format="[%Y]")
+  let handler = @logging.RichHandler(console~, log_time_format="[%Y]")
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Server starting...",
@@ -171,7 +171,7 @@ test "oracle time_format_year" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Listening on http://127.0.0.1:8080",
@@ -182,7 +182,7 @@ test "oracle time_format_year" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "GET /index.html 200 1298",
@@ -193,7 +193,7 @@ test "oracle time_format_year" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       30,
       "GET /favicon.ico 404 242",
@@ -212,11 +212,11 @@ test "oracle time_format_year" {
 ///|
 test "oracle time_formatter" {
   let (console, file) = term_console(80)
-  let handler = @logging.RichHandler::new(console~, log_time_formatter=t => {
+  let handler = @logging.RichHandler(console~, log_time_formatter=t => {
     @rich.Text::new(text="\{t.to_int() % 100}", style="green")
   })
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Server starting...",
@@ -227,7 +227,7 @@ test "oracle time_formatter" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Listening on http://127.0.0.1:8080",
@@ -238,7 +238,7 @@ test "oracle time_formatter" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "GET /index.html 200 1298",
@@ -249,7 +249,7 @@ test "oracle time_formatter" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       30,
       "GET /favicon.ico 404 242",
@@ -260,7 +260,7 @@ test "oracle time_formatter" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       10,
       "JSONRPC request\n--> {'version': '1.1', 'params': [['apple', 'orange'], 1.123]}\n<-- {'result': True, 'error': None}",
@@ -271,7 +271,7 @@ test "oracle time_formatter" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       40,
       "Unable to find 'pomelo' in database!",
@@ -282,7 +282,7 @@ test "oracle time_formatter" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       50,
       "Out of memory!",
@@ -293,7 +293,7 @@ test "oracle time_formatter" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       25,
       "custom level 25",
@@ -304,7 +304,7 @@ test "oracle time_formatter" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "[bold]EXITING...[/bold]",
@@ -324,13 +324,13 @@ test "oracle time_formatter" {
 ///|
 test "oracle no_omit" {
   let (console, file) = term_console(60)
-  let handler = @logging.RichHandler::new(
+  let handler = @logging.RichHandler(
     console~,
     omit_repeated_times=false,
     log_time_format="%Y",
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Server starting...",
@@ -341,7 +341,7 @@ test "oracle no_omit" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Listening on http://127.0.0.1:8080",
@@ -352,7 +352,7 @@ test "oracle no_omit" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "GET /index.html 200 1298",
@@ -363,7 +363,7 @@ test "oracle no_omit" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       30,
       "GET /favicon.ico 404 242",
@@ -382,14 +382,14 @@ test "oracle no_omit" {
 ///|
 test "oracle no_time_level_path" {
   let (console, file) = term_console(50)
-  let handler = @logging.RichHandler::new(
+  let handler = @logging.RichHandler(
     console~,
     show_time=false,
     show_level=false,
     show_path=false,
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Server starting...",
@@ -400,7 +400,7 @@ test "oracle no_time_level_path" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Listening on http://127.0.0.1:8080",
@@ -411,7 +411,7 @@ test "oracle no_time_level_path" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "GET /index.html 200 1298",
@@ -422,7 +422,7 @@ test "oracle no_time_level_path" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       30,
       "GET /favicon.ico 404 242",
@@ -433,7 +433,7 @@ test "oracle no_time_level_path" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       10,
       "JSONRPC request\n--> {'version': '1.1', 'params': [['apple', 'orange'], 1.123]}\n<-- {'result': True, 'error': None}",
@@ -444,7 +444,7 @@ test "oracle no_time_level_path" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       40,
       "Unable to find 'pomelo' in database!",
@@ -455,7 +455,7 @@ test "oracle no_time_level_path" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       50,
       "Out of memory!",
@@ -466,7 +466,7 @@ test "oracle no_time_level_path" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       25,
       "custom level 25",
@@ -477,7 +477,7 @@ test "oracle no_time_level_path" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "[bold]EXITING...[/bold]",
@@ -497,9 +497,9 @@ test "oracle no_time_level_path" {
 ///|
 test "oracle no_time" {
   let (console, file) = term_console(60)
-  let handler = @logging.RichHandler::new(console~, show_time=false)
+  let handler = @logging.RichHandler(console~, show_time=false)
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Server starting...",
@@ -510,7 +510,7 @@ test "oracle no_time" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Listening on http://127.0.0.1:8080",
@@ -521,7 +521,7 @@ test "oracle no_time" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "GET /index.html 200 1298",
@@ -532,7 +532,7 @@ test "oracle no_time" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       30,
       "GET /favicon.ico 404 242",
@@ -543,7 +543,7 @@ test "oracle no_time" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       10,
       "JSONRPC request\n--> {'version': '1.1', 'params': [['apple', 'orange'], 1.123]}\n<-- {'result': True, 'error': None}",
@@ -554,7 +554,7 @@ test "oracle no_time" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       40,
       "Unable to find 'pomelo' in database!",
@@ -573,14 +573,14 @@ test "oracle no_time" {
 ///|
 test "oracle markup" {
   let (console, file) = term_console(100)
-  let handler = @logging.RichHandler::new(
+  let handler = @logging.RichHandler(
     console~,
     markup=true,
     enable_link_path=false,
   )
-  handler.set_formatter(Some(@logging.Formatter::new(datefmt="[DATE]")))
+  handler.set_formatter(Some(@logging.Formatter(datefmt="[DATE]")))
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "foo 3.141 127.0.0.1 [red]alert[/red]",
@@ -591,7 +591,7 @@ test "oracle markup" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "foo 3.141 127.0.0.1 [red]alert[/red]",
@@ -603,7 +603,7 @@ test "oracle markup" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "foo 3.141 127.0.0.1 [red]alert[/red] POST",
@@ -611,7 +611,7 @@ test "oracle markup" {
       lineno=10,
       func_name="main",
       created=1700000000.25,
-      highlighter=@rich.NullHighlighter::new(),
+      highlighter=@rich.NullHighlighter(),
     ),
   )
   assert_eq(
@@ -623,14 +623,14 @@ test "oracle markup" {
 ///|
 test "oracle keywords" {
   let (console, file) = term_console(100)
-  let handler = @logging.RichHandler::new(
+  let handler = @logging.RichHandler(
     console~,
     keywords=["foo", "alert"],
     enable_link_path=false,
   )
-  handler.set_formatter(Some(@logging.Formatter::new(datefmt="[DATE]")))
+  handler.set_formatter(Some(@logging.Formatter(datefmt="[DATE]")))
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "foo 3.141 127.0.0.1 [red]alert[/red]",
@@ -641,7 +641,7 @@ test "oracle keywords" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "foo 3.141 127.0.0.1 [red]alert[/red]",
@@ -653,7 +653,7 @@ test "oracle keywords" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "foo 3.141 127.0.0.1 [red]alert[/red] POST",
@@ -661,11 +661,11 @@ test "oracle keywords" {
       lineno=10,
       func_name="main",
       created=1700000000.25,
-      highlighter=@rich.NullHighlighter::new(),
+      highlighter=@rich.NullHighlighter(),
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "GET /index.html 200 1298",
@@ -676,7 +676,7 @@ test "oracle keywords" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       30,
       "GET /favicon.ico 404 242",
@@ -695,14 +695,14 @@ test "oracle keywords" {
 ///|
 test "oracle no_keywords" {
   let (console, file) = term_console(100)
-  let handler = @logging.RichHandler::new(
+  let handler = @logging.RichHandler(
     console~,
     keywords=[],
     enable_link_path=false,
   )
-  handler.set_formatter(Some(@logging.Formatter::new(datefmt="[DATE]")))
+  handler.set_formatter(Some(@logging.Formatter(datefmt="[DATE]")))
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "GET /index.html 200 1298",
@@ -713,7 +713,7 @@ test "oracle no_keywords" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       30,
       "GET /favicon.ico 404 242",
@@ -732,10 +732,10 @@ test "oracle no_keywords" {
 ///|
 test "oracle long" {
   let (console, file) = term_console(60)
-  let handler = @logging.RichHandler::new(console~, enable_link_path=false)
-  handler.set_formatter(Some(@logging.Formatter::new(datefmt="%Y")))
+  let handler = @logging.RichHandler(console~, enable_link_path=false)
+  handler.set_formatter(Some(@logging.Formatter(datefmt="%Y")))
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Loading configuration file /adasd/asdasd/qeqwe/qwrqwrqwr/sdgsdgsdg/werwerwer/dfgerert/ertertert/ertetert/werwerwer and more words to wrap",
@@ -746,7 +746,7 @@ test "oracle long" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       40,
       "with exception",
@@ -766,17 +766,17 @@ test "oracle long" {
 ///|
 test "oracle formatter_fields" {
   let (console, file) = term_console(120)
-  let handler = @logging.RichHandler::new(console~, enable_link_path=false)
+  let handler = @logging.RichHandler(console~, enable_link_path=false)
   handler.set_formatter(
     Some(
-      @logging.Formatter::new(
+      @logging.Formatter(
         fmt="%(levelname)s:%(name)s:%(message)s [%(asctime)s] %(lineno)d %(filename)s %(module)s %(funcName)s %(levelno)05d|%(name)-6s|%(name)6s|%(msg).3s|%%",
         datefmt="%Y",
       ),
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Server starting...",
@@ -787,7 +787,7 @@ test "oracle formatter_fields" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       20,
       "Listening on http://127.0.0.1:8080",
@@ -798,7 +798,7 @@ test "oracle formatter_fields" {
     ),
   )
   handler.handle(
-    @logging.LogRecord::new(
+    @logging.LogRecord(
       name="rich",
       40,
       "with exception",

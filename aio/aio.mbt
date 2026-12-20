@@ -98,7 +98,7 @@ pub async fn[T] track(
 ) -> Unit {
   let progress = match progress {
     Some(p) => p
-    None => @progress.Progress::new()
+    None => @progress.Progress()
   }
   run_progress(progress, () => {
     let task = progress.add_task(

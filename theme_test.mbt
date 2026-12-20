@@ -2,7 +2,7 @@
 
 ///|
 fn warning_theme(style : String) -> @rich.Theme raise {
-  @rich.Theme::new(styles={ "warning": style })
+  @rich.Theme(styles={ "warning": style })
 }
 
 ///|
@@ -10,10 +10,7 @@ test "inherit" {
   let theme = warning_theme("red")
   assert_true(theme.styles["warning"] == @rich.Style::new(color=color("red")))
   assert_true(theme.styles["dim"] == @rich.Style::new(dim=true))
-  let theme = @rich.Theme::new(
-    styles={ "warning": "red" },
-    inherit_styles=false,
-  )
+  let theme = @rich.Theme(styles={ "warning": "red" }, inherit_styles=false)
   inspect(theme.styles.length(), content="1")
 }
 
@@ -126,7 +123,7 @@ test "from_config oracle cases" {
 ///|
 test "theme_stack" {
   let theme = warning_theme("red")
-  let stack = @rich.ThemeStack::new(theme)
+  let stack = @rich.ThemeStack(theme)
   assert_true(stack.get("warning") == Some(@rich.Style::parse("red")))
   let new_theme = warning_theme("bold yellow")
   stack.push_theme(new_theme)

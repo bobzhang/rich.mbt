@@ -161,9 +161,9 @@ pub struct Align {
   width : Int32?
   height : Int32?
 }
+pub fn Align::Align(&Renderable, AlignMethod, style? : &IntoStyle, vertical? : VerticalAlignMethod, pad? : Bool, width? : Int32, height? : Int32) -> Self
 pub fn Align::center(&Renderable, style? : &IntoStyle, vertical? : VerticalAlignMethod, pad? : Bool, width? : Int32, height? : Int32) -> Self
 pub fn Align::left(&Renderable, style? : &IntoStyle, vertical? : VerticalAlignMethod, pad? : Bool, width? : Int32, height? : Int32) -> Self
-pub fn Align::new(&Renderable, AlignMethod, style? : &IntoStyle, vertical? : VerticalAlignMethod, pad? : Bool, width? : Int32, height? : Int32) -> Self
 pub fn Align::right(&Renderable, style? : &IntoStyle, vertical? : VerticalAlignMethod, pad? : Bool, width? : Int32, height? : Int32) -> Self
 pub impl Renderable for Align
 
@@ -176,9 +176,9 @@ pub(all) enum AlignMethod {
 pub fn AlignMethod::to_string(Self) -> String
 
 type AnsiDecoder
+pub fn AnsiDecoder::AnsiDecoder() -> Self
 pub fn AnsiDecoder::decode(Self, String) -> Array[Text]
 pub fn AnsiDecoder::decode_line(Self, String) -> Text
-pub fn AnsiDecoder::new() -> Self
 
 #derive(Eq, @debug.Debug)
 pub struct Box {
@@ -215,11 +215,11 @@ pub struct Box {
   bottom_divider : String
   bottom_right : String
 }
+pub fn Box::Box(String, ascii? : Bool, name? : String) -> Self raise RichError
 pub fn Box::get_bottom(Self, ArrayView[Int32]) -> String
 pub fn Box::get_plain_headed_box(Self) -> Self
 pub fn Box::get_row(Self, ArrayView[Int32], level? : RowLevel, edge? : Bool) -> String
 pub fn Box::get_top(Self, ArrayView[Int32]) -> String
-pub fn Box::new(String, ascii? : Bool, name? : String) -> Self raise RichError
 pub fn Box::repr(Self) -> String
 pub fn Box::substitute(Self, ConsoleOptions, safe? : Bool) -> Self
 pub impl Show for Box
@@ -241,10 +241,10 @@ pub(all) struct Column {
   mut highlight : Bool
   // private fields
 }
+pub fn Column::Column(header? : &Renderable, footer? : &Renderable, header_style? : &IntoStyle, footer_style? : &IntoStyle, style? : &IntoStyle, justify? : JustifyMethod, vertical? : VerticalAlignMethod, overflow? : OverflowMethod, width? : Int32, min_width? : Int32, max_width? : Int32, ratio? : Int32, no_wrap? : Bool, highlight? : Bool) -> Self
 pub fn Column::cells(Self) -> Array[&Renderable]
 pub fn Column::copy(Self) -> Self
 pub fn Column::flexible(Self) -> Bool
-pub fn Column::new(header? : &Renderable, footer? : &Renderable, header_style? : &IntoStyle, footer_style? : &IntoStyle, style? : &IntoStyle, justify? : JustifyMethod, vertical? : VerticalAlignMethod, overflow? : OverflowMethod, width? : Int32, min_width? : Int32, max_width? : Int32, ratio? : Int32, no_wrap? : Bool, highlight? : Bool) -> Self
 pub impl IntoColumn for Column
 
 pub(all) struct Console {
@@ -264,6 +264,7 @@ pub(all) struct Console {
   mut get_time : () -> Double
   // private fields
 }
+pub fn Console::Console(color_system? : String?, force_terminal? : Bool, force_jupyter? : Bool, force_interactive? : Bool, soft_wrap? : Bool, theme? : Theme, stderr? : Bool, file? : &ConsoleFile, quiet? : Bool, width? : Int32, height? : Int32, style? : &IntoStyle, no_color? : Bool, tab_size? : Int32, record? : Bool, markup? : Bool, emoji? : Bool, emoji_variant? : EmojiVariant, highlight? : Bool, log_time? : Bool, log_path? : Bool, log_time_format? : String, log_time_formatter? : (Double) -> Text, highlighter? : &Highlighter, legacy_windows? : Bool, safe_box? : Bool, get_datetime? : () -> Double, get_time? : () -> Double, environ? : Map[String, String]) -> Self raise RichError
 pub fn Console::begin_capture(Self) -> Unit
 pub fn Console::bell(Self) -> Unit raise
 pub fn Console::buffered(Self, () -> Unit raise) -> Unit raise
@@ -294,7 +295,6 @@ pub fn Console::log(Self, &Renderable, sep? : String, end? : String, style? : &I
 #callsite(autofill(loc))
 pub fn Console::log_many(Self, ArrayView[&Renderable], sep? : String, end? : String, style? : &IntoStyle, justify? : JustifyMethod, emoji? : Bool, markup? : Bool, highlight? : Bool, loc~ : SourceLoc) -> Unit raise
 pub fn Console::measure(Self, &Renderable, options? : ConsoleOptions) -> Measurement raise
-pub fn Console::new(color_system? : String?, force_terminal? : Bool, force_jupyter? : Bool, force_interactive? : Bool, soft_wrap? : Bool, theme? : Theme, stderr? : Bool, file? : &ConsoleFile, quiet? : Bool, width? : Int32, height? : Int32, style? : &IntoStyle, no_color? : Bool, tab_size? : Int32, record? : Bool, markup? : Bool, emoji? : Bool, emoji_variant? : EmojiVariant, highlight? : Bool, log_time? : Bool, log_path? : Bool, log_time_format? : String, log_time_formatter? : (Double) -> Text, highlighter? : &Highlighter, legacy_windows? : Bool, safe_box? : Bool, get_datetime? : () -> Double, get_time? : () -> Double, environ? : Map[String, String]) -> Self raise RichError
 pub fn Console::options(Self) -> ConsoleOptions
 pub fn Console::out(Self, String, end? : String, style? : &IntoStyle, highlight? : Bool) -> Unit raise
 pub fn Console::out_many(Self, ArrayView[String], sep? : String, end? : String, style? : &IntoStyle, highlight? : Bool) -> Unit raise
@@ -363,12 +363,13 @@ pub struct Constrain {
   renderable : &Renderable
   width : Int32?
 }
-pub fn Constrain::new(&Renderable, width? : Int32?) -> Self
+pub fn Constrain::Constrain(&Renderable, width? : Int32?) -> Self
 pub impl Renderable for Constrain
 
 pub struct Control {
   segment : Segment
 }
+pub fn Control::Control(Array[ControlCode]) -> Self
 pub fn Control::alt_screen(Bool) -> Self
 pub fn Control::bell() -> Self
 pub fn Control::clear() -> Self
@@ -376,7 +377,6 @@ pub fn Control::home() -> Self
 pub fn Control::move_(x? : Int32, y? : Int32) -> Self
 pub fn Control::move_to(Int32, Int32) -> Self
 pub fn Control::move_to_column(Int32, y? : Int32) -> Self
-pub fn Control::new(Array[ControlCode]) -> Self
 pub fn Control::show_cursor(Bool) -> Self
 pub fn Control::title(String) -> Self
 pub impl Renderable for Control
@@ -442,24 +442,24 @@ pub struct Group {
   renderables : Array[&Renderable]
   fit : Bool
 }
-pub fn Group::new(Array[&Renderable], fit? : Bool) -> Self
+pub fn Group::Group(Array[&Renderable], fit? : Bool) -> Self
 pub impl Renderable for Group
 
 type ISO8601Highlighter
-pub fn ISO8601Highlighter::new() -> Self
+pub fn ISO8601Highlighter::ISO8601Highlighter() -> Self
 pub impl Highlighter for ISO8601Highlighter
 
 pub struct JSON {
   text : Text
 }
+pub fn JSON::JSON(String, indent? : Int32?, indent_str? : String, highlight? : Bool, ensure_ascii? : Bool, sort_keys? : Bool) -> Self raise
 pub fn JSON::from_data(@json.Json, indent? : Int32?, indent_str? : String, highlight? : Bool, ensure_ascii? : Bool, sort_keys? : Bool) -> Self raise
 pub fn JSON::from_value(JsonValue, indent? : Int32?, indent_str? : String, highlight? : Bool, ensure_ascii? : Bool, sort_keys? : Bool) -> Self raise
-pub fn JSON::new(String, indent? : Int32?, indent_str? : String, highlight? : Bool, ensure_ascii? : Bool, sort_keys? : Bool) -> Self raise
 pub impl Renderable for JSON
 
 pub struct JSONHighlighter {
 }
-pub fn JSONHighlighter::new() -> Self
+pub fn JSONHighlighter::JSONHighlighter() -> Self
 pub impl Highlighter for JSONHighlighter
 
 #derive(Eq, @debug.Debug)
@@ -490,13 +490,13 @@ pub fn JustifyMethod::to_string(Self) -> String
 pub struct Lines {
   lines : Array[Text]
 }
+pub fn Lines::Lines(ArrayView[Text]) -> Self
 pub fn Lines::append(Self, Text) -> Unit
 pub fn Lines::extend_(Self, ArrayView[Text]) -> Unit
 pub fn Lines::get(Self, Int32) -> Text
 pub fn Lines::iter(Self) -> Iter[Text]
 pub fn Lines::justify(Self, Console, Int32, justify? : JustifyMethod, overflow? : OverflowMethod) -> Unit raise
 pub fn Lines::length(Self) -> Int32
-pub fn Lines::new(ArrayView[Text]) -> Self
 pub fn Lines::pop(Self, index? : Int32) -> Text?
 pub fn Lines::repr(Self) -> String
 pub fn Lines::set(Self, Int32, Text) -> Unit
@@ -513,7 +513,7 @@ pub struct LogRender {
   level_width : Int32?
   // private fields
 }
-pub fn LogRender::new(show_time? : Bool, show_level? : Bool, show_path? : Bool, time_format? : String, time_formatter? : (Double) -> Text, omit_repeated_times? : Bool, level_width? : Int32?) -> Self
+pub fn LogRender::LogRender(show_time? : Bool, show_level? : Bool, show_path? : Bool, time_format? : String, time_formatter? : (Double) -> Text, omit_repeated_times? : Bool, level_width? : Int32?) -> Self
 pub fn LogRender::render(Self, Console, Array[&Renderable], log_time? : Double, time_format? : String, level? : &IntoText, path? : String, line_no? : Int32, link_path? : String) -> Table raise
 
 #derive(Eq, @debug.Debug)
@@ -527,9 +527,9 @@ pub(all) struct Measurement {
   minimum : Int32
   maximum : Int32
 }
+pub fn Measurement::Measurement(Int32, Int32) -> Self
 pub fn Measurement::clamp(Self, min_width? : Int32, max_width? : Int32) -> Self
 pub fn Measurement::get(Console, ConsoleOptions, &Renderable) -> Self raise
-pub fn Measurement::new(Int32, Int32) -> Self
 pub fn Measurement::normalize(Self) -> Self
 pub fn Measurement::span(Self) -> Int32
 pub fn Measurement::with_maximum(Self, Int32) -> Self
@@ -539,17 +539,17 @@ pub impl Show for Measurement
 pub struct NewLine {
   count : Int32
 }
-pub fn NewLine::new(count? : Int32) -> Self
+pub fn NewLine::NewLine(count? : Int32) -> Self
 pub impl Renderable for NewLine
 
 pub struct NullFile {
 }
-pub fn NullFile::new() -> Self
+pub fn NullFile::NullFile() -> Self
 pub impl ConsoleFile for NullFile
 
 pub struct NullHighlighter {
 }
-pub fn NullHighlighter::new() -> Self
+pub fn NullHighlighter::NullHighlighter() -> Self
 pub impl Highlighter for NullHighlighter
 
 #derive(Eq, Hash, @debug.Debug)
@@ -571,8 +571,8 @@ pub struct Padding {
   style : StyleType
   expand : Bool
 }
+pub fn Padding::Padding(&Renderable, pad? : ArrayView[Int32], style? : &IntoStyle, expand? : Bool) -> Self raise RichError
 pub fn Padding::indent(&Renderable, Int32) -> Self
-pub fn Padding::new(&Renderable, pad? : ArrayView[Int32], style? : &IntoStyle, expand? : Bool) -> Self raise RichError
 pub fn Padding::repr(Self) -> String
 pub impl Renderable for Padding
 
@@ -596,7 +596,7 @@ pub struct RegexHighlighter {
   highlights : Array[@regex.Regex]
   base_style : String
 }
-pub fn RegexHighlighter::new(Array[String], base_style? : String) -> Self raise @regex.RegexError
+pub fn RegexHighlighter::RegexHighlighter(Array[String], base_style? : String) -> Self raise @regex.RegexError
 pub impl Highlighter for RegexHighlighter
 
 #derive(Eq, @debug.Debug)
@@ -615,13 +615,13 @@ pub(all) enum RenderItem {
 pub struct Renderables {
   renderables : Array[&Renderable]
 }
+pub fn Renderables::Renderables(renderables? : Array[&Renderable]) -> Self
 pub fn Renderables::append(Self, &Renderable) -> Unit
 pub fn Renderables::iter(Self) -> Iter[&Renderable]
-pub fn Renderables::new(renderables? : Array[&Renderable]) -> Self
 pub impl Renderable for Renderables
 
 type ReprHighlighter
-pub fn ReprHighlighter::new() -> Self
+pub fn ReprHighlighter::ReprHighlighter() -> Self
 pub impl Highlighter for ReprHighlighter
 
 pub(all) struct Row {
@@ -644,7 +644,7 @@ pub struct Rule {
   end : String
   align : AlignMethod
 }
-pub fn Rule::new(title? : &IntoText, characters? : String, style? : &IntoStyle, end? : String, align? : AlignMethod) -> Self raise RichError
+pub fn Rule::Rule(title? : &IntoText, characters? : String, style? : &IntoStyle, end? : String, align? : AlignMethod) -> Self raise RichError
 pub fn Rule::repr(Self) -> String
 pub impl Renderable for Rule
 
@@ -653,7 +653,7 @@ pub struct Screen {
   mut style : StyleType?
   application_mode : Bool
 }
-pub fn Screen::new(Array[&Renderable], style? : &IntoStyle, application_mode? : Bool) -> Self
+pub fn Screen::Screen(Array[&Renderable], style? : &IntoStyle, application_mode? : Bool) -> Self
 pub impl Renderable for Screen
 
 pub struct ScreenContext {
@@ -671,7 +671,7 @@ pub struct ScreenUpdate {
   x : Int32
   y : Int32
 }
-pub fn ScreenUpdate::new(Array[Array[Segment]], Int32, Int32) -> Self
+pub fn ScreenUpdate::ScreenUpdate(Array[Array[Segment]], Int32, Int32) -> Self
 pub impl Renderable for ScreenUpdate
 
 #derive(Eq)
@@ -680,6 +680,7 @@ pub(all) struct Segment {
   style : Style?
   control : Array[ControlCode]?
 }
+pub fn Segment::Segment(String, style? : Style, control? : Array[ControlCode]) -> Self
 pub fn Segment::adjust_line_length(Array[Self], Int32, style? : Style, pad? : Bool) -> Array[Self]
 pub fn Segment::align_bottom(Array[Array[Self]], Int32, Int32, Style?, new_lines? : Bool) -> Array[Array[Self]]
 pub fn Segment::align_middle(Array[Array[Self]], Int32, Int32, Style?, new_lines? : Bool) -> Array[Array[Self]]
@@ -693,7 +694,6 @@ pub fn Segment::get_shape(Array[Array[Self]]) -> (Int32, Int32)
 pub fn Segment::has_codes(Self) -> Bool
 pub fn Segment::is_control(Self) -> Bool
 pub fn Segment::line() -> Self
-pub fn Segment::new(String, style? : Style, control? : Array[ControlCode]) -> Self
 pub fn Segment::remove_color(Array[Self]) -> Array[Self]
 pub fn Segment::repr(Self) -> String
 pub fn Segment::set_shape(Array[Array[Self]], Int32, height? : Int32, style? : Style, new_lines? : Bool) -> Array[Array[Self]]
@@ -712,14 +712,14 @@ pub struct SegmentLines {
   lines : Array[Array[Segment]]
   new_lines : Bool
 }
-pub fn SegmentLines::new(Array[Array[Segment]], new_lines? : Bool) -> Self
+pub fn SegmentLines::SegmentLines(Array[Array[Segment]], new_lines? : Bool) -> Self
 pub impl Renderable for SegmentLines
 
 pub struct Segments {
   segments : Array[Segment]
   new_lines : Bool
 }
-pub fn Segments::new(Array[Segment], new_lines? : Bool) -> Self
+pub fn Segments::Segments(Array[Segment], new_lines? : Bool) -> Self
 pub impl Renderable for Segments
 
 #derive(Eq, Hash)
@@ -728,9 +728,9 @@ pub(all) struct Span {
   end : Int32
   style : StyleType
 }
+pub fn Span::Span(Int32, Int32, &IntoStyle) -> Self
 pub fn Span::extend_(Self, Int32) -> Self
 pub fn Span::move_(Self, Int32) -> Self
-pub fn Span::new(Int32, Int32, &IntoStyle) -> Self
 pub fn Span::right_crop(Self, Int32) -> Self
 pub fn Span::split(Self, Int32) -> (Self, Self?)
 pub fn Span::to_bool(Self) -> Bool
@@ -745,8 +745,8 @@ pub fn StdStream::stdout() -> Self
 pub impl ConsoleFile for StdStream
 
 type StringIO
+pub fn StringIO::StringIO(isatty? : Bool) -> Self
 pub fn StringIO::getvalue(Self) -> String
-pub fn StringIO::new(isatty? : Bool) -> Self
 pub fn StringIO::reset(Self) -> Unit
 pub impl ConsoleFile for StringIO
 
@@ -799,8 +799,8 @@ pub impl Hash for Style
 pub impl Show for Style
 
 type StyleStack
+pub fn StyleStack::StyleStack(Style) -> Self
 pub fn StyleStack::current(Self) -> Style
-pub fn StyleStack::new(Style) -> Self
 pub fn StyleStack::pop(Self) -> Style
 pub fn StyleStack::push(Self, Style) -> Unit
 pub fn StyleStack::repr(Self) -> String
@@ -820,13 +820,13 @@ pub struct Styled {
   renderable : &Renderable
   style : StyleType
 }
-pub fn Styled::new(&Renderable, &IntoStyle) -> Self
+pub fn Styled::Styled(&Renderable, &IntoStyle) -> Self
 pub impl Renderable for Styled
 
 pub struct SystemPager {
   command : String?
 }
-pub fn SystemPager::new(command? : String) -> Self
+pub fn SystemPager::SystemPager(command? : String) -> Self
 pub impl Pager for SystemPager
 
 pub(all) struct Table {
@@ -857,13 +857,13 @@ pub(all) struct Table {
   mut row_styles : Array[StyleType]
   // private fields
 }
+pub fn Table::Table(headers? : Array[&IntoColumn], title? : &IntoText, caption? : &IntoText, width? : Int32, min_width? : Int32, box_? : Box, no_box? : Bool, safe_box? : Bool, padding? : ArrayView[Int32], collapse_padding? : Bool, pad_edge? : Bool, expand? : Bool, show_header? : Bool, show_footer? : Bool, show_edge? : Bool, show_lines? : Bool, leading? : Int32, style? : &IntoStyle, row_styles? : Array[&IntoStyle], header_style? : &IntoStyle, footer_style? : &IntoStyle, border_style? : &IntoStyle, title_style? : &IntoStyle, caption_style? : &IntoStyle, title_justify? : JustifyMethod, caption_justify? : JustifyMethod, highlight? : Bool) -> Self raise RichError
 pub fn Table::add_column(Self, header? : &Renderable, footer? : &Renderable, header_style? : &IntoStyle, highlight? : Bool, footer_style? : &IntoStyle, style? : &IntoStyle, justify? : JustifyMethod, vertical? : VerticalAlignMethod, overflow? : OverflowMethod, width? : Int32, min_width? : Int32, max_width? : Int32, ratio? : Int32, no_wrap? : Bool) -> Unit
 pub fn Table::add_row(Self, ArrayView[&Renderable], style? : &IntoStyle, end_section? : Bool) -> Unit
 pub fn Table::add_section(Self) -> Unit
 pub fn Table::expand(Self) -> Bool
 pub fn Table::get_row_style(Self, Console, Int32) -> Style raise
 pub fn Table::grid(headers? : Array[&IntoColumn], padding? : ArrayView[Int32], collapse_padding? : Bool, pad_edge? : Bool, expand? : Bool) -> Self raise RichError
-pub fn Table::new(headers? : Array[&IntoColumn], title? : &IntoText, caption? : &IntoText, width? : Int32, min_width? : Int32, box_? : Box, no_box? : Bool, safe_box? : Bool, padding? : ArrayView[Int32], collapse_padding? : Bool, pad_edge? : Bool, expand? : Bool, show_header? : Bool, show_footer? : Bool, show_edge? : Bool, show_lines? : Bool, leading? : Int32, style? : &IntoStyle, row_styles? : Array[&IntoStyle], header_style? : &IntoStyle, footer_style? : &IntoStyle, border_style? : &IntoStyle, title_style? : &IntoStyle, caption_style? : &IntoStyle, title_justify? : JustifyMethod, caption_justify? : JustifyMethod, highlight? : Bool) -> Self raise RichError
 pub fn Table::padding(Self) -> (Int32, Int32, Int32, Int32)
 pub fn Table::row_count(Self) -> Int32
 pub fn Table::set_expand(Self, Bool) -> Unit
@@ -966,13 +966,13 @@ pub impl Renderable for TextType
 pub struct Theme {
   styles : Map[String, Style]
 }
+pub fn Theme::Theme(styles? : Map[String, &IntoStyle], inherit_styles? : Bool) -> Self raise RichError
 pub fn Theme::config(Self) -> String
 pub fn Theme::from_config(String, inherit_styles? : Bool) -> Self raise RichError
-pub fn Theme::new(styles? : Map[String, &IntoStyle], inherit_styles? : Bool) -> Self raise RichError
 
 type ThemeStack
+pub fn ThemeStack::ThemeStack(Theme) -> Self
 pub fn ThemeStack::get(Self, String) -> Style?
-pub fn ThemeStack::new(Theme) -> Self
 pub fn ThemeStack::pop_theme(Self) -> Unit raise RichError
 pub fn ThemeStack::push_theme(Self, Theme, inherit_styles? : Bool) -> Unit
 
@@ -988,7 +988,7 @@ pub struct VerticalCenter {
   renderable : &Renderable
   style : StyleType?
 }
-pub fn VerticalCenter::new(&Renderable, style? : &IntoStyle) -> Self
+pub fn VerticalCenter::VerticalCenter(&Renderable, style? : &IntoStyle) -> Self
 pub impl Renderable for VerticalCenter
 
 // Type aliases

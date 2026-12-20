@@ -9,7 +9,7 @@ pub fn get_console() -> Console {
   match global_console.val {
     Some(c) => c
     None => {
-      let c = Console::new() catch { _ => abort("unable to create console") }
+      let c = Console() catch { _ => abort("unable to create console") }
       global_console.val = Some(c)
       c
     }
@@ -18,7 +18,7 @@ pub fn get_console() -> Console {
 
 ///|
 /// Replace the global console (upstream `reconfigure(**kwargs)`; create the
-/// console with `Console::new(...)` and pass it here).
+/// console with `Console(...)` and pass it here).
 pub fn reconfigure(console : Console) -> Unit {
   global_console.val = Some(console)
 }
@@ -32,7 +32,7 @@ pub fn print(
   file? : &ConsoleFile,
 ) -> Unit raise {
   let console = match file {
-    Some(f) => Console::new(file=f)
+    Some(f) => Console(file=f)
     None => get_console()
   }
   console.print(object, end~)
@@ -47,7 +47,7 @@ pub fn print_many(
   file? : &ConsoleFile,
 ) -> Unit raise {
   let console = match file {
-    Some(f) => Console::new(file=f)
+    Some(f) => Console(file=f)
     None => get_console()
   }
   console.print_many(objects, sep~, end~)

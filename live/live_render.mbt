@@ -47,7 +47,7 @@ pub(all) struct LiveRender {
 }
 
 ///|
-pub fn LiveRender::new(
+pub fn LiveRender::LiveRender(
   renderable : &@rich.Renderable,
   style~ : &@rich.IntoStyle = "",
   vertical_overflow~ : VerticalOverflowMethod = Ellipsis,
@@ -91,9 +91,9 @@ pub fn LiveRender::position_cursor(self : LiveRender) -> @rich.Control {
         codes.push(CodeInt(CursorUp, 1))
         codes.push(CodeInt(EraseInLine, 2))
       }
-      @rich.Control::new(codes)
+      @rich.Control(codes)
     }
-    None => @rich.Control::new([])
+    None => @rich.Control([])
   }
 }
 
@@ -108,9 +108,9 @@ pub fn LiveRender::restore_cursor(self : LiveRender) -> @rich.Control {
         codes.push(CodeInt(CursorUp, 1))
         codes.push(CodeInt(EraseInLine, 2))
       }
-      @rich.Control::new(codes)
+      @rich.Control(codes)
     }
-    None => @rich.Control::new([])
+    None => @rich.Control([])
   }
 }
 

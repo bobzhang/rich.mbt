@@ -18,106 +18,100 @@ test "system" {
 
 ///|
 test "windows" {
-  assert_eq(@color.Color::new("red", Windows, number=1).get_ansi_codes(), ["31"])
+  assert_eq(@color.Color("red", Windows, number=1).get_ansi_codes(), ["31"])
 }
 
 ///|
 test "truecolor" {
   assert_eq(
     @color.Color::parse("#ff0000").get_truecolor(),
-    @color.ColorTriplet::new(255, 0, 0),
+    @color.ColorTriplet(255, 0, 0),
   )
   assert_eq(
     @color.Color::parse("red").get_truecolor(),
-    @color.ColorTriplet::new(128, 0, 0),
+    @color.ColorTriplet(128, 0, 0),
   )
   assert_eq(
     @color.Color::parse("color(1)").get_truecolor(),
-    @color.ColorTriplet::new(128, 0, 0),
+    @color.ColorTriplet(128, 0, 0),
   )
   assert_eq(
     @color.Color::parse("color(17)").get_truecolor(),
-    @color.ColorTriplet::new(0, 0, 95),
+    @color.ColorTriplet(0, 0, 95),
   )
   assert_eq(
     @color.Color::parse("default").get_truecolor(),
-    @color.ColorTriplet::new(0, 0, 0),
+    @color.ColorTriplet(0, 0, 0),
   )
   assert_eq(
     @color.Color::parse("default").get_truecolor(foreground=false),
-    @color.ColorTriplet::new(255, 255, 255),
+    @color.ColorTriplet(255, 255, 255),
   )
   assert_eq(
-    @color.Color::new("red", Windows, number=1).get_truecolor(),
-    @color.ColorTriplet::new(197, 15, 31),
+    @color.Color("red", Windows, number=1).get_truecolor(),
+    @color.ColorTriplet(197, 15, 31),
   )
 }
 
 ///|
 test "parse success" {
-  assert_eq(
-    @color.Color::parse("default"),
-    @color.Color::new("default", Default),
-  )
-  assert_eq(
-    @color.Color::parse("red"),
-    @color.Color::new("red", Standard, number=1),
-  )
+  assert_eq(@color.Color::parse("default"), @color.Color("default", Default))
+  assert_eq(@color.Color::parse("red"), @color.Color("red", Standard, number=1))
   assert_eq(
     @color.Color::parse("bright_red"),
-    @color.Color::new("bright_red", Standard, number=9),
+    @color.Color("bright_red", Standard, number=9),
   )
   assert_eq(
     @color.Color::parse("yellow4"),
-    @color.Color::new("yellow4", EightBit, number=106),
+    @color.Color("yellow4", EightBit, number=106),
   )
   assert_eq(
     @color.Color::parse("color(100)"),
-    @color.Color::new("color(100)", EightBit, number=100),
+    @color.Color("color(100)", EightBit, number=100),
   )
   assert_eq(
     @color.Color::parse("#112233"),
-    @color.Color::new(
+    @color.Color(
       "#112233",
       Truecolor,
-      triplet=@color.ColorTriplet::new(0x11, 0x22, 0x33),
+      triplet=@color.ColorTriplet(0x11, 0x22, 0x33),
     ),
   )
   assert_eq(
     @color.Color::parse("rgb(90,100,110)"),
-    @color.Color::new(
+    @color.Color(
       "rgb(90,100,110)",
       Truecolor,
-      triplet=@color.ColorTriplet::new(90, 100, 110),
+      triplet=@color.ColorTriplet(90, 100, 110),
     ),
   )
   assert_eq(
     @color.Color::parse(" RGB( 1, 2 ,3)"),
-    @color.Color::new(
+    @color.Color(
       "rgb( 1, 2 ,3)",
       Truecolor,
-      triplet=@color.ColorTriplet::new(1, 2, 3),
+      triplet=@color.ColorTriplet(1, 2, 3),
     ),
   )
 }
 
 ///|
 test "from triplet, rgb, ansi, default" {
-  let expected = @color.Color::new(
+  let expected = @color.Color(
     "#102030",
     Truecolor,
-    triplet=@color.ColorTriplet::new(0x10, 0x20, 0x30),
+    triplet=@color.ColorTriplet(0x10, 0x20, 0x30),
   )
   assert_eq(
-    @color.Color::from_triplet(@color.ColorTriplet::new(0x10, 0x20, 0x30)),
+    @color.Color::from_triplet(@color.ColorTriplet(0x10, 0x20, 0x30)),
     expected,
   )
   assert_eq(@color.Color::from_rgb(16.0, 32.0, 48.0), expected)
   assert_eq(
     @color.Color::from_ansi(1),
-    @color.Color::new("color(1)", Standard, number=1),
+    @color.Color("color(1)", Standard, number=1),
   )
-  assert_eq(@color.Color::default(), @color.Color::new("default", Default))
+  assert_eq(@color.Color::default(), @color.Color("default", Default))
 }
 
 ///|
@@ -170,7 +164,7 @@ test "downgrade" {
   ) raise {
     assert_eq(
       @color.Color::parse(color).downgrade(system),
-      @color.Color::new(color, t, number=n),
+      @color.Color(color, t, number=n),
     )
   }
 
@@ -192,28 +186,25 @@ test "downgrade" {
 test "parse_rgb_hex and blend_rgb" {
   assert_eq(
     @color.parse_rgb_hex("aabbcc"),
-    @color.ColorTriplet::new(0xAA, 0xBB, 0xCC),
+    @color.ColorTriplet(0xAA, 0xBB, 0xCC),
   )
   assert_eq(
     @color.blend_rgb(
-      @color.ColorTriplet::new(10, 20, 30),
-      @color.ColorTriplet::new(30, 40, 50),
+      @color.ColorTriplet(10, 20, 30),
+      @color.ColorTriplet(30, 40, 50),
     ),
-    @color.ColorTriplet::new(20, 30, 40),
+    @color.ColorTriplet(20, 30, 40),
   )
 }
 
 ///|
 test "color triplet" {
-  assert_eq(@color.ColorTriplet::new(255, 255, 255).hex(), "#ffffff")
-  assert_eq(@color.ColorTriplet::new(0, 255, 0).hex(), "#00ff00")
-  assert_eq(@color.ColorTriplet::new(255, 255, 255).rgb(), "rgb(255,255,255)")
-  assert_eq(@color.ColorTriplet::new(0, 255, 0).rgb(), "rgb(0,255,0)")
-  assert_eq(
-    @color.ColorTriplet::new(255, 255, 255).normalized(),
-    (1.0, 1.0, 1.0),
-  )
-  assert_eq(@color.ColorTriplet::new(0, 255, 0).normalized(), (0.0, 1.0, 0.0))
+  assert_eq(@color.ColorTriplet(255, 255, 255).hex(), "#ffffff")
+  assert_eq(@color.ColorTriplet(0, 255, 0).hex(), "#00ff00")
+  assert_eq(@color.ColorTriplet(255, 255, 255).rgb(), "rgb(255,255,255)")
+  assert_eq(@color.ColorTriplet(0, 255, 0).rgb(), "rgb(0,255,0)")
+  assert_eq(@color.ColorTriplet(255, 255, 255).normalized(), (1.0, 1.0, 1.0))
+  assert_eq(@color.ColorTriplet(0, 255, 0).normalized(), (0.0, 1.0, 0.0))
 }
 
 ///|
@@ -243,7 +234,7 @@ test "parse unicode whitespace and digits (oracle)" {
     p("#FF0000"),
     content="Color('#ff0000', ColorType.TRUECOLOR, triplet=ColorTriplet(red=255, green=0, blue=0))",
   )
-  assert_eq(@color.parse_rgb_hex(" f+f00"), @color.ColorTriplet::new(15, 15, 0))
+  assert_eq(@color.parse_rgb_hex(" f+f00"), @color.ColorTriplet(15, 15, 0))
 }
 
 ///|

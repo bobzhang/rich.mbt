@@ -17,8 +17,8 @@ fn replace_link_ids(render : String) -> String {
 
 ///|
 fn render(renderable : &@rich.Renderable) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width=100,
     file~,
     color_system=Some("truecolor"),
@@ -31,7 +31,7 @@ fn render(renderable : &@rich.Renderable) -> String raise {
 
 ///|
 test "test_markdown_render" {
-  let markdown = @markdown.Markdown::new(markdown_source)
+  let markdown = @markdown.Markdown(markdown_source)
   let rendered_markdown = render(markdown)
   let expected = "                                              \u{1b}[1;4mHeading\u{1b}[0m                                               \n\n\u{1b}[4;35mSub-heading\u{1b}[0m                                                                                         \n\n\u{1b}[1;35mHeading\u{1b}[0m                                                                                             \n\n\u{1b}[3;35mH4 Heading\u{1b}[0m                                                                                          \n\n\u{1b}[3mH5 Heading\u{1b}[0m                                                                                          \n\n\u{1b}[2mH6 Heading\u{1b}[0m                                                                                          \n\nParagraphs are separated by a blank line.                                                           \n\nTwo spaces at the end of a line produces a line break.                                              \n\nText attributes \u{1b}[3mitalic\u{1b}[0m, \u{1b}[1mbold\u{1b}[0m, \u{1b}[1;36;40mmonospace\u{1b}[0m.                                                            \n\nHorizontal rule:                                                                                    \n\n\u{1b}[2m----------------------------------------------------------------------------------------------------\u{1b}[0m\n\nBullet list:                                                                                        \n\n\u{1b}[1m • \u{1b}[0mapples                                                                                           \n\u{1b}[1m • \u{1b}[0moranges                                                                                          \n\u{1b}[1m • \u{1b}[0mpears                                                                                            \n\nNumbered list:                                                                                      \n\n\u{1b}[36m 1 \u{1b}[0mlather                                                                                           \n\u{1b}[36m 2 \u{1b}[0mrinse                                                                                            \n\u{1b}[36m 3 \u{1b}[0mrepeat                                                                                           \n\nAn \u{1b}]8;id=0;foo\u{1b}\\\u{1b}[4;34mexample\u{1b}[0m\u{1b}]8;;\u{1b}\\.                                                                                         \n\n\u{1b}[35m▌ \u{1b}[0m\u{1b}[35mMarkdown uses email-style > characters for blockquoting.\u{1b}[0m\u{1b}[35m                                        \u{1b}[0m\n\u{1b}[35m▌ \u{1b}[0m\u{1b}[35mLorem ipsum\u{1b}[0m\u{1b}[35m                                                                                     \u{1b}[0m\n\n🌆 \u{1b}]8;id=0;foo\u{1b}\\progress\u{1b}]8;;\u{1b}\\                                                                                         \n\n\u{1b}[48;2;39;40;34m                                                                                                    \u{1b}[0m\n\u{1b}[48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34ma=1\u{1b}[0m\u{1b}[48;2;39;40;34m                                                                                               \u{1b}[0m\u{1b}[48;2;39;40;34m \u{1b}[0m\n\u{1b}[48;2;39;40;34m                                                                                                    \u{1b}[0m\n\n\u{1b}[48;2;39;40;34m                                                                                                    \u{1b}[0m\n\u{1b}[48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;255;70;137;48;2;39;40;34mimport\u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34mthis\u{1b}[0m\u{1b}[48;2;39;40;34m                                                                                       \u{1b}[0m\u{1b}[48;2;39;40;34m \u{1b}[0m\n\u{1b}[48;2;39;40;34m                                                                                                    \u{1b}[0m\n\n\u{1b}[48;2;39;40;34m                                                                                                    \u{1b}[0m\n\u{1b}[48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34mfoobar\u{1b}[0m\u{1b}[48;2;39;40;34m                                                                                            \u{1b}[0m\u{1b}[48;2;39;40;34m \u{1b}[0m\n\u{1b}[48;2;39;40;34m                                                                                                    \u{1b}[0m\n\n\u{1b}[48;2;39;40;34m                                                                                                    \u{1b}[0m\n\u{1b}[48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34mimport this\u{1b}[0m\u{1b}[48;2;39;40;34m                                                                                       \u{1b}[0m\u{1b}[48;2;39;40;34m \u{1b}[0m\n\u{1b}[48;2;39;40;34m                                                                                                    \u{1b}[0m\n\n\u{1b}[36m 1 \u{1b}[0mList item                                                                                        \n\u{1b}[36m   \u{1b}[0m\u{1b}[48;2;39;40;34m                                                                                                 \u{1b}[0m\n\u{1b}[36m   \u{1b}[0m\u{1b}[48;2;39;40;34m \u{1b}[0m\u{1b}[38;2;248;248;242;48;2;39;40;34mCode block\u{1b}[0m\u{1b}[48;2;39;40;34m                                                                                     \u{1b}[0m\u{1b}[48;2;39;40;34m \u{1b}[0m\n\u{1b}[36m   \u{1b}[0m\u{1b}[48;2;39;40;34m                                                                                                 \u{1b}[0m\n"
   assert_eq(rendered_markdown, expected)
@@ -39,7 +39,7 @@ test "test_markdown_render" {
 
 ///|
 test "test_inline_code" {
-  let markdown = @markdown.Markdown::new(
+  let markdown = @markdown.Markdown(
     "inline `import this` code",
     inline_code_lexer="python",
     inline_code_theme="emacs",
@@ -51,7 +51,7 @@ test "test_inline_code" {
 
 ///|
 test "test_markdown_table" {
-  let markdown = @markdown.Markdown::new(
+  let markdown = @markdown.Markdown(
     "| Year |                      Title                       | Director          |  Box Office (USD) |\n|------|:------------------------------------------------:|:------------------|------------------:|\n| 1982 |            *E.T. the Extra-Terrestrial*          | Steven Spielberg  |    $792.9 million |\n| 1980 |  Star Wars: Episode V – The Empire Strikes Back  | Irvin Kershner    |    $538.4 million |\n| 1983 |    Star Wars: Episode VI – Return of the Jedi    | Richard Marquand  |    $475.1 million |\n| 1981 |             Raiders of the Lost Ark              | Steven Spielberg  |    $389.9 million |\n| 1984 |       Indiana Jones and the Temple of Doom       | Steven Spielberg  |    $333.1 million |\n",
   )
   let result = render(markdown)
@@ -62,7 +62,7 @@ test "test_markdown_table" {
 ///|
 /// Regression test for https://github.com/Textualize/rich/issues/3115
 test "test_inline_styles_in_table" {
-  let markdown = @markdown.Markdown::new(
+  let markdown = @markdown.Markdown(
     "| Year | This **column** displays _the_ movie _title_ ~~description~~ | Director          |  Box Office (USD) |\n|------|:----------------------------------------------------------:|:------------------|------------------:|\n| 1982 | *E.T. the Extra-Terrestrial* ([Wikipedia article](https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial)) | Steven Spielberg  |    $792.9 million |\n| 1980 |  Star Wars: Episode V – The *Empire* **Strikes** ~~Back~~  | Irvin Kershner    |    $538.4 million |\n",
   )
   let result = render(markdown)
@@ -73,7 +73,7 @@ test "test_inline_styles_in_table" {
 ///|
 /// Regression test for https://github.com/Textualize/rich/issues/3115
 test "test_inline_styles_with_justification" {
-  let markdown = @markdown.Markdown::new(
+  let markdown = @markdown.Markdown(
     "| left | center | right |\n| :- | :-: | -: |\n| This is a long row | because it contains | a fairly long sentence. |\n| a*b* _c_ ~~d~~ e | a*b* _c_ ~~d~~ e | a*b* _c_ ~~d~~ e |",
   )
   let result = render(markdown)
@@ -83,9 +83,7 @@ test "test_inline_styles_with_justification" {
 
 ///|
 test "test_partial_table" {
-  let markdown = @markdown.Markdown::new(
-    "| Simple | Table |\n| ------ | ----- ",
-  )
+  let markdown = @markdown.Markdown("| Simple | Table |\n| ------ | ----- ")
   let result = render(markdown)
   let expected = "\n\u{1b}[36m               \u{1b}[0m\n\u{1b}[36m \u{1b}[0m\u{1b}[36mSimple\u{1b}[0m\u{1b}[1m \u{1b}[0m\u{1b}[36m \u{1b}[0m\u{1b}[36mTable\u{1b}[0m\u{1b}[36m \u{1b}[0m\n\u{1b}[36m ───────────── \u{1b}[0m\n\u{1b}[36m               \u{1b}[0m\n"
   assert_eq(result, expected)
@@ -95,10 +93,10 @@ test "test_partial_table" {
 /// A table with empty cells is rendered without extra newlines above.
 /// Regression test for #3027 https://github.com/Textualize/rich/issues/3027
 test "test_table_with_empty_cells" {
-  let complete_table = @markdown.Markdown::new(
+  let complete_table = @markdown.Markdown(
     "| First Header  | Second Header |\n| ------------- | ------------- |\n| Content Cell  | Content Cell  |\n| Content Cell  | Content Cell  |\n",
   )
-  let table_with_empty_cells = @markdown.Markdown::new(
+  let table_with_empty_cells = @markdown.Markdown(
     "| First Header  |               |\n| ------------- | ------------- |\n| Content Cell  | Content Cell  |\n|               | Content Cell  |\n",
   )
   let result = render(table_with_empty_cells).split("\n").count()
@@ -114,7 +112,7 @@ test "test_table_with_empty_cells" {
 /// (`Name.Builtin`, green in monokai); upstream's own test fails with the
 /// Pygments of the oracle environment, so `print` is green here.
 test "test_inline_code_in_table_cells" {
-  let markdown = @markdown.Markdown::new(
+  let markdown = @markdown.Markdown(
     "| Col |\n|---|\n| `print('hello');` |\n",
     inline_code_theme="monokai",
     inline_code_lexer="python",

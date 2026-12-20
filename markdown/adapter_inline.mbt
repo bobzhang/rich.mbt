@@ -27,7 +27,7 @@ priv struct InlineConv {
 }
 
 ///|
-fn InlineConv::new(
+fn InlineConv::InlineConv(
   src : String,
   defs : Map[String, @cmark.LabelDef],
   snippet~ : Bool,
@@ -498,7 +498,7 @@ fn Converter::inline_block(
     self.inline_text(self.lines_source(lines))
     return
   }
-  let conv = InlineConv::new(
+  let conv = InlineConv(
     self.src,
     self.defs,
     snippet=false,
@@ -623,7 +623,7 @@ fn Converter::inline_text(self : Converter, content : String) -> Unit {
   let snippet = "x\n" +
     escaped.split("\n").map(l => "    " + l.to_owned()).join("\n")
   let doc = self.parse(snippet)
-  let conv = InlineConv::new(snippet, self.defs, snippet=true)
+  let conv = InlineConv(snippet, self.defs, snippet=true)
   conv.escaped_lt = escaped_lt
   let scope = conv.new_scope()
   guard first_paragraph(doc.block) is Some(p) else {

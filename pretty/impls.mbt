@@ -339,7 +339,7 @@ pub struct Tuple {
 }
 
 ///|
-pub fn Tuple::new(items : Array[&PrettyRepr]) -> Tuple {
+pub fn Tuple::Tuple(items : Array[&PrettyRepr]) -> Tuple {
   { items, }
 }
 
@@ -359,7 +359,7 @@ pub struct Leaf {
 ///|
 /// A leaf with the given repr (shown verbatim; `max_string` does not
 /// apply).
-pub fn Leaf::new(repr : String) -> Leaf {
+pub fn Leaf::Leaf(repr : String) -> Leaf {
   { repr, }
 }
 
@@ -388,7 +388,7 @@ pub struct Dict {
 }
 
 ///|
-pub fn Dict::new(items : Array[(&PrettyRepr, &PrettyRepr)]) -> Dict {
+pub fn Dict::Dict(items : Array[(&PrettyRepr, &PrettyRepr)]) -> Dict {
   { items, }
 }
 

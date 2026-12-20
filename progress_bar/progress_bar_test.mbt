@@ -5,8 +5,8 @@ fn render(
   renderable : &@rich.Renderable,
   no_wrap~ : Bool = false,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width=100,
     file~,
     color_system=Some("truecolor"),
@@ -19,14 +19,14 @@ fn render(
 
 ///|
 test "init" {
-  let bar = @progress_bar.ProgressBar::new(completed=50.0)
+  let bar = @progress_bar.ProgressBar(completed=50.0)
   inspect(bar.repr(), content="<Bar 50.0 of 100.0>")
   assert_eq(bar.percentage_completed(), Some(50.0))
 }
 
 ///|
 test "update" {
-  let bar = @progress_bar.ProgressBar::new()
+  let bar = @progress_bar.ProgressBar()
   assert_eq(bar.completed, 0.0)
   assert_eq(bar.total, Some(100.0))
   bar.update(10.0, total=20.0)
@@ -39,7 +39,7 @@ test "update" {
 
 ///|
 test "render" {
-  let bar = @progress_bar.ProgressBar::new(completed=11.0, width=50)
+  let bar = @progress_bar.ProgressBar(completed=11.0, width=50)
   assert_eq(
     render(bar),
     "\u{1b}[38;2;249;38;114m━━━━━\u{1b}[0m\u{1b}[38;2;249;38;114m╸\u{1b}[0m\u{1b}[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u{1b}[0m",
@@ -53,8 +53,8 @@ test "render" {
 
 ///|
 test "measure" {
-  let console = @rich.Console::new(width=120, environ={})
-  let bar = @progress_bar.ProgressBar::new()
+  let console = @rich.Console(width=120, environ={})
+  let bar = @progress_bar.ProgressBar()
   let measurement = @rich.Renderable::rich_measure(
     bar,
     console,
@@ -67,13 +67,13 @@ test "measure" {
 ///|
 test "zero_total" {
   // Shouldn't throw zero division error
-  let bar = @progress_bar.ProgressBar::new(total=Some(0.0))
+  let bar = @progress_bar.ProgressBar(total=Some(0.0))
   ignore(render(bar))
 }
 
 ///|
 test "pulse" {
-  let bar = @progress_bar.ProgressBar::new(pulse=true, animation_time=10.0)
+  let bar = @progress_bar.ProgressBar(pulse=true, animation_time=10.0)
   assert_eq(
     render(bar),
     "\u{1b}[38;2;249;38;114m━\u{1b}[0m\u{1b}[38;2;244;38;112m━\u{1b}[0m\u{1b}[38;2;230;39;108m━\u{1b}[0m\u{1b}[38;2;209;42;102m━\u{1b}[0m\u{1b}[38;2;183;44;94m━\u{1b}[0m\u{1b}[38;2;153;48;86m━\u{1b}[0m\u{1b}[38;2;123;51;77m━\u{1b}[0m\u{1b}[38;2;97;53;69m━\u{1b}[0m\u{1b}[38;2;76;56;63m━\u{1b}[0m\u{1b}[38;2;62;57;59m━\u{1b}[0m\u{1b}[38;2;58;58;58m━\u{1b}[0m\u{1b}[38;2;62;57;59m━\u{1b}[0m\u{1b}[38;2;76;56;63m━\u{1b}[0m\u{1b}[38;2;97;53;69m━\u{1b}[0m\u{1b}[38;2;123;51;77m━\u{1b}[0m\u{1b}[38;2;153;48;86m━\u{1b}[0m\u{1b}[38;2;183;44;94m━\u{1b}[0m\u{1b}[38;2;209;42;102m━\u{1b}[0m\u{1b}[38;2;230;39;108m━\u{1b}[0m\u{1b}[38;2;244;38;112m━\u{1b}[0m\u{1b}[38;2;249;38;114m━\u{1b}[0m\u{1b}[38;2;244;38;112m━\u{1b}[0m\u{1b}[38;2;230;39;108m━\u{1b}[0m\u{1b}[38;2;209;42;102m━\u{1b}[0m\u{1b}[38;2;183;44;94m━\u{1b}[0m\u{1b}[38;2;153;48;86m━\u{1b}[0m\u{1b}[38;2;123;51;77m━\u{1b}[0m\u{1b}[38;2;97;53;69m━\u{1b}[0m\u{1b}[38;2;76;56;63m━\u{1b}[0m\u{1b}[38;2;62;57;59m━\u{1b}[0m\u{1b}[38;2;58;58;58m━\u{1b}[0m\u{1b}[38;2;62;57;59m━\u{1b}[0m\u{1b}[38;2;76;56;63m━\u{1b}[0m\u{1b}[38;2;97;53;69m━\u{1b}[0m\u{1b}[38;2;123;51;77m━\u{1b}[0m\u{1b}[38;2;153;48;86m━\u{1b}[0m\u{1b}[38;2;183;44;94m━\u{1b}[0m\u{1b}[38;2;209;42;102m━\u{1b}[0m\u{1b}[38;2;230;39;108m━\u{1b}[0m\u{1b}[38;2;244;38;112m━\u{1b}[0m\u{1b}[38;2;249;38;114m━\u{1b}[0m\u{1b}[38;2;244;38;112m━\u{1b}[0m\u{1b}[38;2;230;39;108m━\u{1b}[0m\u{1b}[38;2;209;42;102m━\u{1b}[0m\u{1b}[38;2;183;44;94m━\u{1b}[0m\u{1b}[38;2;153;48;86m━\u{1b}[0m\u{1b}[38;2;123;51;77m━\u{1b}[0m\u{1b}[38;2;97;53;69m━\u{1b}[0m\u{1b}[38;2;76;56;63m━\u{1b}[0m\u{1b}[38;2;62;57;59m━\u{1b}[0m\u{1b}[38;2;58;58;58m━\u{1b}[0m\u{1b}[38;2;62;57;59m━\u{1b}[0m\u{1b}[38;2;76;56;63m━\u{1b}[0m\u{1b}[38;2;97;53;69m━\u{1b}[0m\u{1b}[38;2;123;51;77m━\u{1b}[0m\u{1b}[38;2;153;48;86m━\u{1b}[0m\u{1b}[38;2;183;44;94m━\u{1b}[0m\u{1b}[38;2;209;42;102m━\u{1b}[0m\u{1b}[38;2;230;39;108m━\u{1b}[0m\u{1b}[38;2;244;38;112m━\u{1b}[0m\u{1b}[38;2;249;38;114m━\u{1b}[0m\u{1b}[38;2;244;38;112m━\u{1b}[0m\u{1b}[38;2;230;39;108m━\u{1b}[0m\u{1b}[38;2;209;42;102m━\u{1b}[0m\u{1b}[38;2;183;44;94m━\u{1b}[0m\u{1b}[38;2;153;48;86m━\u{1b}[0m\u{1b}[38;2;123;51;77m━\u{1b}[0m\u{1b}[38;2;97;53;69m━\u{1b}[0m\u{1b}[38;2;76;56;63m━\u{1b}[0m\u{1b}[38;2;62;57;59m━\u{1b}[0m\u{1b}[38;2;58;58;58m━\u{1b}[0m\u{1b}[38;2;62;57;59m━\u{1b}[0m\u{1b}[38;2;76;56;63m━\u{1b}[0m\u{1b}[38;2;97;53;69m━\u{1b}[0m\u{1b}[38;2;123;51;77m━\u{1b}[0m\u{1b}[38;2;153;48;86m━\u{1b}[0m\u{1b}[38;2;183;44;94m━\u{1b}[0m\u{1b}[38;2;209;42;102m━\u{1b}[0m\u{1b}[38;2;230;39;108m━\u{1b}[0m\u{1b}[38;2;244;38;112m━\u{1b}[0m\u{1b}[38;2;249;38;114m━\u{1b}[0m\u{1b}[38;2;244;38;112m━\u{1b}[0m\u{1b}[38;2;230;39;108m━\u{1b}[0m\u{1b}[38;2;209;42;102m━\u{1b}[0m\u{1b}[38;2;183;44;94m━\u{1b}[0m\u{1b}[38;2;153;48;86m━\u{1b}[0m\u{1b}[38;2;123;51;77m━\u{1b}[0m\u{1b}[38;2;97;53;69m━\u{1b}[0m\u{1b}[38;2;76;56;63m━\u{1b}[0m\u{1b}[38;2;62;57;59m━\u{1b}[0m\u{1b}[38;2;58;58;58m━\u{1b}[0m\u{1b}[38;2;62;57;59m━\u{1b}[0m\u{1b}[38;2;76;56;63m━\u{1b}[0m\u{1b}[38;2;97;53;69m━\u{1b}[0m\u{1b}[38;2;123;51;77m━\u{1b}[0m\u{1b}[38;2;153;48;86m━\u{1b}[0m\u{1b}[38;2;183;44;94m━\u{1b}[0m\u{1b}[38;2;209;42;102m━\u{1b}[0m\u{1b}[38;2;230;39;108m━\u{1b}[0m\u{1b}[38;2;244;38;112m━\u{1b}[0m",
@@ -82,7 +82,7 @@ test "pulse" {
 
 ///|
 test "get_pulse_segments" {
-  let bar = @progress_bar.ProgressBar::new()
+  let bar = @progress_bar.ProgressBar()
   let segments = bar.get_pulse_segments(
     @rich.Style::parse("red"),
     @rich.Style::parse("yellow"),
@@ -92,10 +92,10 @@ test "get_pulse_segments" {
   )
   let expected : Array[@rich.Segment] = []
   for _ in 0..<10 {
-    expected.push(@rich.Segment::new("━", style=@rich.Style::parse("red")))
+    expected.push(@rich.Segment("━", style=@rich.Style::parse("red")))
   }
   for _ in 0..<10 {
-    expected.push(@rich.Segment::new("━", style=@rich.Style::parse("yellow")))
+    expected.push(@rich.Segment("━", style=@rich.Style::parse("yellow")))
   }
   assert_true(segments == expected)
 }

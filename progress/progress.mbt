@@ -31,10 +31,10 @@ pub(all) struct Progress {
 /// `TimeRemainingColumn`.
 pub fn Progress::get_default_columns() -> Array[&ProgressColumn] {
   [
-    TextColumn::new("[progress.description]{task.description}"),
-    BarColumn::new(),
-    TaskProgressColumn::new(),
-    TimeRemainingColumn::new(),
+    TextColumn("[progress.description]{task.description}"),
+    BarColumn(),
+    TaskProgressColumn(),
+    TimeRemainingColumn(),
   ]
 }
 
@@ -53,7 +53,7 @@ pub fn Progress::get_default_columns() -> Array[&ProgressColumn] {
 /// * `get_time`: the clock, defaults to `console.get_time`.
 /// * `disable`: disable the progress display.
 /// * `expand`: expand the tasks table to fit the width.
-pub fn Progress::new(
+pub fn Progress::Progress(
   columns~ : Array[&ProgressColumn] = [],
   console? : @rich.Console,
   auto_refresh~ : Bool = true,
@@ -74,7 +74,7 @@ pub fn Progress::new(
     None => @rich.get_console()
   }
   let cell : Ref[Progress?] = Ref(None)
-  let live = @live.Live::new(
+  let live = @live.Live(
     console~,
     auto_refresh~,
     refresh_per_second~,
@@ -84,7 +84,7 @@ pub fn Progress::new(
     get_renderable=() => {
       match cell.val {
         Some(progress) => progress.get_renderable()
-        None => @rich.Group::new([])
+        None => @rich.Group([])
       }
     },
   )
@@ -327,7 +327,7 @@ pub fn Progress::refresh(self : Progress) -> Unit raise {
 ///|
 /// Get a renderable for the progress display.
 pub fn Progress::get_renderable(self : Progress) -> &@rich.Renderable raise {
-  @rich.Group::new(self.get_renderables())
+  @rich.Group(self.get_renderables())
 }
 
 ///|
@@ -382,7 +382,7 @@ pub fn Progress::add_task(
   visible~ : Bool = true,
   fields~ : Map[String, Json] = {},
 ) -> Int32 raise {
-  let task = Task::new(
+  let task = Task(
     self.task_index,
     description,
     total,

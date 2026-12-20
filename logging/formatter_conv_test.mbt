@@ -4975,8 +4975,8 @@ test "formatter numeric conversions match Python" {
   ]
   for case in cases {
     let (created, fmt, expected) = case
-    let record = @logging.LogRecord::new(20, "abcdef", created~)
-    let actual = @logging.Formatter::new(fmt~).format_message(record)
+    let record = @logging.LogRecord(20, "abcdef", created~)
+    let actual = @logging.Formatter(fmt~).format_message(record)
     if actual != expected {
       fail(
         "\{fmt} with created=\{created}: \{actual.escape()} != \{expected.escape()}",
@@ -4988,14 +4988,14 @@ test "formatter numeric conversions match Python" {
 ///|
 test "formatter edge values match Python" {
   assert_eq(
-    @logging.Formatter::new(fmt="%(levelno)d|%(levelno)012d").format_message(
-      @logging.LogRecord::new(-2147483648, "m"),
+    @logging.Formatter(fmt="%(levelno)d|%(levelno)012d").format_message(
+      @logging.LogRecord(-2147483648, "m"),
     ),
     "-2147483648|-02147483648",
   )
   assert_eq(
-    @logging.Formatter::new(fmt="%(created)#f|%(created)#e|%(created)#g").format_message(
-      @logging.LogRecord::new(20, "m", created=@double.infinity),
+    @logging.Formatter(fmt="%(created)#f|%(created)#e|%(created)#g").format_message(
+      @logging.LogRecord(20, "m", created=@double.infinity),
     ),
     "inf|inf|inf",
   )

@@ -79,15 +79,15 @@ test "escape_backslash_end" {
   assert_eq(escaped_tags, "[red]C:\\\\[/red]")
   let escaped_text = @rich.Text::from_markup(escaped_tags)
   assert_eq(escaped_text.plain(), "C:\\")
-  assert_eq(escaped_text.spans(), [@rich.Span::new(0, 3, "red")])
+  assert_eq(escaped_text.spans(), [@rich.Span(0, 3, "red")])
 }
 
 ///|
 test "render_escape" {
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     width=80,
     color_system=None,
-    file=@rich.StringIO::new(),
+    file=@rich.StringIO(),
     environ={},
   )
   console.begin_capture()
@@ -129,7 +129,7 @@ test "parse_link" {
 test "render" {
   let result = @rich.render_markup("[bold]FOO[/bold]")
   inspect(result, content="FOO")
-  assert_eq(result.spans(), [@rich.Span::new(0, 3, "bold")])
+  assert_eq(result.spans(), [@rich.Span(0, 3, "bold")])
 }
 
 ///|
@@ -148,7 +148,7 @@ test "render_not_tags" {
 test "render_link" {
   let result = @rich.render_markup("[link=foo]FOO[/link]")
   inspect(result, content="FOO")
-  assert_eq(result.spans(), [@rich.Span::new(0, 3, "link foo")])
+  assert_eq(result.spans(), [@rich.Span(0, 3, "link foo")])
 }
 
 ///|
@@ -156,8 +156,8 @@ test "render_combine" {
   let result = @rich.render_markup("[green]X[blue]Y[/blue]Z[/green]")
   inspect(result, content="XYZ")
   assert_eq(result.spans(), [
-    @rich.Span::new(0, 3, "green"),
-    @rich.Span::new(1, 2, "blue"),
+    @rich.Span(0, 3, "green"),
+    @rich.Span(1, 2, "blue"),
   ])
 }
 
@@ -166,25 +166,22 @@ test "render_overlap" {
   let result = @rich.render_markup("[green]X[bold]Y[/green]Z[/bold]")
   inspect(result, content="XYZ")
   assert_eq(result.spans(), [
-    @rich.Span::new(0, 2, "green"),
-    @rich.Span::new(1, 3, "bold"),
+    @rich.Span(0, 2, "green"),
+    @rich.Span(1, 3, "bold"),
   ])
 }
 
 ///|
 test "adjoint" {
   let result = @rich.render_markup("[red][blue]B[/blue]R[/red]")
-  assert_eq(result.spans(), [
-    @rich.Span::new(0, 2, "red"),
-    @rich.Span::new(0, 1, "blue"),
-  ])
+  assert_eq(result.spans(), [@rich.Span(0, 2, "red"), @rich.Span(0, 1, "blue")])
 }
 
 ///|
 test "render_close" {
   let result = @rich.render_markup("[bold]X[/]Y")
   inspect(result, content="XY")
-  assert_eq(result.spans(), [@rich.Span::new(0, 1, "bold")])
+  assert_eq(result.spans(), [@rich.Span(0, 1, "bold")])
 }
 
 ///|
@@ -192,8 +189,8 @@ test "render_close_ambiguous" {
   let result = @rich.render_markup("[green]X[bold]Y[/]Z[/]")
   inspect(result, content="XYZ")
   assert_eq(result.spans(), [
-    @rich.Span::new(0, 3, "green"),
-    @rich.Span::new(1, 2, "bold"),
+    @rich.Span(0, 3, "green"),
+    @rich.Span(1, 2, "bold"),
   ])
 }
 
@@ -258,7 +255,7 @@ test "events_broken" {
 
 ///|
 test "render_meta" {
-  let console = @rich.Console::new(file=@rich.StringIO::new(), environ={})
+  let console = @rich.Console(file=@rich.StringIO(), environ={})
   fn meta(markup : String) -> Json raise {
     let text = @rich.render_markup(markup)
     Json::object(text.get_style_at_offset(console, 3).meta())

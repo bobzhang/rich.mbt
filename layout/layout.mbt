@@ -45,7 +45,7 @@ pub(open) trait Splitter {
 pub struct RowSplitter {}
 
 ///|
-pub fn RowSplitter::new() -> RowSplitter {
+pub fn RowSplitter::RowSplitter() -> RowSplitter {
   RowSplitter::{ }
 }
 
@@ -80,7 +80,7 @@ pub impl Splitter for RowSplitter with fn divide(_self, children, region) {
 pub struct ColumnSplitter {}
 
 ///|
-pub fn ColumnSplitter::new() -> ColumnSplitter {
+pub fn ColumnSplitter::ColumnSplitter() -> ColumnSplitter {
   ColumnSplitter::{ }
 }
 
@@ -121,8 +121,8 @@ pub(open) trait IntoSplitter {
 /// Look up a splitter by name (upstream `Layout.splitters`).
 pub fn splitter_by_name(name : String) -> &Splitter raise LayoutError {
   match name {
-    "row" => (RowSplitter::new() : &Splitter)
-    "column" => ColumnSplitter::new()
+    "row" => (RowSplitter() : &Splitter)
+    "column" => ColumnSplitter()
     _ => raise NoSplitter("No splitter called \{@rich.py_repr(name)}")
   }
 }
@@ -190,7 +190,7 @@ fn is_truthy(renderable : &@rich.Renderable) -> Bool {
 ///|
 /// Create a layout. Without a renderable (or with an empty string/text)
 /// the layout shows a placeholder.
-pub fn Layout::new(
+pub fn Layout::Layout(
   renderable? : &@rich.Renderable,
   name? : String,
   size? : Int32,
@@ -210,7 +210,7 @@ pub fn Layout::new(
     ratio,
     name,
     visible,
-    splitter: ColumnSplitter::new(),
+    splitter: ColumnSplitter(),
     children_: [],
     render_map: Map([]),
   }
@@ -287,22 +287,22 @@ pub impl IntoLayout for Layout with fn into_layout(self) {
 
 ///|
 pub impl IntoLayout for String with fn into_layout(self) {
-  Layout::new(renderable=self)
+  Layout(renderable=self)
 }
 
 ///|
 pub impl IntoLayout for @rich.Text with fn into_layout(self) {
-  Layout::new(renderable=self)
+  Layout(renderable=self)
 }
 
 ///|
 pub impl IntoLayout for @rich.TextType with fn into_layout(self) {
-  Layout::new(renderable=self)
+  Layout(renderable=self)
 }
 
 ///|
 pub impl IntoLayout for @panel.Panel with fn into_layout(self) {
-  Layout::new(renderable=self)
+  Layout(renderable=self)
 }
 
 ///|
@@ -336,7 +336,7 @@ pub fn Layout::split_row(
   self : Layout,
   layouts : ArrayView[&IntoLayout],
 ) -> Unit {
-  self.split(layouts, splitter=RowSplitter::new()) catch {
+  self.split(layouts, splitter=RowSplitter()) catch {
     _ => panic()
   }
 }
@@ -347,7 +347,7 @@ pub fn Layout::split_column(
   self : Layout,
   layouts : ArrayView[&IntoLayout],
 ) -> Unit {
-  self.split(layouts, splitter=ColumnSplitter::new()) catch {
+  self.split(layouts, splitter=ColumnSplitter()) catch {
     _ => panic()
   }
 }
@@ -580,13 +580,13 @@ pub fn Layout::tree(self : Layout) -> @tree.Tree raise {
     let text : &@rich.Renderable = if layout.visible {
       (LayoutPretty::{ layout, } : &@rich.Renderable)
     } else {
-      @rich.Styled::new(LayoutPretty::{ layout, }, "dim")
+      @rich.Styled(LayoutPretty::{ layout, }, "dim")
     }
     table.add_row([icon, text])
     table
   }
 
-  let tree = @tree.Tree::new(
+  let tree = @tree.Tree(
     summary(self),
     guide_style="layout.tree.\{self.splitter.name()}",
     highlight=true,

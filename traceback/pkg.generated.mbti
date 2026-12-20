@@ -28,11 +28,11 @@ pub(all) struct Frame {
   locals : Map[String, @pretty.Node]?
   last_instruction : ((Int32, Int32), (Int32, Int32))?
 }
-pub fn Frame::new(String, Int32, String, line? : String, locals? : Map[String, @pretty.Node], last_instruction? : ((Int32, Int32), (Int32, Int32))) -> Self
+pub fn Frame::Frame(String, Int32, String, line? : String, locals? : Map[String, @pretty.Node], last_instruction? : ((Int32, Int32), (Int32, Int32))) -> Self
 pub impl @json.ToJson for Frame
 
 type PathHighlighter
-pub fn PathHighlighter::new() -> Self
+pub fn PathHighlighter::PathHighlighter() -> Self
 pub impl @rich.Highlighter for PathHighlighter
 
 pub(all) struct Stack {
@@ -45,7 +45,7 @@ pub(all) struct Stack {
   is_group : Bool
   exceptions : Array[Trace]
 }
-pub fn Stack::new(String, String, syntax_error? : SyntaxErrorInfo, is_cause? : Bool, frames? : Array[Frame], notes? : Array[String], is_group? : Bool, exceptions? : Array[Trace]) -> Self
+pub fn Stack::Stack(String, String, syntax_error? : SyntaxErrorInfo, is_cause? : Bool, frames? : Array[Frame], notes? : Array[String], is_group? : Bool, exceptions? : Array[Trace]) -> Self
 pub impl @json.ToJson for Stack
 
 pub(all) struct SyntaxErrorInfo {
@@ -56,15 +56,15 @@ pub(all) struct SyntaxErrorInfo {
   msg : String
   notes : Array[String]
 }
-pub fn SyntaxErrorInfo::new(offset~ : Int32, filename~ : String, line~ : String, lineno~ : Int32, msg~ : String, notes? : Array[String]) -> Self
+pub fn SyntaxErrorInfo::SyntaxErrorInfo(offset~ : Int32, filename~ : String, line~ : String, lineno~ : Int32, msg~ : String, notes? : Array[String]) -> Self
 pub impl @json.ToJson for SyntaxErrorInfo
 
 pub(all) struct Trace {
   stacks : Array[Stack]
 }
+pub fn Trace::Trace(Array[Stack]) -> Self
 pub fn Trace::from_error(Error, exc_type? : String, frames? : Array[Frame]) -> Self
 pub fn Trace::from_json(@json.Json) -> Self raise @rich.RichError
-pub fn Trace::new(Array[Stack]) -> Self
 pub impl @json.ToJson for Trace
 
 pub(all) struct Traceback {
@@ -87,8 +87,8 @@ pub(all) struct Traceback {
   mut source_reader : (String) -> String?
   mut path_exists : (String) -> Bool
 }
+pub fn Traceback::Traceback(Trace, width? : Int32?, code_width? : Int32?, extra_lines? : Int32, theme? : &@syntax.IntoSyntaxTheme, word_wrap? : Bool, show_locals? : Bool, locals_max_length? : Int32, locals_max_string? : Int32, locals_max_depth? : Int32, locals_hide_dunder? : Bool, locals_hide_sunder? : Bool, locals_overflow? : @rich.OverflowMethod, indent_guides? : Bool, suppress? : ArrayView[String], max_frames? : Int32, source_reader? : (String) -> String?, path_exists? : (String) -> Bool) -> Self
 pub fn Traceback::guess_lexer(String, String) -> String raise @rich.RichError
-pub fn Traceback::new(Trace, width? : Int32?, code_width? : Int32?, extra_lines? : Int32, theme? : &@syntax.IntoSyntaxTheme, word_wrap? : Bool, show_locals? : Bool, locals_max_length? : Int32, locals_max_string? : Int32, locals_max_depth? : Int32, locals_hide_dunder? : Bool, locals_hide_sunder? : Bool, locals_overflow? : @rich.OverflowMethod, indent_guides? : Bool, suppress? : ArrayView[String], max_frames? : Int32, source_reader? : (String) -> String?, path_exists? : (String) -> Bool) -> Self
 pub impl @rich.Renderable for Traceback
 
 // Type aliases

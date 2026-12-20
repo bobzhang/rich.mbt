@@ -12,7 +12,7 @@ pub(all) struct Span {
 }
 
 ///|
-pub fn Span::new(start : Int32, end : Int32, style : &IntoStyle) -> Span {
+pub fn Span::Span(start : Int32, end : Int32, style : &IntoStyle) -> Span {
   { start, end, style: style.into_style_type(), }
 }
 
@@ -434,7 +434,7 @@ pub fn Text::from_ansi(
     tab_size~,
     style=style_or_empty(style),
   )
-  let decoder = AnsiDecoder::new()
+  let decoder = AnsiDecoder()
   joiner.join(decoder.decode(text))
 }
 
@@ -669,9 +669,7 @@ pub fn Text::extend_style(self : Text, spaces : Int32) -> Unit {
 }
 
 ///|
-let regex_cache : @memo.Memo[(String, Int32), @regex.Regex] = @memo.Memo::new(
-  512,
-)
+let regex_cache : @memo.Memo[(String, Int32), @regex.Regex] = @memo.Memo(512)
 
 ///|
 /// Compile a regular expression (Python `re` syntax), with caching.
@@ -1334,7 +1332,7 @@ pub fn Text::split(
   guard separator != "" else { abort("separator must not be empty") }
   let text = self.plain()
   if !text.contains(separator) {
-    return Lines::new([self.copy()])
+    return Lines([self.copy()])
   }
   let matches = find_all_str(text, separator)
   let lines = if include_separator {
@@ -1345,9 +1343,7 @@ pub fn Text::split(
       offsets.push(m.0)
       offsets.push(m.1)
     }
-    Lines::new(
-      self.divide(offsets).lines.filter(line => line.plain() != separator),
-    )
+    Lines(self.divide(offsets).lines.filter(line => line.plain() != separator))
   }
   if !allow_blank && text.has_suffix(separator) {
     lines.pop() |> ignore
@@ -1359,7 +1355,7 @@ pub fn Text::split(
 /// Divide text into a number of lines at given offsets.
 pub fn Text::divide(self : Text, offsets : ArrayView[Int32]) -> Lines {
   if offsets.length() == 0 {
-    return Lines::new([self.copy()])
+    return Lines([self.copy()])
   }
   let text = self.plain()
   let text_length = text.length()
@@ -1500,7 +1496,7 @@ pub fn Text::wrap(
   let wrap_overflow = overflow.unwrap_or(self.overflow.unwrap_or(Fold))
   let no_wrap = pick_bool([no_wrap, self.no_wrap, Some(false)]) ||
     overflow is Some(Ignore)
-  let lines = Lines::new([])
+  let lines = Lines([])
   for line in self.split(allow_blank=true).lines {
     if line.plain().contains("\t") {
       line.expand_tabs(tab_size~)
@@ -1510,12 +1506,12 @@ pub fn Text::wrap(
         lines.append(line)
         continue
       }
-      Lines::new([line])
+      Lines([line])
     } else {
       let offsets = divide_line(line.plain(), width, fold=wrap_overflow == Fold)
       // `line` is a fresh copy from `split`: no need to copy it again
       let new_lines = if offsets.is_empty() {
-        Lines::new([line])
+        Lines([line])
       } else {
         line.divide(offsets)
       }
@@ -1541,7 +1537,7 @@ pub fn Text::wrap(
 ///|
 /// Fit the text in to given width by chopping in to lines.
 pub fn Text::fit(self : Text, width : Int32) -> Lines {
-  let lines = Lines::new([])
+  let lines = Lines([])
   for line in self.split().lines {
     line.set_length(width)
     lines.append(line)

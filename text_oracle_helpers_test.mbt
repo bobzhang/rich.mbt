@@ -2,8 +2,8 @@
 
 ///|
 fn oracle_console(width~ : Int32 = 80, file? : @rich.StringIO) -> @rich.Console {
-  @rich.Console::new(
-    file=file.unwrap_or(@rich.StringIO::new()),
+  @rich.Console(
+    file=file.unwrap_or(@rich.StringIO()),
     width~,
     color_system=Some("truecolor"),
     force_terminal=true,

@@ -52,7 +52,7 @@ pub(all) struct PromptBase[T] {
 ///|
 /// Create a prompt. `prompt` strings are parsed as markup with the style
 /// `"prompt"`; `console` defaults to the global console.
-pub fn[T] PromptBase::new(
+pub fn[T] PromptBase::PromptBase(
   prompt : &@rich.IntoText,
   console? : @rich.Console,
   password~ : Bool = false,

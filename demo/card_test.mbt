@@ -7,8 +7,8 @@ let re_link_ids : @regex.Regex = @regex.compile("id=[\\d\\.\\-]*?;.*?\u{1b}") ca
 
 ///|
 fn render(renderable : &@rich.Renderable) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width=100,
     file~,
     color_system=Some("truecolor"),

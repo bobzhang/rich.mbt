@@ -56,7 +56,7 @@ pub(all) struct Live {
 /// * `vertical_overflow`: how to handle a renderable taller than the
 ///   console.
 /// * `get_renderable`: called to get the renderable on every refresh.
-pub fn Live::new(
+pub fn Live::Live(
   renderable? : &@rich.Renderable,
   console? : @rich.Console,
   screen~ : Bool = false,
@@ -94,7 +94,7 @@ pub fn Live::new(
     refresh_per_second,
     vertical_overflow,
     get_renderable_: get_renderable,
-    live_render: LiveRender::new("", vertical_overflow~),
+    live_render: LiveRender("", vertical_overflow~),
     nested: false,
     last_refresh: None,
   }
@@ -271,12 +271,12 @@ pub fn Live::renderable(self : Live) -> &@rich.Renderable raise {
         renderables.push(live.get_renderable())
       }
     }
-    @rich.Group::new(renderables) as &@rich.Renderable
+    @rich.Group(renderables) as &@rich.Renderable
   } else {
     self.get_renderable()
   }
   if self.alt_screen {
-    @rich.Screen::new([renderable]) as &@rich.Renderable
+    @rich.Screen([renderable]) as &@rich.Renderable
   } else {
     renderable
   }
@@ -338,10 +338,10 @@ pub fn Live::refresh(self : Live) -> Unit raise {
   }
   let console = self.console
   if console.is_terminal() && !console.is_dumb_terminal() {
-    console.buffered(() => console.print(@rich.Control::new([])))
+    console.buffered(() => console.print(@rich.Control([])))
   } else if !self.started && !self.transient {
     // if it is finished allow files or dumb-terminals to see final result
-    console.buffered(() => console.print(@rich.Control::new([])))
+    console.buffered(() => console.print(@rich.Control([])))
   }
   if self.auto_refresh && self.started {
     self.last_refresh = Some(self.now())

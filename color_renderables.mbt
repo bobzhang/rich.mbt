@@ -38,7 +38,7 @@ pub impl Renderable for @color.Color with fn rich_measure(
 pub fn palette_to_table(palette : @color.Palette) -> Table {
   let colors = palette.colors()
   // fixed, valid arguments: construction cannot fail
-  let table = try! Table::new(
+  let table = try! Table(
     headers=["index", "RGB", "Color"],
     title="Palette",
     caption="\{colors.length()} colors",

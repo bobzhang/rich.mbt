@@ -47,9 +47,9 @@ pub impl IntoSyntaxTheme for &SyntaxTheme with fn into_syntax_theme(self) {
 /// `PygmentsSyntaxTheme` (unknown names fall back to Pygments' `default`).
 pub fn get_theme(name : String) -> &SyntaxTheme {
   match name {
-    "ansi_light" => ANSISyntaxTheme::new(ansi_light()) as &SyntaxTheme
-    "ansi_dark" => ANSISyntaxTheme::new(ansi_dark())
-    _ => PygmentsSyntaxTheme::new(name)
+    "ansi_light" => ANSISyntaxTheme(ansi_light()) as &SyntaxTheme
+    "ansi_dark" => ANSISyntaxTheme(ansi_dark())
+    _ => PygmentsSyntaxTheme(name)
   }
 }
 
@@ -78,7 +78,9 @@ pub(all) struct PygmentsSyntaxTheme {
 ///|
 /// A theme for the Pygments style called `theme`, or Pygments' `default`
 /// style if there is no such style.
-pub fn PygmentsSyntaxTheme::new(theme : String) -> PygmentsSyntaxTheme {
+pub fn PygmentsSyntaxTheme::PygmentsSyntaxTheme(
+  theme : String,
+) -> PygmentsSyntaxTheme {
   let style = @styles.get_style_by_name(theme) catch {
     _ => @styles.default_style()
   }
@@ -155,7 +157,7 @@ pub(all) struct ANSISyntaxTheme {
 }
 
 ///|
-pub fn ANSISyntaxTheme::new(
+pub fn ANSISyntaxTheme::ANSISyntaxTheme(
   style_map : Map[@token.TokenType, @rich.Style],
 ) -> ANSISyntaxTheme {
   { style_map, style_cache: {}, }

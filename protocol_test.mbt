@@ -22,8 +22,8 @@ impl @rich.Renderable for Foo with fn rich_measure(_self, console, options) {
 ///|
 test "test_rich_cast" {
   let foo = Foo::{ }
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=80, environ={})
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=80, environ={})
   console.print(foo)
   assert_eq(file.getvalue(), "Foo\n")
 }
@@ -31,8 +31,8 @@ test "test_rich_cast" {
 ///|
 test "test_rich_cast_container" {
   let foo = Foo::{ }
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=80, legacy_windows=false, environ={})
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=80, legacy_windows=false, environ={})
   console.print(@panel.Panel::fit(foo, padding=[0]))
   assert_eq(file.getvalue(), "╭───╮\n│Foo│\n╰───╯\n")
 }
@@ -55,8 +55,8 @@ impl @rich.Renderable for A with fn rich_console(_self, _console, _options) {
 
 ///|
 test "test_cast_deep" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=80, environ={})
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=80, environ={})
   console.print(A::{ })
   assert_eq(file.getvalue(), "Foo\n")
 }

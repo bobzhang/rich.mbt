@@ -26,7 +26,7 @@ pub(all) struct BarColumn {
   mut pulse_style : @rich.StyleType
   state : ColumnState
 }
-pub fn BarColumn::new(bar_width? : Int32?, style? : &@rich.IntoStyle, complete_style? : &@rich.IntoStyle, finished_style? : &@rich.IntoStyle, pulse_style? : &@rich.IntoStyle, table_column? : @rich.Column) -> Self
+pub fn BarColumn::BarColumn(bar_width? : Int32?, style? : &@rich.IntoStyle, complete_style? : &@rich.IntoStyle, finished_style? : &@rich.IntoStyle, pulse_style? : &@rich.IntoStyle, table_column? : @rich.Column) -> Self
 pub fn BarColumn::render(Self, Task) -> @progress_bar.ProgressBar
 pub impl ProgressColumn for BarColumn
 
@@ -34,20 +34,20 @@ pub(all) struct ColumnState {
   mut max_refresh : Double?
   // private fields
 }
-pub fn ColumnState::new(table_column? : @rich.Column, max_refresh? : Double) -> Self
+pub fn ColumnState::ColumnState(table_column? : @rich.Column, max_refresh? : Double) -> Self
 
 pub(all) struct DownloadColumn {
   mut binary_units : Bool
   state : ColumnState
 }
-pub fn DownloadColumn::new(binary_units? : Bool, table_column? : @rich.Column) -> Self
+pub fn DownloadColumn::DownloadColumn(binary_units? : Bool, table_column? : @rich.Column) -> Self
 pub fn DownloadColumn::render(Self, Task) -> @rich.Text
 pub impl ProgressColumn for DownloadColumn
 
 pub(all) struct FileSizeColumn {
   state : ColumnState
 }
-pub fn FileSizeColumn::new(table_column? : @rich.Column) -> Self
+pub fn FileSizeColumn::FileSizeColumn(table_column? : @rich.Column) -> Self
 pub fn FileSizeColumn::render(Self, Task) -> @rich.Text
 pub impl ProgressColumn for FileSizeColumn
 
@@ -55,7 +55,7 @@ pub(all) struct MofNCompleteColumn {
   mut separator : String
   state : ColumnState
 }
-pub fn MofNCompleteColumn::new(separator? : String, table_column? : @rich.Column) -> Self
+pub fn MofNCompleteColumn::MofNCompleteColumn(separator? : String, table_column? : @rich.Column) -> Self
 pub fn MofNCompleteColumn::render(Self, Task) -> @rich.Text
 pub impl ProgressColumn for MofNCompleteColumn
 
@@ -68,6 +68,7 @@ pub(all) struct Progress {
   get_time : () -> Double
   // private fields
 }
+pub fn Progress::Progress(columns? : Array[&ProgressColumn], console? : @rich.Console, auto_refresh? : Bool, refresh_per_second? : Double, speed_estimate_period? : Double, transient? : Bool, redirect_stdout? : Bool, redirect_stderr? : Bool, get_time? : () -> Double, disable? : Bool, expand? : Bool) -> Self
 pub fn Progress::add_task(Self, String, start? : Bool, total? : Double?, completed? : Double, visible? : Bool, fields? : Map[String, @json.Json]) -> Int32 raise
 pub fn Progress::advance(Self, Int32, advance? : Double) -> Unit raise
 pub fn Progress::console(Self) -> @rich.Console
@@ -77,7 +78,6 @@ pub fn Progress::get_renderable(Self) -> &@rich.Renderable raise
 pub fn Progress::get_renderables(Self) -> Array[&@rich.Renderable] raise
 pub fn Progress::get_task(Self, Int32) -> Task raise @rich.RichError
 pub fn Progress::make_tasks_table(Self, Array[Task]) -> @rich.Table raise
-pub fn Progress::new(columns? : Array[&ProgressColumn], console? : @rich.Console, auto_refresh? : Bool, refresh_per_second? : Double, speed_estimate_period? : Double, transient? : Bool, redirect_stdout? : Bool, redirect_stderr? : Bool, get_time? : () -> Double, disable? : Bool, expand? : Bool) -> Self
 pub fn Progress::refresh(Self) -> Unit raise
 pub fn Progress::remove_task(Self, Int32) -> Unit
 pub fn Progress::reset(Self, Int32, start? : Bool, total? : Double, completed? : Double, visible? : Bool, description? : String, fields? : Map[String, @json.Json]) -> Unit raise
@@ -102,7 +102,7 @@ pub(all) struct RenderableColumn {
   mut renderable : &@rich.Renderable
   state : ColumnState
 }
-pub fn RenderableColumn::new(renderable? : &@rich.Renderable, table_column? : @rich.Column) -> Self
+pub fn RenderableColumn::RenderableColumn(renderable? : &@rich.Renderable, table_column? : @rich.Column) -> Self
 pub impl ProgressColumn for RenderableColumn
 
 pub(all) struct SpinnerColumn {
@@ -110,7 +110,7 @@ pub(all) struct SpinnerColumn {
   mut finished_text : @rich.Text
   state : ColumnState
 }
-pub fn SpinnerColumn::new(spinner_name? : String, style? : &@rich.IntoStyle, speed? : Double, finished_text? : &@rich.IntoText, table_column? : @rich.Column) -> Self raise @rich.RichError
+pub fn SpinnerColumn::SpinnerColumn(spinner_name? : String, style? : &@rich.IntoStyle, speed? : Double, finished_text? : &@rich.IntoText, table_column? : @rich.Column) -> Self raise @rich.RichError
 pub fn SpinnerColumn::set_spinner(Self, String, spinner_style? : &@rich.IntoStyle, speed? : Double) -> Unit raise @rich.RichError
 pub impl ProgressColumn for SpinnerColumn
 
@@ -127,10 +127,10 @@ pub(all) struct Task {
   mut finished_speed : Double?
   // private fields
 }
+pub fn Task::Task(Int32, String, Double?, Double, get_time~ : () -> Double, finished_time? : Double, visible? : Bool, fields? : Map[String, @json.Json]) -> Self
 pub fn Task::elapsed(Self) -> Double?
 pub fn Task::finished(Self) -> Bool
 pub fn Task::get_time(Self) -> Double
-pub fn Task::new(Int32, String, Double?, Double, get_time~ : () -> Double, finished_time? : Double, visible? : Bool, fields? : Map[String, @json.Json]) -> Self
 pub fn Task::percentage(Self) -> Double
 pub fn Task::remaining(Self) -> Double?
 pub fn Task::samples(Self) -> Array[ProgressSample]
@@ -148,7 +148,7 @@ pub(all) struct TaskProgressColumn {
   mut show_speed : Bool
   state : ColumnState
 }
-pub fn TaskProgressColumn::new(text_format? : String, text_format_no_percentage? : String, style? : &@rich.IntoStyle, justify? : @rich.JustifyMethod, markup? : Bool, highlighter? : &@rich.Highlighter, table_column? : @rich.Column, show_speed? : Bool) -> Self
+pub fn TaskProgressColumn::TaskProgressColumn(text_format? : String, text_format_no_percentage? : String, style? : &@rich.IntoStyle, justify? : @rich.JustifyMethod, markup? : Bool, highlighter? : &@rich.Highlighter, table_column? : @rich.Column, show_speed? : Bool) -> Self
 pub fn TaskProgressColumn::render(Self, Task) -> @rich.Text raise
 pub fn TaskProgressColumn::render_speed(Double?) -> @rich.Text
 pub impl ProgressColumn for TaskProgressColumn
@@ -161,14 +161,14 @@ pub(all) struct TextColumn {
   mut highlighter : &@rich.Highlighter?
   state : ColumnState
 }
-pub fn TextColumn::new(String, style? : &@rich.IntoStyle, justify? : @rich.JustifyMethod, markup? : Bool, highlighter? : &@rich.Highlighter, table_column? : @rich.Column) -> Self
+pub fn TextColumn::TextColumn(String, style? : &@rich.IntoStyle, justify? : @rich.JustifyMethod, markup? : Bool, highlighter? : &@rich.Highlighter, table_column? : @rich.Column) -> Self
 pub fn TextColumn::render(Self, Task) -> @rich.Text raise
 pub impl ProgressColumn for TextColumn
 
 pub(all) struct TimeElapsedColumn {
   state : ColumnState
 }
-pub fn TimeElapsedColumn::new(table_column? : @rich.Column) -> Self
+pub fn TimeElapsedColumn::TimeElapsedColumn(table_column? : @rich.Column) -> Self
 pub fn TimeElapsedColumn::render(Self, Task) -> @rich.Text
 pub impl ProgressColumn for TimeElapsedColumn
 
@@ -177,21 +177,21 @@ pub(all) struct TimeRemainingColumn {
   mut elapsed_when_finished : Bool
   state : ColumnState
 }
-pub fn TimeRemainingColumn::new(compact? : Bool, elapsed_when_finished? : Bool, table_column? : @rich.Column) -> Self
+pub fn TimeRemainingColumn::TimeRemainingColumn(compact? : Bool, elapsed_when_finished? : Bool, table_column? : @rich.Column) -> Self
 pub fn TimeRemainingColumn::render(Self, Task) -> @rich.Text
 pub impl ProgressColumn for TimeRemainingColumn
 
 pub(all) struct TotalFileSizeColumn {
   state : ColumnState
 }
-pub fn TotalFileSizeColumn::new(table_column? : @rich.Column) -> Self
+pub fn TotalFileSizeColumn::TotalFileSizeColumn(table_column? : @rich.Column) -> Self
 pub fn TotalFileSizeColumn::render(Self, Task) -> @rich.Text
 pub impl ProgressColumn for TotalFileSizeColumn
 
 pub(all) struct TransferSpeedColumn {
   state : ColumnState
 }
-pub fn TransferSpeedColumn::new(table_column? : @rich.Column) -> Self
+pub fn TransferSpeedColumn::TransferSpeedColumn(table_column? : @rich.Column) -> Self
 pub fn TransferSpeedColumn::render(Self, Task) -> @rich.Text
 pub impl ProgressColumn for TransferSpeedColumn
 

@@ -2,7 +2,7 @@
 
 ///|
 fn log_table() -> @rich.Table raise {
-  let table = @rich.Table::new(headers=["A", "B"])
+  let table = @rich.Table(headers=["A", "B"])
   table.add_row(["1", "2"])
   table
 }
@@ -21,9 +21,9 @@ fn check_log(output : String, index : Int32) -> Unit raise {
 
 ///|
 test "log oracle render_log" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=80,
     force_terminal=true,
@@ -46,9 +46,9 @@ test "log oracle render_log" {
 
 ///|
 test "log oracle default time format" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=80,
     force_terminal=true,
@@ -70,9 +70,9 @@ test "log oracle default time format" {
 
 ///|
 test "log oracle time format date" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=60,
     force_terminal=true,
@@ -89,9 +89,9 @@ test "log oracle time format date" {
 
 ///|
 test "log oracle no path" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=50,
     force_terminal=true,
@@ -108,9 +108,9 @@ test "log oracle no path" {
 
 ///|
 test "log oracle no time" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=50,
     force_terminal=true,
@@ -127,9 +127,9 @@ test "log oracle no time" {
 
 ///|
 test "log oracle no time no path" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=30,
     force_terminal=true,
@@ -149,9 +149,9 @@ test "log oracle no time no path" {
 
 ///|
 test "log oracle justify with path" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=60,
     force_terminal=true,
@@ -171,9 +171,9 @@ test "log oracle justify with path" {
 
 ///|
 test "log oracle wrapping" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=40,
     force_terminal=true,
@@ -193,9 +193,9 @@ test "log oracle wrapping" {
 
 ///|
 test "log oracle style and markup" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=60,
     force_terminal=true,
@@ -217,9 +217,9 @@ test "log oracle style and markup" {
 
 ///|
 test "log oracle renderable" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=50,
     force_terminal=true,
@@ -237,9 +237,9 @@ test "log oracle renderable" {
 
 ///|
 test "log oracle no color" {
-  let file = @rich.StringIO::new()
+  let file = @rich.StringIO()
   let now = Ref(1700000000.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     file~,
     width=50,
     force_terminal=true,

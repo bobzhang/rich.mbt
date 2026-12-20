@@ -2,8 +2,8 @@
 
 ///|
 fn ansi_console() -> @rich.Console raise {
-  @rich.Console::new(
-    file=@rich.StringIO::new(),
+  @rich.Console(
+    file=@rich.StringIO(),
     width=80,
     force_terminal=true,
     legacy_windows=false,
@@ -33,12 +33,10 @@ test "decode" {
   console.print("[#ff0000 on color(200)]red")
   console.print("[color(200) on #ff0000]red")
   let terminal_codes = console.end_capture()
-  let decoder = @rich.AnsiDecoder::new()
+  let decoder = @rich.AnsiDecoder()
   let lines = decoder.decode(terminal_codes)
   fn styled(s : String, style : String) -> @rich.Text raise {
-    @rich.Text::new(text=s, spans=[
-      @rich.Span::new(0, 3, @rich.Style::parse(style)),
-    ])
+    @rich.Text::new(text=s, spans=[@rich.Span(0, 3, @rich.Style::parse(style))])
   }
 
   assert_eq(lines, [
@@ -84,11 +82,7 @@ test "decode_issue_2688" {
 test "strip_private_escape_sequences" {
   for code in "0123456789:;<=>?" {
     let text = @rich.Text::from_ansi("\u{1b}\{code}x")
-    let console = @rich.Console::new(
-      file=@rich.StringIO::new(),
-      force_terminal=true,
-      environ={},
-    )
+    let console = @rich.Console(file=@rich.StringIO(), force_terminal=true, environ={})
     let output = console.capture(() => console.print(text))
     assert_eq(output, "x\n")
   }

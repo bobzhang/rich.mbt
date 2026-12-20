@@ -5,7 +5,7 @@
 
 ///|
 fn reset_global_console(width~ : Int32 = 80) -> Unit raise {
-  @rich.reconfigure(@rich.Console::new(width~, environ={}))
+  @rich.reconfigure(@rich.Console(width~, environ={}))
 }
 
 ///|
@@ -17,7 +17,7 @@ test "test_get_console" {
 ///|
 test "test_reconfigure_console" {
   // upstream: rich.reconfigure(width=100)
-  @rich.reconfigure(@rich.Console::new(width=100))
+  @rich.reconfigure(@rich.Console(width=100))
   assert_eq(@rich.get_console().width(), 100)
 }
 
@@ -25,7 +25,7 @@ test "test_reconfigure_console" {
 test "test_rich_print" {
   reset_global_console()
   let console = @rich.get_console()
-  let output = @rich.StringIO::new()
+  let output = @rich.StringIO()
   let backup_file = console.file()
   console.set_file(output)
   @rich.print_many(["foo", "bar"])
@@ -74,7 +74,7 @@ test "test_rich_print_json_no_truncation" {
 test "test_rich_print_X" {
   reset_global_console()
   let console = @rich.get_console()
-  let output = @rich.StringIO::new()
+  let output = @rich.StringIO()
   let backup_file = console.file()
   console.set_file(output)
   @rich.print("foo")
@@ -94,8 +94,8 @@ test "test_print_json_data_with_default" {
 
 ///|
 test "json string indent and console input stream" {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(file~, width=40, color_system=None)
+  let file = @rich.StringIO()
+  let console = @rich.Console(file~, width=40, color_system=None)
   console.print_json(json="{\"a\":[1,{\"b\":2}]}", indent_str="\t")
   assert_eq(
     file.getvalue(),

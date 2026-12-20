@@ -6,7 +6,7 @@ let markdown_source_no_hyperlinks : String = "Heading\n=======\n\nSub-heading\n-
 
 ///|
 test "test_markdown_render (no hyperlinks)" {
-  let markdown = @markdown.Markdown::new(
+  let markdown = @markdown.Markdown(
     markdown_source_no_hyperlinks,
     hyperlinks=false,
   )

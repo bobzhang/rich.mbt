@@ -128,7 +128,7 @@ struct AnsiDecoder {
 }
 
 ///|
-pub fn AnsiDecoder::new() -> AnsiDecoder {
+pub fn AnsiDecoder::AnsiDecoder() -> AnsiDecoder {
   { style: Style::null(), }
 }
 

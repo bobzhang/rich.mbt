@@ -38,7 +38,7 @@ pub(all) struct Tree {
 ///|
 /// Create a tree. `style` defaults to `"tree"`, `guide_style` to
 /// `"tree.line"`.
-pub fn Tree::new(
+pub fn Tree::Tree(
   label : &@rich.Renderable,
   style? : &@rich.IntoStyle,
   guide_style? : &@rich.IntoStyle,
@@ -153,15 +153,13 @@ pub impl @rich.Renderable for Tree with fn rich_console(self, console, options) 
         index,
       )
     }
-    @rich.Segment::new(line, style~)
+    @rich.Segment(line, style~)
   }
 
   let levels : Array[@rich.Segment] = [make_guide(continue_guide, guide_style)]
   stack.push({ nodes: [self], index: 0, })
-  let guide_style_stack = @rich.StyleStack::new(
-    console.get_style(self.guide_style),
-  )
-  let style_stack = @rich.StyleStack::new(console.get_style(self.style))
+  let guide_style_stack = @rich.StyleStack(console.get_style(self.guide_style))
+  let style_stack = @rich.StyleStack(console.get_style(self.style))
   let remove_guide_styles = @rich.Style::new(bold=false, underline2=false)
   let mut depth = 0
   while stack.pop() is Some(stack_node) {
@@ -199,7 +197,7 @@ pub impl @rich.Renderable for Tree with fn rich_console(self, console, options) 
       prefix_width += level.cell_length()
     }
     let renderable_lines = console.render_lines(
-      @rich.Styled::new(node.label, style),
+      @rich.Styled(node.label, style),
       options=options.update(
         width=options.max_width - prefix_width,
         highlight=Some(self.highlight),
@@ -287,5 +285,5 @@ pub impl @rich.Renderable for Tree with fn rich_measure(self, console, options) 
       level += 1
     }
   }
-  Some(@rich.Measurement::new(minimum, maximum))
+  Some(@rich.Measurement(minimum, maximum))
 }

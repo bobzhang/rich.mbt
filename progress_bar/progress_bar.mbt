@@ -30,7 +30,7 @@ pub(all) struct ProgressBar {
 
 ///|
 /// Create a progress bar. `total=None` renders a pulsing animation.
-pub fn ProgressBar::new(
+pub fn ProgressBar::ProgressBar(
   total~ : Double? = Some(100.0),
   completed~ : Double = 0.0,
   width? : Int32,
@@ -98,29 +98,29 @@ pub fn ProgressBar::get_pulse_segments(
   }
   if !blend {
     for _ in 0..<(pulse_size / 2) {
-      segments.push(@rich.Segment::new(bar, style=fore_style))
+      segments.push(@rich.Segment(bar, style=fore_style))
     }
     for _ in 0..<(pulse_size - pulse_size / 2) {
       segments.push(
-        @rich.Segment::new(if no_color { " " } else { bar }, style=back_style),
+        @rich.Segment(if no_color { " " } else { bar }, style=back_style),
       )
     }
     return segments
   }
   let fore_color = match fore_style.color() {
     Some(c) => c.get_truecolor()
-    None => @color.ColorTriplet::new(255, 0, 255)
+    None => @color.ColorTriplet(255, 0, 255)
   }
   let back_color = match back_style.color() {
     Some(c) => c.get_truecolor()
-    None => @color.ColorTriplet::new(0, 0, 0)
+    None => @color.ColorTriplet(0, 0, 0)
   }
   for index in 0..<pulse_size {
     let position = index.to_double() / pulse_size.to_double()
     let fade = 0.5 + @math.cos(position * @math.PI * 2.0) / 2.0
     let color = @color.blend_rgb(fore_color, back_color, cross_fade=fade)
     segments.push(
-      @rich.Segment::new(
+      @rich.Segment(
         bar,
         style=@rich.Style::new(color=@color.Color::from_triplet(color)),
       ),
@@ -225,14 +225,12 @@ pub impl @rich.Renderable for ProgressBar with fn rich_console(
   )
   let out : Array[@rich.RenderItem] = []
   if bar_count != 0 {
-    out.push(
-      Seg(@rich.Segment::new(bar.repeat(bar_count), style=complete_style)),
-    )
+    out.push(Seg(@rich.Segment(bar.repeat(bar_count), style=complete_style)))
   }
   if half_bar_count != 0 {
     out.push(
       Seg(
-        @rich.Segment::new(
+        @rich.Segment(
           half_bar_right.repeat(half_bar_count),
           style=complete_style,
         ),
@@ -243,11 +241,11 @@ pub impl @rich.Renderable for ProgressBar with fn rich_console(
     let mut remaining_bars = width - bar_count - half_bar_count
     if remaining_bars != 0 && console.color_system() is Some(_) {
       if half_bar_count == 0 && bar_count != 0 {
-        out.push(Seg(@rich.Segment::new(half_bar_left, style~)))
+        out.push(Seg(@rich.Segment(half_bar_left, style~)))
         remaining_bars -= 1
       }
       if remaining_bars != 0 {
-        out.push(Seg(@rich.Segment::new(bar.repeat(remaining_bars), style~)))
+        out.push(Seg(@rich.Segment(bar.repeat(remaining_bars), style~)))
       }
     }
   }
@@ -261,7 +259,7 @@ pub impl @rich.Renderable for ProgressBar with fn rich_measure(
   options,
 ) {
   match self.width {
-    Some(w) => Some(@rich.Measurement::new(w, w))
-    None => Some(@rich.Measurement::new(4, options.max_width))
+    Some(w) => Some(@rich.Measurement(w, w))
+    None => Some(@rich.Measurement(4, options.max_width))
   }
 }

@@ -31,7 +31,7 @@ pub struct Control {
 }
 
 ///|
-pub fn Control::new(codes : Array[ControlCode]) -> Control {
+pub fn Control::Control(codes : Array[ControlCode]) -> Control {
   let rendered = codes.map(format_control_code).join("")
   { segment: { text: rendered, style: None, control: Some(codes), }, }
 }
@@ -39,13 +39,13 @@ pub fn Control::new(codes : Array[ControlCode]) -> Control {
 ///|
 /// Ring the 'bell'.
 pub fn Control::bell() -> Control {
-  Control::new([Code(Bell)])
+  Control([Code(Bell)])
 }
 
 ///|
 /// Move cursor to 'home' position.
 pub fn Control::home() -> Control {
-  Control::new([Code(Home)])
+  Control([Code(Home)])
 }
 
 ///|
@@ -60,54 +60,54 @@ pub fn Control::move_(x~ : Int32 = 0, y~ : Int32 = 0) -> Control {
   if y != 0 {
     codes.push(CodeInt(if y > 0 { CursorDown } else { CursorUp }, y.abs()))
   }
-  Control::new(codes)
+  Control(codes)
 }
 
 ///|
 /// Move to the given column, optionally add offset to row.
 pub fn Control::move_to_column(x : Int32, y~ : Int32 = 0) -> Control {
   if y != 0 {
-    Control::new([
+    Control([
       CodeInt(CursorMoveToColumn, x),
       CodeInt(if y > 0 { CursorDown } else { CursorUp }, y.abs()),
     ])
   } else {
-    Control::new([CodeInt(CursorMoveToColumn, x)])
+    Control([CodeInt(CursorMoveToColumn, x)])
   }
 }
 
 ///|
 /// Move cursor to absolute position.
 pub fn Control::move_to(x : Int32, y : Int32) -> Control {
-  Control::new([CodeXY(CursorMoveTo, x, y)])
+  Control([CodeXY(CursorMoveTo, x, y)])
 }
 
 ///|
 /// Clear the screen.
 pub fn Control::clear() -> Control {
-  Control::new([Code(Clear)])
+  Control([Code(Clear)])
 }
 
 ///|
 /// Show or hide the cursor.
 pub fn Control::show_cursor(show : Bool) -> Control {
-  Control::new([Code(if show { ShowCursor } else { HideCursor })])
+  Control([Code(if show { ShowCursor } else { HideCursor })])
 }
 
 ///|
 /// Enable or disable alt screen.
 pub fn Control::alt_screen(enable : Bool) -> Control {
   if enable {
-    Control::new([Code(EnableAltScreen), Code(Home)])
+    Control([Code(EnableAltScreen), Code(Home)])
   } else {
-    Control::new([Code(DisableAltScreen)])
+    Control([Code(DisableAltScreen)])
   }
 }
 
 ///|
 /// Set the terminal window title.
 pub fn Control::title(title : String) -> Control {
-  Control::new([CodeStr(SetWindowTitle, title)])
+  Control([CodeStr(SetWindowTitle, title)])
 }
 
 ///|

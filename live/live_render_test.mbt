@@ -2,7 +2,7 @@
 
 ///|
 fn live_render() -> @live.LiveRender {
-  @live.LiveRender::new("my string")
+  @live.LiveRender("my string")
 }
 
 ///|
@@ -53,7 +53,7 @@ test "rich_console" {
     markup: None,
     height: None,
   }
-  let console = @rich.Console::new(file=@rich.StringIO::new(), environ={})
+  let console = @rich.Console(file=@rich.StringIO(), environ={})
   fn segments(items : Array[@rich.RenderItem]) -> Array[@rich.Segment] {
     items.map(item => {
       match item {
@@ -66,13 +66,13 @@ test "rich_console" {
   let rich_console = @rich.Renderable::rich_console(
     live_render, console, options,
   )
-  assert_true(segments(rich_console) == [@rich.Segment::new("my string")])
+  assert_true(segments(rich_console) == [@rich.Segment("my string")])
   live_render.style = Def("red")
   let rich_console = @rich.Renderable::rich_console(
     live_render, console, options,
   )
   assert_true(
     segments(rich_console) ==
-    [@rich.Segment::new("my string", style=@rich.Style::parse("red"))],
+    [@rich.Segment("my string", style=@rich.Style::parse("red"))],
   )
 }

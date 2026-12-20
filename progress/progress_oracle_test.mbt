@@ -3,7 +3,7 @@
 
 ///|
 test "oracle format_task" {
-  let task = @progress.Task::new(
+  let task = @progress.Task(
     3,
     "Downloading",
     Some(1234.0),
@@ -84,7 +84,7 @@ test "oracle format_task" {
     @progress.format_task("{task.completed:12,.3f}", task),
     "     567.500",
   )
-  let task2 = @progress.Task::new(0, "Unknown", None, 0.0, get_time=() => 5.0)
+  let task2 = @progress.Task(0, "Unknown", None, 0.0, get_time=() => 5.0)
   assert_eq(@progress.format_task("{task.total}", task2), "None")
   assert_eq(@progress.format_task("{task.percentage:>3.0f}%", task2), "  0%")
   assert_eq(@progress.format_task("{task.remaining}", task2), "None")
@@ -95,8 +95,8 @@ test "oracle format_task" {
 ///|
 test "oracle progress default columns" {
   let clock = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=80,
     color_system=Some("truecolor"),
@@ -105,7 +105,7 @@ test "oracle progress default columns" {
     environ={},
   )
   let get_time = () => clock.val
-  let p = @progress.Progress::new(console~, get_time~, auto_refresh=false)
+  let p = @progress.Progress(console~, get_time~, auto_refresh=false)
   let t1 = p.add_task("[red]Download", total=Some(1000.0))
   let t2 = p.add_task("Unknown", total=None)
   let t3 = p.add_task("Done", total=Some(10.0))
@@ -127,8 +127,8 @@ test "oracle progress default columns" {
 ///|
 test "oracle progress file columns" {
   let clock = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=120,
     color_system=Some("truecolor"),
@@ -137,16 +137,16 @@ test "oracle progress file columns" {
     environ={},
   )
   let get_time = () => clock.val
-  let p = @progress.Progress::new(
+  let p = @progress.Progress(
     columns=[
-      @progress.SpinnerColumn::new(finished_text="[green]✓"),
-      @progress.TextColumn::new("{task.description}", justify=Right),
-      @progress.MofNCompleteColumn::new(),
-      @progress.TimeElapsedColumn::new(),
-      @progress.TransferSpeedColumn::new(),
-      @progress.DownloadColumn::new(binary_units=true),
-      @progress.FileSizeColumn::new(),
-      @progress.TotalFileSizeColumn::new(),
+      @progress.SpinnerColumn(finished_text="[green]✓"),
+      @progress.TextColumn("{task.description}", justify=Right),
+      @progress.MofNCompleteColumn(),
+      @progress.TimeElapsedColumn(),
+      @progress.TransferSpeedColumn(),
+      @progress.DownloadColumn(binary_units=true),
+      @progress.FileSizeColumn(),
+      @progress.TotalFileSizeColumn(),
     ],
     console~,
     get_time~,
@@ -174,8 +174,8 @@ test "oracle progress file columns" {
 ///|
 test "oracle progress speed expand" {
   let clock = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=100,
     color_system=Some("truecolor"),
@@ -184,13 +184,13 @@ test "oracle progress speed expand" {
     environ={},
   )
   let get_time = () => clock.val
-  let p = @progress.Progress::new(
+  let p = @progress.Progress(
     columns=[
-      @progress.TextColumn::new("[progress.description]{task.description}"),
-      @progress.BarColumn::new(bar_width=Some(20)),
-      @progress.TaskProgressColumn::new(show_speed=true),
-      @progress.TimeRemainingColumn::new(compact=true),
-      @progress.TimeRemainingColumn::new(elapsed_when_finished=true),
+      @progress.TextColumn("[progress.description]{task.description}"),
+      @progress.BarColumn(bar_width=Some(20)),
+      @progress.TaskProgressColumn(show_speed=true),
+      @progress.TimeRemainingColumn(compact=true),
+      @progress.TimeRemainingColumn(elapsed_when_finished=true),
       "{task.fields[status]}",
     ],
     console~,
@@ -217,8 +217,8 @@ test "oracle progress speed expand" {
 ///|
 test "oracle progress reset" {
   let clock = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=70,
     color_system=Some("256"),
@@ -227,7 +227,7 @@ test "oracle progress reset" {
     environ={},
   )
   let get_time = () => clock.val
-  let p = @progress.Progress::new(
+  let p = @progress.Progress(
     console~,
     get_time~,
     auto_refresh=false,
@@ -254,8 +254,8 @@ test "oracle progress reset" {
 ///|
 test "oracle progress non interactive" {
   let clock = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=60,
     color_system=Some("standard"),
@@ -263,7 +263,7 @@ test "oracle progress non interactive" {
     legacy_windows=false,
     environ={},
   )
-  let p = @progress.Progress::new(
+  let p = @progress.Progress(
     console~,
     get_time=() => clock.val,
     auto_refresh=false,
@@ -284,17 +284,15 @@ test "oracle progress non interactive" {
 
 ///|
 test "oracle time elapsed days" {
-  let task = @progress.Task::new(0, "t", Some(10.0), 3.0, get_time=() => {
-    200000.0
-  })
+  let task = @progress.Task(0, "t", Some(10.0), 3.0, get_time=() => 200000.0)
   task.start_time = Some(0.0)
   assert_eq(
-    @progress.TimeElapsedColumn::new().render(task).plain(),
+    @progress.TimeElapsedColumn().render(task).plain(),
     "2 days, 7:33:20",
   )
   task.start_time = Some(199999.0 - 86400.0)
   assert_eq(
-    @progress.TimeElapsedColumn::new().render(task).plain(),
+    @progress.TimeElapsedColumn().render(task).plain(),
     "1 day, 0:00:01",
   )
 }

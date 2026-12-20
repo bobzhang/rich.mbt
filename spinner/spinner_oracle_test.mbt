@@ -3,55 +3,55 @@
 
 ///|
 test "oracle spinner frames" {
-  let spinner = @spinner.Spinner::new("dots", speed=1.0, style="red")
+  let spinner = @spinner.Spinner("dots", speed=1.0, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
   })
   assert_eq(frames, ["⠋", "⠋", "⠙", "⠦", "⠧", "⠴"])
-  let spinner = @spinner.Spinner::new("dots", speed=2.5, style="red")
+  let spinner = @spinner.Spinner("dots", speed=2.5, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
   })
   assert_eq(frames, ["⠋", "⠙", "⠼", "⠴", "⠹", "⠹"])
-  let spinner = @spinner.Spinner::new("line", speed=1.0, style="red")
+  let spinner = @spinner.Spinner("line", speed=1.0, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
   })
   assert_eq(frames, ["-", "-", "\\", "/", "|", "-"])
-  let spinner = @spinner.Spinner::new("line", speed=2.5, style="red")
+  let spinner = @spinner.Spinner("line", speed=2.5, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
   })
   assert_eq(frames, ["-", "-", "|", "\\", "|", "-"])
-  let spinner = @spinner.Spinner::new("earth", speed=1.0, style="red")
+  let spinner = @spinner.Spinner("earth", speed=1.0, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
   })
   assert_eq(frames, ["🌍 ", "🌍 ", "🌍 ", "🌏 ", "🌎 ", "🌎 "])
-  let spinner = @spinner.Spinner::new("earth", speed=2.5, style="red")
+  let spinner = @spinner.Spinner("earth", speed=2.5, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
   })
   assert_eq(frames, ["🌍 ", "🌍 ", "🌎 ", "🌍 ", "🌎 ", "🌍 "])
-  let spinner = @spinner.Spinner::new("arc", speed=1.0, style="red")
+  let spinner = @spinner.Spinner("arc", speed=1.0, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
   })
   assert_eq(frames, ["◜", "◜", "◠", "◟", "◠", "◡"])
-  let spinner = @spinner.Spinner::new("arc", speed=2.5, style="red")
+  let spinner = @spinner.Spinner("arc", speed=2.5, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
   })
   assert_eq(frames, ["◜", "◠", "◞", "◜", "◡", "◡"])
-  let spinner = @spinner.Spinner::new("aesthetic", speed=1.0, style="red")
+  let spinner = @spinner.Spinner("aesthetic", speed=1.0, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
@@ -60,7 +60,7 @@ test "oracle spinner frames" {
     "▰▱▱▱▱▱▱", "▰▱▱▱▱▱▱", "▰▰▱▱▱▱▱", "▰▰▰▰▰▰▰",
     "▰▰▱▱▱▱▱", "▰▰▰▰▰▰▱",
   ])
-  let spinner = @spinner.Spinner::new("aesthetic", speed=2.5, style="red")
+  let spinner = @spinner.Spinner("aesthetic", speed=2.5, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
@@ -69,7 +69,7 @@ test "oracle spinner frames" {
     "▰▱▱▱▱▱▱", "▰▰▱▱▱▱▱", "▰▰▰▰▰▱▱", "▰▱▱▱▱▱▱",
     "▰▰▰▱▱▱▱", "▰▱▱▱▱▱▱",
   ])
-  let spinner = @spinner.Spinner::new("bouncingBall", speed=1.0, style="red")
+  let spinner = @spinner.Spinner("bouncingBall", speed=1.0, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
@@ -77,7 +77,7 @@ test "oracle spinner frames" {
   assert_eq(frames, [
     "( ●    )", "( ●    )", "(  ●   )", "(   ●  )", "(  ●   )", "(    ● )",
   ])
-  let spinner = @spinner.Spinner::new("bouncingBall", speed=2.5, style="red")
+  let spinner = @spinner.Spinner("bouncingBall", speed=2.5, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
@@ -85,19 +85,19 @@ test "oracle spinner frames" {
   assert_eq(frames, [
     "( ●    )", "(  ●   )", "(     ●)", "(    ● )", "(   ●  )", "(   ●  )",
   ])
-  let spinner = @spinner.Spinner::new("toggle13", speed=1.0, style="red")
+  let spinner = @spinner.Spinner("toggle13", speed=1.0, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
   })
   assert_eq(frames, ["=", "=", "*", "=", "-", "-"])
-  let spinner = @spinner.Spinner::new("toggle13", speed=2.5, style="red")
+  let spinner = @spinner.Spinner("toggle13", speed=2.5, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
   })
   assert_eq(frames, ["=", "*", "*", "=", "=", "="])
-  let spinner = @spinner.Spinner::new("material", speed=1.0, style="red")
+  let spinner = @spinner.Spinner("material", speed=1.0, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
@@ -107,7 +107,7 @@ test "oracle spinner frames" {
     "████████▁▁▁▁▁▁▁▁▁▁▁▁", "▁▁▁▁▁▁▁█████████████",
     "▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁███", "▁▁▁▁▁▁▁▁▁▁▁▁████████",
   ])
-  let spinner = @spinner.Spinner::new("material", speed=2.5, style="red")
+  let spinner = @spinner.Spinner("material", speed=2.5, style="red")
   let frames = [0.0, 0.05, 0.13, 0.5, 1.37, 10.0].map(t => {
     guard spinner.render(t).text_kind() is Text(t) else { abort("text") }
     t.plain()
@@ -122,8 +122,8 @@ test "oracle spinner frames" {
 ///|
 test "oracle spinner console" {
   let t = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=30,
     color_system=Some("truecolor"),
@@ -132,12 +132,12 @@ test "oracle spinner console" {
     get_time=() => t.val,
     environ={},
   )
-  let s = @spinner.Spinner::new(
+  let s = @spinner.Spinner(
     "dots2",
     text=@rich.Text::new(text="working", style="bold"),
     style="green",
   )
-  let r = @spinner.Spinner::new("line", text=@rich.Rule::new(title="x"))
+  let r = @spinner.Spinner("line", text=@rich.Rule(title="x"))
   for step in 0..<5 {
     console.print(s)
     console.print(r)

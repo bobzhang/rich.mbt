@@ -23,7 +23,7 @@ pub(all) struct Frame {
 }
 
 ///|
-pub fn Frame::new(
+pub fn Frame::Frame(
   filename : String,
   lineno : Int32,
   name : String,
@@ -46,7 +46,7 @@ pub(all) struct SyntaxErrorInfo {
 }
 
 ///|
-pub fn SyntaxErrorInfo::new(
+pub fn SyntaxErrorInfo::SyntaxErrorInfo(
   offset~ : Int32,
   filename~ : String,
   line~ : String,
@@ -76,7 +76,7 @@ pub(all) struct Stack {
 }
 
 ///|
-pub fn Stack::new(
+pub fn Stack::Stack(
   exc_type : String,
   exc_value : String,
   syntax_error? : SyntaxErrorInfo,
@@ -106,7 +106,7 @@ pub(all) struct Trace {
 }
 
 ///|
-pub fn Trace::new(stacks : Array[Stack]) -> Trace {
+pub fn Trace::Trace(stacks : Array[Stack]) -> Trace {
   { stacks, }
 }
 
@@ -119,7 +119,7 @@ pub fn Trace::from_error(
   exc_type~ : String = "Error",
   frames~ : Array[Frame] = [],
 ) -> Trace {
-  { stacks: [Stack::new(exc_type, "\{error}", frames~)], }
+  { stacks: [Stack(exc_type, "\{error}", frames~)], }
 }
 
 // ---------------------------------------------------------------------------
@@ -199,7 +199,7 @@ fn json_position(j : Json) -> (Int32, Int32) raise @rich.RichError {
 /// a plain string (a leaf node showing that repr).
 fn node_from_json(j : Json) -> @pretty.Node raise @rich.RichError {
   match j {
-    String(s) => @pretty.Node::new(value_repr=s)
+    String(s) => @pretty.Node(value_repr=s)
     Object(o) => {
       let str_field = (key : String, default : String) => {
         match o.get(key) {
@@ -212,7 +212,7 @@ fn node_from_json(j : Json) -> @pretty.Node raise @rich.RichError {
         Some(Array(a)) => Some(a.map(node_from_json))
         _ => None
       }
-      @pretty.Node::new(
+      @pretty.Node(
         key_repr=str_field("key_repr", ""),
         value_repr=str_field("value_repr", ""),
         open_brace=str_field("open_brace", ""),

@@ -104,7 +104,7 @@ fn background_style_for(background_color : String?) -> @rich.Style raise {
 ///
 /// Raises if `background_color` is not a valid color or `padding` has an
 /// invalid length.
-pub fn Syntax::new(
+pub fn Syntax::Syntax(
   code : String,
   lexer : &IntoLexer,
   theme~ : &IntoSyntaxTheme = DEFAULT_THEME,
@@ -173,7 +173,7 @@ pub fn Syntax::from_path(
       }
     None => Name(Syntax::guess_lexer(path, code~))
   }
-  Syntax::new(
+  Syntax(
     code,
     lexer,
     theme~,
@@ -486,7 +486,7 @@ pub impl @rich.Renderable for Syntax with fn rich_measure(
   let numbers_column_width = self.numbers_column_width()
   if self.code_width is Some(code_width) {
     let width = code_width + numbers_column_width + padding + 1
-    return Some(@rich.Measurement::new(numbers_column_width, width))
+    return Some(@rich.Measurement(numbers_column_width, width))
   }
   let lines = @lexers.splitlines(self.code)
   let mut max_len = 0
@@ -497,7 +497,7 @@ pub impl @rich.Renderable for Syntax with fn rich_measure(
   if self.line_numbers {
     width += 1
   }
-  Some(@rich.Measurement::new(numbers_column_width, width))
+  Some(@rich.Measurement(numbers_column_width, width))
 }
 
 ///|
@@ -526,7 +526,7 @@ pub impl @rich.Renderable for Syntax with fn rich_console(
   if top != 0 || right != 0 || bottom != 0 || left != 0 {
     [
       Child(
-        @rich.Padding::new(segments, style=self.get_base_style(), pad=[
+        @rich.Padding(segments, style=self.get_base_style(), pad=[
           top, right, bottom, left,
         ]),
       ),
@@ -650,7 +650,7 @@ fn Syntax::get_syntax(
   }
   let numbers_column_width = self.numbers_column_width()
   let render_options = options.update(width=code_width)
-  let new_line = @rich.Segment::new("\n")
+  let new_line = @rich.Segment("\n")
   let line_pointer = if options.legacy_windows { "> " } else { "❱ " }
   let (background_style, number_style, highlight_number_style) = self.get_number_styles(
     console,
@@ -680,7 +680,7 @@ fn Syntax::get_syntax(
       }
     }
     if self.line_numbers {
-      let wrapped_line_left_pad = @rich.Segment::new(
+      let wrapped_line_left_pad = @rich.Segment(
         " ".repeat(numbers_column_width) + " ",
         style=background_style,
       )
@@ -690,14 +690,12 @@ fn Syntax::get_syntax(
             " "
           if self.highlight_lines.contains(line_no) {
             out.push(
-              @rich.Segment::new(line_pointer, style=@rich.Style::parse("red")),
+              @rich.Segment(line_pointer, style=@rich.Style::parse("red")),
             )
-            out.push(
-              @rich.Segment::new(line_column, style=highlight_number_style),
-            )
+            out.push(@rich.Segment(line_column, style=highlight_number_style))
           } else {
-            out.push(@rich.Segment::new("  ", style=highlight_number_style))
-            out.push(@rich.Segment::new(line_column, style=number_style))
+            out.push(@rich.Segment("  ", style=highlight_number_style))
+            out.push(@rich.Segment(line_column, style=number_style))
           }
         } else {
           out.push(wrapped_line_left_pad)

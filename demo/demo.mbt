@@ -55,7 +55,7 @@ pub impl @rich.Renderable for ColorBox with fn rich_console(
       let color = @color.Color::from_rgb(r2 * 255.0, g2 * 255.0, b2 * 255.0)
       out.push(
         @rich.RenderItem::Seg(
-          @rich.Segment::new("▄", style=@rich.Style::new(color~, bgcolor~)),
+          @rich.Segment("▄", style=@rich.Style::new(color~, bgcolor~)),
         ),
       )
     }
@@ -70,7 +70,7 @@ pub impl @rich.Renderable for ColorBox with fn rich_measure(
   _console,
   options,
 ) {
-  Some(@rich.Measurement::new(1, options.max_width))
+  Some(@rich.Measurement(1, options.max_width))
 }
 
 ///|
@@ -78,7 +78,7 @@ fn comparison(
   renderable1 : &@rich.Renderable,
   renderable2 : &@rich.Renderable,
 ) -> @rich.Table raise {
-  let table = @rich.Table::new(
+  let table = @rich.Table(
     show_header=false,
     pad_edge=false,
     no_box=true,
@@ -119,7 +119,7 @@ pub fn make_test_card() -> @rich.Table raise {
     style="bold red",
   )
   table.add_column(header="Demonstration")
-  let color_table = @rich.Table::new(
+  let color_table = @rich.Table(
     no_box=true,
     expand=false,
     show_header=false,
@@ -145,7 +145,7 @@ pub fn make_test_card() -> @rich.Table raise {
   ])
   table.add_row([
     "Text",
-    @rich.Group::new([
+    @rich.Group([
       @rich.Text::from_markup(
         "Word wrap text. Justify [green]left[/], [yellow]center[/], [blue]right[/] or [red]full[/].\n",
       ),
@@ -157,7 +157,7 @@ pub fn make_test_card() -> @rich.Table raise {
   ])
   let markup_example = "[bold magenta]Rich[/] supports a simple [i]bbcode[/i]-like [b]markup[/b] for [yellow]color[/], [underline]style[/], and emoji! :+1: :apple: :ant: :bear: :baguette_bread: :bus: "
   table.add_row(["Markup", markup_example])
-  let example_table = @rich.Table::new(
+  let example_table = @rich.Table(
     show_edge=false,
     show_header=true,
     expand=false,
@@ -192,35 +192,28 @@ pub fn make_test_card() -> @rich.Table raise {
     "$1,027,044,677",
   ])
   table.add_row(["Tables", example_table])
-  let pretty_data = @pretty.Dict::new([
+  let pretty_data = @pretty.Dict([
     (
       "foo",
       [
         (3.1427 : &@pretty.PrettyRepr),
-        @pretty.Tuple::new([
-          "Paul Atreides", "Vladimir Harkonnen", "Thufir Hawat",
-        ]),
+        @pretty.Tuple(["Paul Atreides", "Vladimir Harkonnen", "Thufir Hawat"]),
       ],
     ),
-    ("atomic", @pretty.Tuple::new([false, true, ()])),
+    ("atomic", @pretty.Tuple([false, true, ()])),
   ])
   table.add_row([
     "Syntax\nhighlighting\n&\npretty\nprinting",
     comparison(
-      @syntax.Syntax::new(
-        code,
-        "python3",
-        line_numbers=true,
-        indent_guides=true,
-      ),
-      @pretty.Pretty::new(pretty_data, indent_guides=true),
+      @syntax.Syntax(code, "python3", line_numbers=true, indent_guides=true),
+      @pretty.Pretty(pretty_data, indent_guides=true),
     ),
   ])
   table.add_row([
     "Markdown",
     comparison(
       "[cyan]" + markdown_example,
-      @markdown.Markdown::new(markdown_example),
+      @markdown.Markdown(markdown_example),
     ),
   ])
   table.add_row([

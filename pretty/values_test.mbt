@@ -3,12 +3,12 @@
 ///|
 test "keys use the full repr" {
   // Expected values from the Python oracle.
-  let d = @pretty.Dict::new([("abcdefgh", 1), (("abcdefgh", 1), ["abcdefgh"])])
+  let d = @pretty.Dict([("abcdefgh", 1), (("abcdefgh", 1), ["abcdefgh"])])
   assert_eq(
     @pretty.pretty_repr(d, max_string=3),
     "{'abc'+5: 1, ('abcdefgh', 1): ['abc'+5]}",
   )
-  let d = @pretty.Dict::new([((1, 2, 3, 4), [1, 2, 3, 4])])
+  let d = @pretty.Dict([((1, 2, 3, 4), [1, 2, 3, 4])])
   assert_eq(
     @pretty.pretty_repr(d, max_length=2),
     "{(1, 2, 3, 4): [1, 2, ... +2]}",
@@ -133,7 +133,7 @@ test "opaque leaves" {
   let values : Array[&@pretty.PrettyRepr] = [
     @pretty.debugged(Rgb(1, 2, 3)),
     @pretty.shown(Red),
-    @pretty.Leaf::new("<object at 0x1>"),
+    @pretty.Leaf("<object at 0x1>"),
   ]
   inspect(
     @pretty.pretty_repr(values),
@@ -141,7 +141,7 @@ test "opaque leaves" {
   )
   // max_string does not apply to opaque leaves
   inspect(
-    @pretty.pretty_repr(@pretty.Leaf::new("abcdef"), max_string=2),
+    @pretty.pretty_repr(@pretty.Leaf("abcdef"), max_string=2),
     content="abcdef",
   )
 }

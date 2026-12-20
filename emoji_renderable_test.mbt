@@ -6,8 +6,8 @@ fn render_for_test(
   renderable : &@rich.Renderable,
   no_wrap~ : Bool = false,
 ) -> String raise {
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width=100,
     file~,
     color_system=Some("truecolor"),

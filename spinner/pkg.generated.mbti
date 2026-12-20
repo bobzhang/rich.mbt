@@ -22,7 +22,7 @@ pub(all) struct Spinner {
   mut frame_no_offset : Double
   // private fields
 }
-pub fn Spinner::new(String, text? : &@rich.Renderable, style? : &@rich.IntoStyle, speed? : Double) -> Self raise @rich.RichError
+pub fn Spinner::Spinner(String, text? : &@rich.Renderable, style? : &@rich.IntoStyle, speed? : Double) -> Self raise @rich.RichError
 pub fn Spinner::render(Self, Double) -> &@rich.Renderable
 pub fn Spinner::update(Self, text? : &@rich.Renderable, style? : &@rich.IntoStyle, speed? : Double) -> Unit raise @rich.RichError
 pub impl @rich.Renderable for Spinner

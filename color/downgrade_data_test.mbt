@@ -6100,7 +6100,7 @@ let eight_bit_downgrades : Array[(Int32, Int32, Int32)] = [
 test "downgrade matches Python" {
   for row in truecolor_downgrades {
     let (r, g, b, eight, standard, windows) = row
-    let c = @color.Color::from_triplet(@color.ColorTriplet::new(r, g, b))
+    let c = @color.Color::from_triplet(@color.ColorTriplet(r, g, b))
     assert_eq(c.downgrade(EightBit).number, Some(eight))
     assert_eq(c.downgrade(Standard).number, Some(standard))
     assert_eq(c.downgrade(Windows).number, Some(windows))

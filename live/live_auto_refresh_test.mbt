@@ -14,8 +14,8 @@ fn count(haystack : String, needle : String) -> Int32 {
 ///|
 test "auto refresh is throttled by refresh_per_second" {
   let time = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     height=10,
@@ -25,7 +25,7 @@ test "auto refresh is throttled by refresh_per_second" {
     get_time=() => time.val,
     environ={},
   )
-  let live = @live.Live::new(console~, refresh_per_second=4.0)
+  let live = @live.Live(console~, refresh_per_second=4.0)
   live.start()
   // start without refresh: nothing rendered yet
   assert_eq(file.getvalue(), "\u{1b}[?25l")
@@ -54,8 +54,8 @@ test "auto refresh is throttled by refresh_per_second" {
 ///|
 test "no auto refresh when disabled" {
   let time = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     force_terminal=true,
@@ -64,7 +64,7 @@ test "no auto refresh when disabled" {
     get_time=() => time.val,
     environ={},
   )
-  let live = @live.Live::new(console~, auto_refresh=false)
+  let live = @live.Live(console~, auto_refresh=false)
   live.run(() => {
     for i in 0..<10 {
       time.val += 1.0
@@ -79,8 +79,8 @@ test "no auto refresh when disabled" {
 ///|
 test "nested live tick refreshes the top live" {
   let time = Ref(0.0)
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     file~,
     width=20,
     force_terminal=true,
@@ -89,8 +89,8 @@ test "nested live tick refreshes the top live" {
     get_time=() => time.val,
     environ={},
   )
-  let outer = @live.Live::new(renderable="outer", console~)
-  let inner = @live.Live::new(renderable="inner", console~)
+  let outer = @live.Live(renderable="outer", console~)
+  let inner = @live.Live(renderable="inner", console~)
   outer.run(() => {
     inner.run(() => {
       time.val = 1.0

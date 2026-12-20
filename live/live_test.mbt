@@ -6,13 +6,13 @@ fn create_capture_console(
   height~ : Int32 = 80,
   force_terminal~ : Bool = true,
 ) -> @rich.Console raise {
-  @rich.Console::new(
+  @rich.Console(
     width~,
     height~,
     force_terminal~,
     legacy_windows=false,
     color_system=None,
-    file=@rich.StringIO::new(),
+    file=@rich.StringIO(),
     environ={},
   )
 }
@@ -20,7 +20,7 @@ fn create_capture_console(
 ///|
 test "live_state" {
   let console = create_capture_console()
-  let live = @live.Live::new(renderable="", console~)
+  let live = @live.Live(renderable="", console~)
   live.run(() => {
     assert_true(live.is_started())
     live.start()
@@ -37,7 +37,7 @@ test "live_state" {
 test "growing_display" {
   let console = create_capture_console(height=80, force_terminal=true)
   console.begin_capture()
-  let live = @live.Live::new(console~, auto_refresh=false)
+  let live = @live.Live(console~, auto_refresh=false)
   live.run(() => {
     let display = StringBuilder()
     for step in 0..<10 {
@@ -55,7 +55,7 @@ test "growing_display" {
 test "growing_display_transient" {
   let console = create_capture_console(height=80, force_terminal=true)
   console.begin_capture()
-  let live = @live.Live::new(console~, auto_refresh=false, transient=true)
+  let live = @live.Live(console~, auto_refresh=false, transient=true)
   live.run(() => {
     let display = StringBuilder()
     for step in 0..<10 {
@@ -73,7 +73,7 @@ test "growing_display_transient" {
 test "growing_display_overflow_ellipsis" {
   let console = create_capture_console(height=5, force_terminal=true)
   console.begin_capture()
-  let live = @live.Live::new(
+  let live = @live.Live(
     console~,
     auto_refresh=false,
     vertical_overflow=Ellipsis,
@@ -95,11 +95,7 @@ test "growing_display_overflow_ellipsis" {
 test "growing_display_overflow_crop" {
   let console = create_capture_console(height=5, force_terminal=true)
   console.begin_capture()
-  let live = @live.Live::new(
-    console~,
-    auto_refresh=false,
-    vertical_overflow=Crop,
-  )
+  let live = @live.Live(console~, auto_refresh=false, vertical_overflow=Crop)
   live.run(() => {
     let display = StringBuilder()
     for step in 0..<10 {
@@ -117,11 +113,7 @@ test "growing_display_overflow_crop" {
 test "growing_display_overflow_visible" {
   let console = create_capture_console(height=5, force_terminal=true)
   console.begin_capture()
-  let live = @live.Live::new(
-    console~,
-    auto_refresh=false,
-    vertical_overflow=Visible,
-  )
+  let live = @live.Live(console~, auto_refresh=false, vertical_overflow=Visible)
   live.run(() => {
     let display = StringBuilder()
     for step in 0..<10 {
@@ -139,22 +131,18 @@ test "growing_display_overflow_visible" {
 test "growing_display_autorefresh" {
   // Upstream uses a refresh thread; here updates refresh when due.
   let time = Ref(0.0)
-  let console = @rich.Console::new(
+  let console = @rich.Console(
     width=60,
     height=5,
     force_terminal=true,
     legacy_windows=false,
     color_system=None,
-    file=@rich.StringIO::new(),
+    file=@rich.StringIO(),
     get_time=() => time.val,
     environ={},
   )
   console.begin_capture()
-  let live = @live.Live::new(
-    console~,
-    auto_refresh=true,
-    vertical_overflow=Visible,
-  )
+  let live = @live.Live(console~, auto_refresh=true, vertical_overflow=Visible)
   live.run(() => {
     let display = StringBuilder()
     for step in 0..<10 {
@@ -170,7 +158,7 @@ test "growing_display_autorefresh" {
 test "growing_display_console_redirect" {
   let console = create_capture_console(height=80, force_terminal=true)
   console.begin_capture()
-  let live = @live.Live::new(console~, auto_refresh=false)
+  let live = @live.Live(console~, auto_refresh=false)
   live.run(() => {
     let display = StringBuilder()
     for step in 0..<10 {
@@ -189,7 +177,7 @@ test "growing_display_console_redirect" {
 test "growing_display_file_console" {
   let console = create_capture_console(height=80, force_terminal=false)
   console.begin_capture()
-  let live = @live.Live::new(console~, auto_refresh=false)
+  let live = @live.Live(console~, auto_refresh=false)
   live.run(() => {
     let display = StringBuilder()
     for step in 0..<10 {
@@ -207,7 +195,7 @@ test "growing_display_file_console" {
 test "live_screen" {
   let console = create_capture_console(width=20, height=5)
   console.begin_capture()
-  let live = @live.Live::new(
+  let live = @live.Live(
     renderable=@rich.Text::new(text="foo"),
     screen=true,
     console~,
@@ -226,11 +214,7 @@ test "live_empty" {
   // No NL should be written if there was nothing rendered.
   let console = create_capture_console(width=20, height=5)
   console.begin_capture()
-  let live = @live.Live::new(
-    renderable=@rich.Group::new([]),
-    console~,
-    transient=true,
-  )
+  let live = @live.Live(renderable=@rich.Group([]), console~, transient=true)
   live.run(() => ())
   let result = console.end_capture()
   assert_true(!result.contains("\n"))

@@ -87,7 +87,7 @@ test "ansi decoder oracle cases" {
     ("\u{1b}[1m\u{1b}[0m", ["'' []"]),
   ]
   for case in cases {
-    let decoder = @rich.AnsiDecoder::new()
+    let decoder = @rich.AnsiDecoder()
     assert_eq(decoder.decode(case.0).map(ansi_text_repr), case.1)
   }
 }

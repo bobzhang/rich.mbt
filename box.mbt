@@ -50,7 +50,7 @@ pub struct Box {
 
 ///|
 /// Create a box from 8 lines of 4 characters.
-pub fn Box::new(
+pub fn Box::Box(
   box_ : String,
   ascii~ : Bool = false,
   name~ : String = "",
@@ -101,7 +101,7 @@ pub fn Box::new(
 
 ///|
 fn builtin_box(name : String, box_ : String, ascii~ : Bool = false) -> Box {
-  Box::new(box_, ascii~, name~) catch {
+  Box(box_, ascii~, name~) catch {
     _ => abort("bad box")
   }
 }

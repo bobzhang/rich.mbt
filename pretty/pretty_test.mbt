@@ -3,8 +3,8 @@
 
 ///|
 fn plain_console(width~ : Int32 = 80) -> @rich.Console raise {
-  @rich.Console::new(
-    file=@rich.StringIO::new(),
+  @rich.Console(
+    file=@rich.StringIO(),
     width~,
     color_system=None,
     legacy_windows=false,
@@ -22,7 +22,7 @@ fn set_of(items : Array[Int32]) -> @set.Set[Int32] {
 
 ///|
 test "pretty" {
-  let test_value = @pretty.Dict::new([
+  let test_value = @pretty.Dict([
     (
       "foo",
       (
@@ -30,16 +30,13 @@ test "pretty" {
           1,
           2,
           3,
-          @pretty.Tuple::new([4, 5, set_of([6]), 7, 8, set_of([9])]),
-          @pretty.Dict::new([]),
+          @pretty.Tuple([4, 5, set_of([6]), 7, 8, set_of([9])]),
+          @pretty.Dict([]),
         ] : Array[&@pretty.PrettyRepr]),
     ),
     (
       "bar",
-      @pretty.Dict::new([
-        ("egg", "baz"),
-        ("words", Array::make(10, "Hello World")),
-      ]),
+      @pretty.Dict([("egg", "baz"), ("words", Array::make(10, "Hello World"))]),
     ),
     (false, "foo"),
     (true, ""),
@@ -87,7 +84,7 @@ test "pretty_dataclass" {
     ignore: 999,
     baz: ["foo", "bar", "baz"],
     last: 1,
-    id: @pretty.PrettyId::new(),
+    id: @pretty.PrettyId(),
   }
   assert_eq(dc.ignore + dc.last, 1000)
   assert_eq(
@@ -172,7 +169,7 @@ test "pretty_namedtuple_length_one_no_trailing_comma" {
 
 ///|
 test "pretty_namedtuple_empty" {
-  let ctx = @pretty.PrettyContext::new()
+  let ctx = @pretty.PrettyContext()
   assert_eq(ctx.namedtuple("Thing", []).render(), "Thing()")
 }
 
@@ -204,15 +201,8 @@ test "small_width" {
 
 ///|
 test "ansi_in_pretty_repr" {
-  let pretty = @pretty.Pretty::new(
-    @pretty.Leaf::new("Hello \u{1b}[38;5;239mWorld!"),
-  )
-  let console = @rich.Console::new(
-    file=@rich.StringIO::new(),
-    record=true,
-    width=80,
-    environ={},
-  )
+  let pretty = @pretty.Pretty(@pretty.Leaf("Hello \u{1b}[38;5;239mWorld!"))
+  let console = @rich.Console(file=@rich.StringIO(), record=true, width=80, environ={})
   console.print(pretty)
   assert_eq(console.export_text(), "Hello World!\n")
 }
@@ -225,8 +215,8 @@ struct PyList {
 }
 
 ///|
-fn PyList::new(items : Array[&@pretty.PrettyRepr]) -> PyList {
-  { items, id: @pretty.PrettyId::new(), }
+fn PyList::PyList(items : Array[&@pretty.PrettyRepr]) -> PyList {
+  { items, id: @pretty.PrettyId(), }
 }
 
 ///|
@@ -236,16 +226,16 @@ impl @pretty.PrettyRepr for PyList with fn pretty_node(self, ctx) {
 
 ///|
 test "reference_cycle_container" {
-  let test_value = PyList::new([])
+  let test_value = PyList([])
   test_value.items.push(test_value)
   assert_eq(@pretty.pretty_repr(test_value), "[...]")
-  let inner = PyList::new([])
-  let test_value = PyList::new([1, inner])
+  let inner = PyList([])
+  let test_value = PyList([1, inner])
   inner.items.push(test_value)
   assert_eq(@pretty.pretty_repr(test_value), "[1, [...]]")
   // Not a cyclic reference, just a repeated reference
-  let a = PyList::new([2])
-  let test_value = PyList::new([1, PyList::new([a, a])])
+  let a = PyList([2])
+  let test_value = PyList([1, PyList([a, a])])
   assert_eq(@pretty.pretty_repr(test_value), "[1, [[2], [2]]]")
 }
 
@@ -257,8 +247,8 @@ struct Example {
 }
 
 ///|
-fn Example::new(x : Int32, y : &@pretty.PrettyRepr) -> Example {
-  { x, y, id: @pretty.PrettyId::new(), }
+fn Example::Example(x : Int32, y : &@pretty.PrettyRepr) -> Example {
+  { x, y, id: @pretty.PrettyId(), }
 }
 
 ///|
@@ -293,22 +283,22 @@ fn cycle_cases(kind : String) -> Array[String] {
 
   let results = []
   // Example(1, [Example(2, [])]) with a cycle through the list
-  let inner_list = PyList::new([])
-  let test_value = Example::new(1, inner_list)
-  inner_list.items.push(wrap(Example::new(2, PyList::new([wrap(test_value)]))))
+  let inner_list = PyList([])
+  let test_value = Example(1, inner_list)
+  inner_list.items.push(wrap(Example(2, PyList([wrap(test_value)]))))
   results.push(@pretty.pretty_repr(wrap(test_value)))
   // test.y = test
-  let test_value = Example::new(1, none)
+  let test_value = Example(1, none)
   test_value.y = wrap(test_value)
   results.push(@pretty.pretty_repr(wrap(test_value)))
   // test = Example(1, Example(2, None)); test.y.y = test
-  let inner = Example::new(2, none)
-  let test_value = Example::new(1, wrap(inner))
+  let inner = Example(2, none)
+  let test_value = Example(1, wrap(inner))
   inner.y = wrap(test_value)
   results.push(@pretty.pretty_repr(wrap(test_value)))
   // Not a cyclic reference, just a repeated reference
-  let a = wrap(Example::new(2, none))
-  let test_value = Example::new(1, PyList::new([a, a]))
+  let a = wrap(Example(2, none))
+  let test_value = Example(1, PyList([a, a]))
   results.push(@pretty.pretty_repr(wrap(test_value)))
   results
 }
@@ -501,12 +491,12 @@ test "array" {
 
 ///|
 test "tuple_of_one" {
-  assert_eq(@pretty.pretty_repr(@pretty.Tuple::new([1])), "(1,)")
+  assert_eq(@pretty.pretty_repr(@pretty.Tuple([1])), "(1,)")
 }
 
 ///|
 test "node" {
-  let node = @pretty.Node::new(key_repr="abc")
+  let node = @pretty.Node(key_repr="abc")
   assert_eq(@pretty.pretty_repr(node), "abc: ")
 }
 
@@ -514,7 +504,7 @@ test "node" {
 test "indent_lines" {
   let console = plain_console(width=100)
   console.begin_capture()
-  console.print(@pretty.Pretty::new([100, 200], indent_guides=true), width=8)
+  console.print(@pretty.Pretty([100, 200], indent_guides=true), width=8)
   assert_eq(
     console.end_capture(),
     (
@@ -563,13 +553,9 @@ test "pprint_max_string" {
 test "tuples" {
   let console = plain_console()
   console.begin_capture()
-  @pretty.pprint(@pretty.Tuple::new([1]), console~)
-  @pretty.pprint(@pretty.Tuple::new([1]), expand_all=true, console~)
-  @pretty.pprint(
-    @pretty.Tuple::new([@pretty.Tuple::new([1])]),
-    expand_all=true,
-    console~,
-  )
+  @pretty.pprint(@pretty.Tuple([1]), console~)
+  @pretty.pprint(@pretty.Tuple([1]), expand_all=true, console~)
+  @pretty.pprint(@pretty.Tuple([@pretty.Tuple([1])]), expand_all=true, console~)
   assert_eq(
     console.end_capture(),
     "(1,)\n(\n│   1,\n)\n(\n│   (\n│   │   1,\n│   ),\n)\n",
@@ -581,18 +567,14 @@ test "newline" {
   let console = plain_console()
   console.begin_capture()
   console.print(
-    @pretty.Pretty::new(
-      @pretty.Tuple::new([1]),
-      insert_line=true,
-      expand_all=true,
-    ),
+    @pretty.Pretty(@pretty.Tuple([1]), insert_line=true, expand_all=true),
   )
   assert_eq(console.end_capture(), "\n(\n    1,\n)\n")
 }
 
 ///|
 test "empty_repr" {
-  assert_eq(@pretty.pretty_repr(@pretty.Leaf::new("")), "")
+  assert_eq(@pretty.pretty_repr(@pretty.Leaf("")), "")
 }
 
 ///|
@@ -609,7 +591,7 @@ impl @pretty.PrettyRepr for Point with fn pretty_node(self, ctx) {
   ctx.rich_repr("Point", [
     @pretty.kwarg("x", self.x),
     @pretty.kwarg("y", self.y),
-    @pretty.kwarg("foo", @pretty.Leaf::new(self.foo.to_upper())),
+    @pretty.kwarg("foo", @pretty.Leaf(self.foo.to_upper())),
     @pretty.kwarg("z", self.z),
   ])
 }
@@ -624,7 +606,7 @@ test "attrs" {
 
 ///|
 test "attrs_empty" {
-  let ctx = @pretty.PrettyContext::new()
+  let ctx = @pretty.PrettyContext()
   assert_eq(ctx.rich_repr("Nada", []).render(), "Nada()")
 }
 
@@ -637,7 +619,7 @@ test "user_dict" {
 ///|
 test "measure_pretty" {
   let console = plain_console()
-  let pretty = @pretty.Pretty::new(
+  let pretty = @pretty.Pretty(
     ["alpha", "beta", "delta", "gamma"],
     expand_all=true,
   )
@@ -656,7 +638,7 @@ impl @pretty.PrettyRepr for TupleRichRepr with fn pretty_node(self, ctx) {
   if self.default {
     ctx.rich_repr("Foo", [@pretty.arg_default((1, 2), (1, 2))])
   } else {
-    ctx.rich_repr("Foo", [@pretty.arg(@pretty.Tuple::new([1]))])
+    ctx.rich_repr("Foo", [@pretty.arg(@pretty.Tuple([1]))])
   }
 }
 
@@ -685,7 +667,7 @@ impl @pretty.PrettyRepr for BadDataclass with fn pretty_node(_self, ctx) {
 test "dataclass_no_attribute" {
   let console = plain_console()
   let result = console.capture(() => {
-    console.print(@pretty.Pretty::new(BadDataclass::{ }))
+    console.print(@pretty.Pretty(BadDataclass::{ }))
   })
   assert_eq(result, "BadDataclass()\n")
 }

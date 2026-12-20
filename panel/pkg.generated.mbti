@@ -26,8 +26,8 @@ pub(all) struct Panel {
   mut padding : Array[Int32]
   mut highlight : Bool
 }
+pub fn Panel::Panel(&@rich.Renderable, box_? : @rich.Box, title? : &@rich.IntoText, title_align? : @rich.AlignMethod, subtitle? : &@rich.IntoText, subtitle_align? : @rich.AlignMethod, safe_box? : Bool, expand? : Bool, style? : &@rich.IntoStyle, border_style? : &@rich.IntoStyle, width? : Int32, height? : Int32, padding? : ArrayView[Int32], highlight? : Bool) -> Self
 pub fn Panel::fit(&@rich.Renderable, box_? : @rich.Box, title? : &@rich.IntoText, title_align? : @rich.AlignMethod, subtitle? : &@rich.IntoText, subtitle_align? : @rich.AlignMethod, safe_box? : Bool, style? : &@rich.IntoStyle, border_style? : &@rich.IntoStyle, width? : Int32, height? : Int32, padding? : ArrayView[Int32], highlight? : Bool) -> Self
-pub fn Panel::new(&@rich.Renderable, box_? : @rich.Box, title? : &@rich.IntoText, title_align? : @rich.AlignMethod, subtitle? : &@rich.IntoText, subtitle_align? : @rich.AlignMethod, safe_box? : Bool, expand? : Bool, style? : &@rich.IntoStyle, border_style? : &@rich.IntoStyle, width? : Int32, height? : Int32, padding? : ArrayView[Int32], highlight? : Bool) -> Self
 pub impl @rich.Renderable for Panel
 
 // Type aliases

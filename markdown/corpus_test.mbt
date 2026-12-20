@@ -18,8 +18,8 @@ fn render_with_options(
       kwargs[pair[:i].to_owned()] = pair[i + 1:].to_owned()
     }
   }
-  let file = @rich.StringIO::new()
-  let console = @rich.Console::new(
+  let file = @rich.StringIO()
+  let console = @rich.Console(
     width~,
     file~,
     color_system=Some("truecolor"),
@@ -27,7 +27,7 @@ fn render_with_options(
     legacy_windows=false,
     environ={},
   )
-  let markdown = @markdown.Markdown::new(
+  let markdown = @markdown.Markdown(
     markup,
     hyperlinks=kwargs.get("hyperlinks") != Some("false"),
     justify?=kwargs.get("justify").bind(@rich.JustifyMethod::parse),

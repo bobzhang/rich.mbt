@@ -470,6 +470,6 @@ fn Converter::reparse_lines(self : Converter, lines : ArrayView[Line]) -> Unit {
     .collect()
     .join("\n")
   let doc = self.parse(rest)
-  let sub = Converter::new(rest, self.defs, self.out)
+  let sub = Converter(rest, self.defs, self.out)
   sub.container_content(doc.block)
 }

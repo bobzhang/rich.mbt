@@ -22,7 +22,7 @@ pub struct Theme {
 ///|
 /// Create a theme. With `inherit`, the default styles are included.
 /// Style definitions are parsed (raising on syntax errors).
-pub fn Theme::new(
+pub fn Theme::Theme(
   styles? : Map[String, &IntoStyle],
   inherit_styles~ : Bool = true,
 ) -> Theme raise RichError {
@@ -65,7 +65,7 @@ pub fn Theme::from_config(
   for item in config_items(config, "styles") {
     parsed[item.0] = Style::parse(item.1)
   }
-  Theme::new(styles=parsed, inherit_styles~)
+  Theme(styles=parsed, inherit_styles~)
 }
 
 ///|
@@ -255,7 +255,7 @@ struct ThemeStack {
 }
 
 ///|
-pub fn ThemeStack::new(theme : Theme) -> ThemeStack {
+pub fn ThemeStack::ThemeStack(theme : Theme) -> ThemeStack {
   { entries: [theme.styles], }
 }
 

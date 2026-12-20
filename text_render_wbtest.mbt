@@ -29,8 +29,8 @@ fn normalized_segments(segments : Array[Segment]) -> Array[String] {
 
 ///|
 test "render_joined_lines matches join + render" {
-  let console = Console::new(
-    file=StringIO::new(),
+  let console = Console(
+    file=StringIO(),
     width=40,
     color_system=Some("truecolor"),
     force_terminal=true,
