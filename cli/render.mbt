@@ -802,7 +802,7 @@ fn Context::make_syntax(
 
 ///|
 /// Python's `str(json.JSONDecodeError)` from the position in the message
-/// of `@rich.JSON::new` ("Expecting value: char 3").
+/// of `@rich.JSON(...)` ("Expecting value: char 3").
 fn json_error(e : Error, data : String) -> String {
   let message = match e {
     @rich.RichError::ValueError(m) => m

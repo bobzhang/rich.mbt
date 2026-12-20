@@ -74,7 +74,7 @@ so it is not installed into the venv. See `scripts/cli_oracle.py` (needs
   helper taking a closure (`console.capture(fn() { ... })`).
 * Classes with public mutable attributes → `pub(all) struct` with `mut`
   fields (private internals marked `priv`); constructors are
-  `Type::new(...)`.
+  `Type(...)`.
 * Keep upstream names (snake_case) so the port is easy to compare.
   Reserved words: `inherit` → `inherit_styles`, `type` → `type_`,
   `box` field → `box_`.
@@ -91,7 +91,7 @@ so it is not installed into the venv. See `scripts/cli_oracle.py` (needs
   arbitrary objects, threads, Jupyter, Windows APIs) are skipped; list them
   in the module's section of DEVIATIONS.md.
 * Typical console in tests:
-  `@rich.Console::new(file=@rich.StringIO::new(), width=80,
+  `@rich.Console(file=@rich.StringIO(), width=80,
   color_system=Some("truecolor"), force_terminal=true, legacy_windows=false,
   environ={})`; read output with `file.getvalue()`; or
   `console.capture(fn() { ... })`.

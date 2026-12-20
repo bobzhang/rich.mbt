@@ -84,7 +84,7 @@ Intentional differences between rich.mbt and Rich 15.0.0, by module.
   raise), `test_brokenpipeerror` (runs `python -m rich`). The parametrized
   `test_force_color` is shadowed by a second definition upstream and never
   runs, so only the second one is ported.
-* `test_status` (only an `isinstance` check) is covered by `status/` tests: `@status.Status::new(..., console=)` replaces `console.status(...)`.
+* `test_status` (only an `isinstance` check) is covered by `status/` tests: `@status.Status(..., console=)` replaces `console.status(...)`.
 
 ## log
 
@@ -120,7 +120,7 @@ Intentional differences between rich.mbt and Rich 15.0.0, by module.
 
 ## columns
 
-* `Columns::new(renderables, ...)` takes the renderables as a required
+* `Columns(renderables, ...)` takes the renderables as a required
   positional array (upstream: optional iterable, default empty); pass `[]`
   for an empty `Columns`.
 * An explicit `width` larger than the available width (zero columns)
@@ -149,7 +149,7 @@ Intentional differences between rich.mbt and Rich 15.0.0, by module.
 * `Layout::split`, `split_row`, `split_column` and `add_split` take an
   array of `&IntoLayout` (implemented for `Layout`, `String`, `Text`,
   `TextType` and `Panel`); wrap any other renderable with
-  `Layout::new(renderable=...)`.
+  `Layout(renderable=...)`.
 * `Layout::split(splitter=...)` takes `&IntoSplitter` (a splitter name
   `String`, `RowSplitter` or `ColumnSplitter`); a custom `Splitter` must
   also implement `IntoSplitter`. `Layout.splitters` is the function
@@ -352,7 +352,7 @@ time-throttled refreshes (DESIGN.md §7):
 
 ## status
 
-* `console.status(...)` → `@status.Status::new(status, console=console,
+* `console.status(...)` → `@status.Status(status, console=console,
   ...)`; `with status:` → `status.run(fn)` (or `start()`/`stop()`).
 * `Status::update` without a new spinner refreshes the display if auto
   refresh is due (`live.tick()`); `Status::live()` gives the `Live`.
@@ -376,7 +376,7 @@ time-throttled refreshes (DESIGN.md §7):
   `render` methods return their concrete type (`Text`, `ProgressBar`). The
   upstream render cache condition (`not task.completed`, i.e. only tasks
   with 0 steps completed are cached) is kept.
-* `Progress(*columns)` → `Progress::new(columns=[...])` (empty means
+* `Progress(*columns)` → `Progress(columns=[...])` (empty means
   `get_default_columns()`); `Progress.print`/`log` → use
   `progress.console()`. Overriding `get_renderables` by subclassing is not
   supported.
@@ -403,7 +403,7 @@ time-throttled refreshes (DESIGN.md §7):
 
 * `lexer` is a lexer name or a `@lexer.Lexer` instance (`&IntoLexer`);
   `theme` is a theme name or a `SyntaxTheme` instance (`&IntoSyntaxTheme`).
-  `SyntaxTheme` is an open trait. `PygmentsSyntaxTheme::new(name)` takes a
+  `SyntaxTheme` is an open trait. `PygmentsSyntaxTheme(name)` takes a
   style name; `PygmentsSyntaxTheme::from_style` takes a
   `@styles.Style` value (upstream takes a style class).
 * Lexers and styles come from `bobzhang/pygments` (Pygments 2.21). Six
@@ -422,7 +422,7 @@ time-throttled refreshes (DESIGN.md §7):
 * `highlight_lines` is an array (upstream: a set).
 * `stylize_range` columns are UTF-16 offsets.
 * `from_path` reads files on the native backend only (raises elsewhere) and
-  only supports UTF-8 (no `encoding` parameter). `Syntax::new` raises for an
+  only supports UTF-8 (no `encoding` parameter). `Syntax(...)` raises for an
   invalid `background_color` or padding, like upstream's constructor.
 * `dedent` follows Python 3.14's `textwrap.dedent`.
 * The `python -m rich.syntax` command line is not ported.
@@ -564,7 +564,7 @@ time-throttled refreshes (DESIGN.md §7):
   from the style stack).
 * Elements are private: upstream's `Markdown.elements` class mapping
   (customization by subclassing) is not available, except for code blocks:
-  `Markdown::new(code_renderers=...)` replaces the `"fence"` /
+  `Markdown(code_renderers=...)` replaces the `"fence"` /
   `"code_block"` elements (used by `cli` for rich-cli's `CodeBlock`).
 * `test_inline_code_in_table_cells`: the upstream expectation predates
   Pygments lexing `print` as `Name.Builtin`; upstream's own test fails with

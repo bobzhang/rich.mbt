@@ -23,7 +23,7 @@ pub struct Markdown {
   inline_code_lexer : String?
   /// Pygments theme for inline code highlighting.
   inline_code_theme : String
-  /// Replacement code block elements (see `Markdown::new`).
+  /// Replacement code block elements (see `Markdown(...)`).
   priv code_renderers : Map[
     String,
     (String, String, String) -> &@rich.Renderable raise,
