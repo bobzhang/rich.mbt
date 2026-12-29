@@ -169,7 +169,8 @@ test "chop_cells zero or negative width" {
 }
 
 ///|
-test "panic chop_cells zero width (upstream ValueError)" {
+#panic
+test "chop_cells zero width (upstream ValueError)" {
   ignore(@cells.chop_cells("abc", 0))
 }
 
