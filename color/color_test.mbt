@@ -238,6 +238,7 @@ test "parse unicode whitespace and digits (oracle)" {
 }
 
 ///|
-test "panic parse_rgb_hex invalid (upstream ValueError)" {
+#panic
+test "parse_rgb_hex invalid (upstream ValueError)" {
   ignore(@color.parse_rgb_hex("gg0000"))
 }
