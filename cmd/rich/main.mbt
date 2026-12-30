@@ -18,6 +18,9 @@ async fn main_async() -> Unit {
 /// directory: 'x.py'`.
 fn os_error_message(e : Error, path : String) -> String {
   match e {
+    @io.ReaderError::TransportError(inner, ..)
+    | @io.WriterError::TransportError(inner, ..) =>
+      os_error_message(inner, path)
     @os_error.OsError(kind, raw_code=errno, ..) as err => {
       let code = match kind {
         NotFound => 2
@@ -35,14 +38,9 @@ fn os_error_message(e : Error, path : String) -> String {
 /// `to_string` renders `context: message`.
 fn strerror(e : @os_error.OsError) -> String {
   let s = e.to_string()
-  let msg = match s.rev_find(": ") {
+  match s.rev_find(": ") {
     Some(i) => s[i + 2:].to_owned()
     None => s
-  }
-  if msg.has_suffix("\")") {
-    msg[:msg.length() - 2].to_owned()
-  } else {
-    msg
   }
 }
 
