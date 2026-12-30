@@ -17,6 +17,5 @@ preferred_target = "native"
 import {
   "bobzhang/pygments@0.2.10",
   "moonbit-community/cmark@0.4.20",
-  "moonbitlang/async@0.22.11",
   "moonbitlang/x@0.5.10",
 }

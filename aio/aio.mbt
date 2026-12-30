@@ -19,6 +19,7 @@
 /// * As upstream's refresh thread, a failing timer refresh stops the timer
 ///   but does not interrupt `body`.
 async fn[X] with_refresher(live : @live.Live, body : async () -> X) -> X {
+  let mut result : X? = None
   @async.with_task_group(group => {
     if live.auto_refresh && !live.is_nested() {
       let interval_ms = @cmp.maximum(
@@ -41,8 +42,9 @@ async fn[X] with_refresher(live : @live.Live, body : async () -> X) -> X {
         }
       })
     }
-    body()
+    result = Some(body())
   })
+  result.unwrap()
 }
 
 ///|
