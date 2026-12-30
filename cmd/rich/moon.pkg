@@ -1,11 +1,12 @@
 import {
-  "moonbitlang/async",
+  "moonbitlang/core/async",
   "bobzhang/rich" @richlib,
   "bobzhang/rich/cli",
   "bobzhang/rich/internal/term",
-  "moonbitlang/async/fs",
-  "moonbitlang/async/os_error",
-  "moonbitlang/async/stdio",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/io",
+  "moonbitlang/core/async/os_error",
+  "moonbitlang/core/async/stdio",
   "moonbitlang/core/env",
   "moonbitlang/core/encoding/utf8",
 }

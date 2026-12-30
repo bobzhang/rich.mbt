@@ -2,7 +2,7 @@ import {
   "bobzhang/rich/live",
   "bobzhang/rich/progress",
   "bobzhang/rich/status",
-  "moonbitlang/async",
+  "moonbitlang/core/async",
   "moonbitlang/core/cmp",
 }
 

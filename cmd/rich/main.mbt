@@ -1,12 +1,12 @@
 // `rich`: port of Textualize's rich-cli. The rendering lives in
 // `bobzhang/rich/cli`; this executable does the IO (arguments, files,
-// standard input/output) with `moonbitlang/async`, on native and wasm.
+// standard input/output) with `moonbitlang/core/async`, on native and wasm.
 
 ///|
 async fn main_async() -> Unit {
   let code = run(@env.args()[1:].to_owned()) catch {
     e => {
-      @stdio.stderr.write("rich: \{e}\n")
+      @stdio.stderr.text.write("rich: \{e}\n")
       1
     }
   }
@@ -18,13 +18,14 @@ async fn main_async() -> Unit {
 /// directory: 'x.py'`.
 fn os_error_message(e : Error, path : String) -> String {
   match e {
-    @os_error.OSError(errno, ..) as err => {
-      let code = if err.is_ENOENT() {
-        2
-      } else if err.is_EACCES() {
-        13
-      } else {
-        errno
+    @io.ReaderError::TransportError(inner, ..)
+    | @io.WriterError::TransportError(inner, ..) =>
+      os_error_message(inner, path)
+    @os_error.OsError(kind, raw_code=errno, ..) as err => {
+      let code = match kind {
+        NotFound => 2
+        AccessDenied => 13
+        _ => errno
       }
       "[Errno \{code}] \{strerror(err)}: \{@richlib.py_repr(path)}"
     }
@@ -33,18 +34,13 @@ fn os_error_message(e : Error, path : String) -> String {
 }
 
 ///|
-/// The system message of an `OSError` ("No such file or directory"): its
-/// `to_string` renders `OSError("context: message")`.
-fn strerror(e : @os_error.OSError) -> String {
+/// The system message of an `OsError` ("No such file or directory"): its
+/// `to_string` renders `context: message`.
+fn strerror(e : @os_error.OsError) -> String {
   let s = e.to_string()
-  let msg = match s.rev_find(": ") {
+  match s.rev_find(": ") {
     Some(i) => s[i + 2:].to_owned()
     None => s
-  }
-  if msg.has_suffix("\")") {
-    msg[:msg.length() - 2].to_owned()
-  } else {
-    msg
   }
 }
 
@@ -52,10 +48,10 @@ fn strerror(e : @os_error.OSError) -> String {
 /// Read a file as UTF-8, replacing invalid bytes (like `open(path,
 /// encoding="utf8", errors="replace")`).
 async fn read_text(path : String) -> Result[String, String] {
-  let data = @fs.read_file(path) catch {
+  let data = @fs.read_binary(path) catch {
     e => return Err(os_error_message(e, path))
   }
-  Ok(@utf8.decode_lossy(data.binary()))
+  Ok(@utf8.decode_lossy(data))
 }
 
 ///|
@@ -67,29 +63,29 @@ async fn run(args : Array[String]) -> Int32 {
     Run(options) =>
       match options.input() {
         NoInput => None
-        Stdin => Some(Ok(@utf8.decode_lossy(@stdio.stdin.read_all().binary())))
+        Stdin => Some(Ok(@utf8.decode_lossy(@stdio.stdin.read_all())))
         File(path) => Some(read_text(path))
       }
     _ => None
   }
   let output = @cli.execute(command, input?, stdout_isatty~, stderr_isatty~)
   if output.stdout != "" {
-    @stdio.stdout.write(output.stdout)
+    @stdio.stdout.text.write(output.stdout)
   }
   if output.stderr != "" {
-    @stdio.stderr.write(output.stderr)
+    @stdio.stderr.text.write(output.stderr)
   }
   if output.pager is Some(text) {
     @richlib.Pager::show(@richlib.SystemPager(), text)
   }
   for exported in output.exports {
-    @fs.write_file(
+    @fs.write_text(
       exported.path,
       exported.contents,
       create_mode=CreateOrTruncate,
     ) catch {
       e => {
-        @stdio.stderr.write(
+        @stdio.stderr.text.write(
           @cli.error_text(
             "failed to save \{exported.format}",
             error=os_error_message(e, exported.path),
