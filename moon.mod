@@ -1,6 +1,6 @@
 name = "bobzhang/rich"
 
-version = "0.1.6"
+version = "0.1.7"
 
 readme = "README.mbt.md"
 
@@ -15,7 +15,7 @@ description = "A port of Rich (rich text and beautiful formatting in the termina
 preferred_target = "native"
 
 import {
-  "bobzhang/pygments@0.2.10",
+  "bobzhang/pygments@0.2.12",
   "moonbit-community/cmark@0.4.20",
   "moonbitlang/x@0.5.10",
 }

@@ -93,7 +93,7 @@ fn guess_quote_and_delimiter(
   let mut matches = []
   for re in quote_regexes {
     regex = re
-    matches = re.find_all(data, budget=@regex.Budget::new(budget_steps)) catch {
+    matches = re.find_all(data, budget=@regex.Budget(budget_steps)) catch {
       _ => []
     }
     if !matches.is_empty() {
@@ -140,7 +140,7 @@ fn guess_quote_and_delimiter(
     "((\{delim_s})|^)\\W*\{quote_s}[^\{delim_s}\\n]*\{quote_s}[^\{delim_s}\\n]*\{quote_s}\\W*((\{delim_s})|$)",
     flags=@regex.MULTILINE,
   )
-  let doublequote = (dq.search(data, budget=@regex.Budget::new(budget_steps)) catch {
+  let doublequote = (dq.search(data, budget=@regex.Budget(budget_steps)) catch {
       _ => None
     })
     is Some(_)

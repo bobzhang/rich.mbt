@@ -132,7 +132,7 @@ test "python_render_indent_guides" {
 
 ///|
 test "pygments_syntax_theme_non_str" {
-  let style = @syntax.PygmentsSyntaxTheme::from_style(@styles.Style::new([]))
+  let style = @syntax.PygmentsSyntaxTheme::from_style(@styles.Style([]))
   assert_eq(
     @syntax.SyntaxTheme::get_background_style(style).bgcolor(),
     Some(@color.Color::parse("#ffffff")),
